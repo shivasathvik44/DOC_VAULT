@@ -1,0 +1,17 @@
+*.iml
+.gradle/
+.kotlin/
+.idea/
+local.properties
+**/build/
+.build-tools/
+captures/
+
+# Local assistant configuration, credentials and generated Python cache
+.aws/
+.codex/
+.agents/
+**/__pycache__/
+*.py[cod]
+*.jks
+*.keystore
