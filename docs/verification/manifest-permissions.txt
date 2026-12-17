@@ -1,0 +1,6 @@
+Merged debug manifest permissions:
+com.vault.prototype.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+
+INTERNET: absent
+Storage permissions: absent
+The single signature permission is supplied by AndroidX for non-exported dynamic receivers.

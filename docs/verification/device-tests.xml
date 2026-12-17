@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="7" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-30T06:38:39" hostname="localhost">
+  <testsuite name="com.vault.VaultJourneyTest" tests="7" failures="0" errors="0" skipped="0" time="195.420" timestamp="2026-12-30T06:38:39" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5580" />
+    </properties>
+    <testcase name="walletCardExpandsAndReturnsFromPreview" classname="com.vault.VaultJourneyTest" time="2.117" />
+    <testcase name="plannedSecurityIsHonestAndThemeCanChange" classname="com.vault.VaultJourneyTest" time="1.080" />
+    <testcase name="mockImportCreatesUnpinnedDocumentInDefaultCollection" classname="com.vault.VaultJourneyTest" time="2.098" />
+    <testcase name="renameMoveAndPinStaySynchronizedAcrossScreens" classname="com.vault.VaultJourneyTest" time="68.584" />
+    <testcase name="nestedEducationAndTabStateArePreserved" classname="com.vault.VaultJourneyTest" time="22.630" />
+    <testcase name="searchFindsUnpinnedDocumentsOutsideWallet" classname="com.vault.VaultJourneyTest" time="95.797" />
+    <testcase name="userCreatedCollectionCanContainAnotherCollection" classname="com.vault.VaultJourneyTest" time="3.114" />
+  </testsuite>
+</testsuites>
