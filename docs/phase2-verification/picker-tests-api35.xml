@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="4" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-30T08:05:34" hostname="localhost">
+  <testsuite name="com.vault.storage.RealPickerJourneyTest" tests="4" failures="0" errors="0" skipped="0" time="17.774" timestamp="2026-12-30T08:05:34" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5580" />
+    </properties>
+    <testcase name="cancellingAReadingImportRollsBackAndPreservesExistingDocuments" classname="com.vault.storage.RealPickerJourneyTest" time="5.087" />
+    <testcase name="cancellingTheSystemPickerDoesNotImportAnything" classname="com.vault.storage.RealPickerJourneyTest" time="2.582" />
+    <testcase name="multiplePickerCommitsTwoIndependentCopiesAsOneBatch" classname="com.vault.storage.RealPickerJourneyTest" time="5.492" />
+    <testcase name="systemPickerImportDetailsAndRecreationRemainOfflineAndPersistent" classname="com.vault.storage.RealPickerJourneyTest" time="4.613" />
+  </testsuite>
+</testsuites>

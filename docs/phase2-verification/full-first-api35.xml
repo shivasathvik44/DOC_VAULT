@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="36" failures="3" errors="0" skipped="0" time="0.000" timestamp="2026-12-30T10:15:07" hostname="localhost">
+  <testsuite name="com.vault.VaultJourneyTest" tests="7" failures="0" errors="0" skipped="0" time="14.024" timestamp="2026-12-30T10:15:07" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5580" />
+    </properties>
+    <testcase name="walletCardExpandsAndReturnsFromPreview" classname="com.vault.VaultJourneyTest" time="3.180" />
+    <testcase name="plannedSecurityIsHonestAndThemeCanChange" classname="com.vault.VaultJourneyTest" time="1.563" />
+    <testcase name="mockImportCreatesUnpinnedDocumentInDefaultCollection" classname="com.vault.VaultJourneyTest" time="2.037" />
+    <testcase name="renameMoveAndPinStaySynchronizedAcrossScreens" classname="com.vault.VaultJourneyTest" time="2.980" />
+    <testcase name="nestedEducationAndTabStateArePreserved" classname="com.vault.VaultJourneyTest" time="1.252" />
+    <testcase name="searchFindsUnpinnedDocumentsOutsideWallet" classname="com.vault.VaultJourneyTest" time="1.068" />
+    <testcase name="userCreatedCollectionCanContainAnotherCollection" classname="com.vault.VaultJourneyTest" time="1.944" />
+  </testsuite>
+  <testsuite name="com.vault.storage.EncryptedStorageTest" tests="20" failures="0" errors="0" skipped="0" time="5.100" timestamp="2026-12-30T10:15:07" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5580" />
+    </properties>
+    <testcase name="cancellationRevocationInterruptedReadsAndInsufficientStorageRollbackBatches" classname="com.vault.storage.EncryptedStorageTest" time="0.377" />
+    <testcase name="repeatedEncryptionUsesDistinctKeysNoncesAndCiphertext" classname="com.vault.storage.EncryptedStorageTest" time="0.162" />
+    <testcase name="tamperingAndInvalidTagsAreRejectedWithoutDeletingFiles" classname="com.vault.storage.EncryptedStorageTest" time="0.153" />
+    <testcase name="roundTripDigestAndLengthMatchOriginalBytes" classname="com.vault.storage.EncryptedStorageTest" time="0.127" />
+    <testcase name="metadataOperationsPreferencesWalletAndHierarchyPersistAcrossReopen" classname="com.vault.storage.EncryptedStorageTest" time="0.511" />
+    <testcase name="initializesEmptyAndDoesNotReseedCustomizations" classname="com.vault.storage.EncryptedStorageTest" time="0.124" />
+    <testcase name="plaintextPrivateStringsNeverReachDatabaseWalPreferencesOrEncryptedFiles" classname="com.vault.storage.EncryptedStorageTest" time="0.197" />
+    <testcase name="passwordProtectedAndMultiPagePdfBytesArePreservedWithoutParsing" classname="com.vault.storage.EncryptedStorageTest" time="0.183" />
+    <testcase name="duplicateSkipPreservesOriginalAndBatchDetectsDuplicates" classname="com.vault.storage.EncryptedStorageTest" time="0.190" />
+    <testcase name="sourceCanDisappearAndStoredCopyStillVerifies" classname="com.vault.storage.EncryptedStorageTest" time="0.170" />
+    <testcase name="interruptedDeletionRecoversAndMissingFilesRemainVisible" classname="com.vault.storage.EncryptedStorageTest" time="0.415" />
+    <testcase name="missingKeysNeverRegenerateOverExistingData" classname="com.vault.storage.EncryptedStorageTest" time="0.359" />
+    <testcase name="invalidEmptyUnknownLengthAndOversizedSourcesAreHandled" classname="com.vault.storage.EncryptedStorageTest" time="0.162" />
+    <testcase name="collectionRemovalRelocatesDocumentsAndNestedCollections" classname="com.vault.storage.EncryptedStorageTest" time="0.152" />
+    <testcase name="distinctContentWithSameFilenameBothPersist" classname="com.vault.storage.EncryptedStorageTest" time="0.174" />
+    <testcase name="wrongKeySwappedIdentityTruncationAndUnsupportedHeaderFailSafely" classname="com.vault.storage.EncryptedStorageTest" time="0.183" />
+    <testcase name="orphanEncryptedFilesAreRetainedAndStorageMetricsAreActual" classname="com.vault.storage.EncryptedStorageTest" time="0.143" />
+    <testcase name="providerGeneratedMetadataIvsAreFreshAndKeyInitializationIsExplicit" classname="com.vault.storage.EncryptedStorageTest" time="0.093" />
+    <testcase name="allImportCrashBoundariesRecoverWithoutLosingCommittedDocuments" classname="com.vault.storage.EncryptedStorageTest" time="1.136" />
+    <testcase name="foreignKeysAndTransactionRollbackAreEnforced" classname="com.vault.storage.EncryptedStorageTest" time="0.089" />
+  </testsuite>
+  <testsuite name="com.vault.storage.RealPickerJourneyTest" tests="4" failures="3" errors="0" skipped="0" time="31.487" timestamp="2026-12-30T10:15:07" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5580" />
+    </properties>
+    <testcase name="cancellingAReadingImportRollsBackAndPreservesExistingDocuments" classname="com.vault.storage.RealPickerJourneyTest" time="4.296" />
+    <testcase name="cancellingTheSystemPickerDoesNotImportAnything" classname="com.vault.storage.RealPickerJourneyTest" time="10.806">
+      <failure>java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.vault.storage.RealPickerJourneyTest.cancellingTheSystemPickerDoesNotImportAnything(RealPickerJourneyTest.kt:224)
+</failure>
+    </testcase>
+    <testcase name="multiplePickerCommitsTwoIndependentCopiesAsOneBatch" classname="com.vault.storage.RealPickerJourneyTest" time="5.865">
+      <failure>java.lang.AssertionError: System picker must offer the multiple-selection action
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertNotNull(Assert.java:713)
+	at com.vault.storage.RealPickerJourneyTest.multiplePickerCommitsTwoIndependentCopiesAsOneBatch(RealPickerJourneyTest.kt:114)
+</failure>
+    </testcase>
+    <testcase name="systemPickerImportDetailsAndRecreationRemainOfflineAndPersistent" classname="com.vault.storage.RealPickerJourneyTest" time="10.520">
+      <failure>java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at com.vault.storage.RealPickerJourneyTest.systemPickerImportDetailsAndRecreationRemainOfflineAndPersistent(RealPickerJourneyTest.kt:29)
+</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.vault.storage.SchemaReadinessTest" tests="1" failures="0" errors="0" skipped="0" time="0.162" timestamp="2026-12-30T10:15:07" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5580" />
+    </properties>
+    <testcase name="exportedSchemaCreatesAndValidatesWithoutDestructiveFallback" classname="com.vault.storage.SchemaReadinessTest" time="0.162" />
+  </testsuite>
+  <testsuite name="com.vault.storage.SensitiveStateTest" tests="2" failures="0" errors="0" skipped="0" time="1.393" timestamp="2026-12-30T10:15:07" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5580" />
+    </properties>
+    <testcase name="searchTextIsNotWrittenToSavedState" classname="com.vault.storage.SensitiveStateTest" time="0.489" />
+    <testcase name="editableCollectionNameIsNotWrittenToSavedState" classname="com.vault.storage.SensitiveStateTest" time="0.904" />
+  </testsuite>
+  <testsuite name="com.vault.storage.StreamingBenchmarkTest" tests="2" failures="0" errors="0" skipped="0" time="5.116" timestamp="2026-12-30T10:15:07" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5580" />
+    </properties>
+    <testcase name="representativeSizesAndHundredDocumentLibrary" classname="com.vault.storage.StreamingBenchmarkTest" time="4.583" />
+    <testcase name="unknownLengthStreamCannotExceedMaximumOrBatchLimits" classname="com.vault.storage.StreamingBenchmarkTest" time="0.533" />
+  </testsuite>
+</testsuites>

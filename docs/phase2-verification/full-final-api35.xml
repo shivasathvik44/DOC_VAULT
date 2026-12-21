@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="36" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-30T10:16:54" hostname="localhost">
+  <testsuite name="com.vault.VaultJourneyTest" tests="7" failures="0" errors="0" skipped="0" time="11.826" timestamp="2026-12-30T10:16:54" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5580" />
+    </properties>
+    <testcase name="walletCardExpandsAndReturnsFromPreview" classname="com.vault.VaultJourneyTest" time="2.362" />
+    <testcase name="plannedSecurityIsHonestAndThemeCanChange" classname="com.vault.VaultJourneyTest" time="1.286" />
+    <testcase name="mockImportCreatesUnpinnedDocumentInDefaultCollection" classname="com.vault.VaultJourneyTest" time="1.853" />
+    <testcase name="renameMoveAndPinStaySynchronizedAcrossScreens" classname="com.vault.VaultJourneyTest" time="2.357" />
+    <testcase name="nestedEducationAndTabStateArePreserved" classname="com.vault.VaultJourneyTest" time="1.048" />
+    <testcase name="searchFindsUnpinnedDocumentsOutsideWallet" classname="com.vault.VaultJourneyTest" time="1.073" />
+    <testcase name="userCreatedCollectionCanContainAnotherCollection" classname="com.vault.VaultJourneyTest" time="1.847" />
+  </testsuite>
+  <testsuite name="com.vault.storage.EncryptedStorageTest" tests="20" failures="0" errors="0" skipped="0" time="5.093" timestamp="2026-12-30T10:16:54" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5580" />
+    </properties>
+    <testcase name="cancellationRevocationInterruptedReadsAndInsufficientStorageRollbackBatches" classname="com.vault.storage.EncryptedStorageTest" time="0.394" />
+    <testcase name="repeatedEncryptionUsesDistinctKeysNoncesAndCiphertext" classname="com.vault.storage.EncryptedStorageTest" time="0.160" />
+    <testcase name="tamperingAndInvalidTagsAreRejectedWithoutDeletingFiles" classname="com.vault.storage.EncryptedStorageTest" time="0.124" />
+    <testcase name="roundTripDigestAndLengthMatchOriginalBytes" classname="com.vault.storage.EncryptedStorageTest" time="0.123" />
+    <testcase name="metadataOperationsPreferencesWalletAndHierarchyPersistAcrossReopen" classname="com.vault.storage.EncryptedStorageTest" time="0.552" />
+    <testcase name="initializesEmptyAndDoesNotReseedCustomizations" classname="com.vault.storage.EncryptedStorageTest" time="0.126" />
+    <testcase name="plaintextPrivateStringsNeverReachDatabaseWalPreferencesOrEncryptedFiles" classname="com.vault.storage.EncryptedStorageTest" time="0.226" />
+    <testcase name="passwordProtectedAndMultiPagePdfBytesArePreservedWithoutParsing" classname="com.vault.storage.EncryptedStorageTest" time="0.186" />
+    <testcase name="duplicateSkipPreservesOriginalAndBatchDetectsDuplicates" classname="com.vault.storage.EncryptedStorageTest" time="0.208" />
+    <testcase name="sourceCanDisappearAndStoredCopyStillVerifies" classname="com.vault.storage.EncryptedStorageTest" time="0.140" />
+    <testcase name="interruptedDeletionRecoversAndMissingFilesRemainVisible" classname="com.vault.storage.EncryptedStorageTest" time="0.388" />
+    <testcase name="missingKeysNeverRegenerateOverExistingData" classname="com.vault.storage.EncryptedStorageTest" time="0.313" />
+    <testcase name="invalidEmptyUnknownLengthAndOversizedSourcesAreHandled" classname="com.vault.storage.EncryptedStorageTest" time="0.177" />
+    <testcase name="collectionRemovalRelocatesDocumentsAndNestedCollections" classname="com.vault.storage.EncryptedStorageTest" time="0.165" />
+    <testcase name="distinctContentWithSameFilenameBothPersist" classname="com.vault.storage.EncryptedStorageTest" time="0.164" />
+    <testcase name="wrongKeySwappedIdentityTruncationAndUnsupportedHeaderFailSafely" classname="com.vault.storage.EncryptedStorageTest" time="0.189" />
+    <testcase name="orphanEncryptedFilesAreRetainedAndStorageMetricsAreActual" classname="com.vault.storage.EncryptedStorageTest" time="0.155" />
+    <testcase name="providerGeneratedMetadataIvsAreFreshAndKeyInitializationIsExplicit" classname="com.vault.storage.EncryptedStorageTest" time="0.098" />
+    <testcase name="allImportCrashBoundariesRecoverWithoutLosingCommittedDocuments" classname="com.vault.storage.EncryptedStorageTest" time="1.124" />
+    <testcase name="foreignKeysAndTransactionRollbackAreEnforced" classname="com.vault.storage.EncryptedStorageTest" time="0.081" />
+  </testsuite>
+  <testsuite name="com.vault.storage.RealPickerJourneyTest" tests="4" failures="0" errors="0" skipped="0" time="16.059" timestamp="2026-12-30T10:16:54" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5580" />
+    </properties>
+    <testcase name="cancellingAReadingImportRollsBackAndPreservesExistingDocuments" classname="com.vault.storage.RealPickerJourneyTest" time="3.865" />
+    <testcase name="cancellingTheSystemPickerDoesNotImportAnything" classname="com.vault.storage.RealPickerJourneyTest" time="2.244" />
+    <testcase name="multiplePickerCommitsTwoIndependentCopiesAsOneBatch" classname="com.vault.storage.RealPickerJourneyTest" time="5.543" />
+    <testcase name="systemPickerImportDetailsAndRecreationRemainOfflineAndPersistent" classname="com.vault.storage.RealPickerJourneyTest" time="4.407" />
+  </testsuite>
+  <testsuite name="com.vault.storage.SchemaReadinessTest" tests="1" failures="0" errors="0" skipped="0" time="0.092" timestamp="2026-12-30T10:16:54" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5580" />
+    </properties>
+    <testcase name="exportedSchemaCreatesAndValidatesWithoutDestructiveFallback" classname="com.vault.storage.SchemaReadinessTest" time="0.092" />
+  </testsuite>
+  <testsuite name="com.vault.storage.SensitiveStateTest" tests="2" failures="0" errors="0" skipped="0" time="1.321" timestamp="2026-12-30T10:16:54" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5580" />
+    </properties>
+    <testcase name="searchTextIsNotWrittenToSavedState" classname="com.vault.storage.SensitiveStateTest" time="0.464" />
+    <testcase name="editableCollectionNameIsNotWrittenToSavedState" classname="com.vault.storage.SensitiveStateTest" time="0.857" />
+  </testsuite>
+  <testsuite name="com.vault.storage.StreamingBenchmarkTest" tests="2" failures="0" errors="0" skipped="0" time="5.127" timestamp="2026-12-30T10:16:54" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5580" />
+    </properties>
+    <testcase name="representativeSizesAndHundredDocumentLibrary" classname="com.vault.storage.StreamingBenchmarkTest" time="4.603" />
+    <testcase name="unknownLengthStreamCannotExceedMaximumOrBatchLimits" classname="com.vault.storage.StreamingBenchmarkTest" time="0.524" />
+  </testsuite>
+</testsuites>

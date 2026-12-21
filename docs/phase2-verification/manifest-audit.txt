@@ -1,0 +1,13 @@
+debug: app/build/intermediates/merged_manifests/debug/processDebugManifest/AndroidManifest.xml
+uses-permission=['com.vault.prototype.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION']
+activity: com.vault.MainActivity,exported=true
+service: androidx.room.MultiInstanceInvalidationService,exported=false
+activity: androidx.compose.ui.tooling.PreviewActivity,exported=true
+provider: androidx.startup.InitializationProvider,exported=false
+release: app/build/intermediates/merged_manifests/release/processReleaseManifest/AndroidManifest.xml
+uses-permission=['com.vault.prototype.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION']
+activity: com.vault.MainActivity,exported=true
+service: androidx.room.MultiInstanceInvalidationService,exported=false
+provider: androidx.startup.InitializationProvider,exported=false
+Test APK permissions are separate from the app:
+['android.permission.INTERNET', 'android.permission.REORDER_TASKS']

@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="7" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-12-30T06:54:31" hostname="localhost">
+  <testsuite name="com.vault.VaultJourneyTest" tests="7" failures="1" errors="0" skipped="0" time="11.046" timestamp="2026-12-30T06:54:31" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5580" />
+    </properties>
+    <testcase name="walletCardExpandsAndReturnsFromPreview" classname="com.vault.VaultJourneyTest" time="2.171" />
+    <testcase name="plannedSecurityIsHonestAndThemeCanChange" classname="com.vault.VaultJourneyTest" time="1.121" />
+    <testcase name="mockImportCreatesUnpinnedDocumentInDefaultCollection" classname="com.vault.VaultJourneyTest" time="1.555">
+      <failure>java.lang.AssertionError: Failed to perform text input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (ContentDescription = 'Search all documents and collections' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.TextActionsKt.getNodeAndFocus(TextActions.kt:124)
+	at androidx.compose.ui.test.TextActionsKt.getNodeAndFocus$default(TextActions.kt:119)
+	at androidx.compose.ui.test.TextActionsKt.performTextInput(TextActions.kt:39)
+	at com.vault.VaultJourneyTest.mockImportCreatesUnpinnedDocumentInDefaultCollection(VaultJourneyTest.kt:59)
+</failure>
+    </testcase>
+    <testcase name="renameMoveAndPinStaySynchronizedAcrossScreens" classname="com.vault.VaultJourneyTest" time="2.509" />
+    <testcase name="nestedEducationAndTabStateArePreserved" classname="com.vault.VaultJourneyTest" time="0.941" />
+    <testcase name="searchFindsUnpinnedDocumentsOutsideWallet" classname="com.vault.VaultJourneyTest" time="0.858" />
+    <testcase name="userCreatedCollectionCanContainAnotherCollection" classname="com.vault.VaultJourneyTest" time="1.891" />
+  </testsuite>
+</testsuites>

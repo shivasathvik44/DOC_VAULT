@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="12" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-12-30T07:33:47" hostname="localhost">
+  <testsuite name="com.vault.VaultJourneyTest" tests="7" failures="0" errors="0" skipped="0" time="12.193" timestamp="2026-12-30T07:33:47" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5580" />
+    </properties>
+    <testcase name="walletCardExpandsAndReturnsFromPreview" classname="com.vault.VaultJourneyTest" time="2.374" />
+    <testcase name="plannedSecurityIsHonestAndThemeCanChange" classname="com.vault.VaultJourneyTest" time="1.189" />
+    <testcase name="mockImportCreatesUnpinnedDocumentInDefaultCollection" classname="com.vault.VaultJourneyTest" time="1.985" />
+    <testcase name="renameMoveAndPinStaySynchronizedAcrossScreens" classname="com.vault.VaultJourneyTest" time="2.778" />
+    <testcase name="nestedEducationAndTabStateArePreserved" classname="com.vault.VaultJourneyTest" time="1.122" />
+    <testcase name="searchFindsUnpinnedDocumentsOutsideWallet" classname="com.vault.VaultJourneyTest" time="0.915" />
+    <testcase name="userCreatedCollectionCanContainAnotherCollection" classname="com.vault.VaultJourneyTest" time="1.830" />
+  </testsuite>
+  <testsuite name="com.vault.storage.SensitiveStateTest" tests="2" failures="0" errors="0" skipped="0" time="1.439" timestamp="2026-12-30T07:33:47" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5580" />
+    </properties>
+    <testcase name="searchTextIsNotWrittenToSavedState" classname="com.vault.storage.SensitiveStateTest" time="0.543" />
+    <testcase name="editableCollectionNameIsNotWrittenToSavedState" classname="com.vault.storage.SensitiveStateTest" time="0.896" />
+  </testsuite>
+  <testsuite name="com.vault.storage.RealPickerJourneyTest" tests="1" failures="1" errors="0" skipped="0" time="12.619" timestamp="2026-12-30T07:33:47" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5580" />
+    </properties>
+    <testcase name="systemPickerImportDetailsAndRecreationRemainOfflineAndPersistent" classname="com.vault.storage.RealPickerJourneyTest" time="12.619">
+      <failure>java.lang.AssertionError: Synthetic provider document must appear in the real system picker
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertNotNull(Assert.java:713)
+	at com.vault.storage.RealPickerJourneyTest.systemPickerImportDetailsAndRecreationRemainOfflineAndPersistent(RealPickerJourneyTest.kt:38)
+</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="com.vault.storage.StreamingBenchmarkTest" tests="2" failures="0" errors="0" skipped="0" time="5.938" timestamp="2026-12-30T07:33:47" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5580" />
+    </properties>
+    <testcase name="representativeSizesAndHundredDocumentLibrary" classname="com.vault.storage.StreamingBenchmarkTest" time="5.330" />
+    <testcase name="unknownLengthStreamCannotExceedMaximumOrBatchLimits" classname="com.vault.storage.StreamingBenchmarkTest" time="0.608" />
+  </testsuite>
+</testsuites>

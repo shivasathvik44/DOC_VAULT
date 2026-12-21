@@ -1,0 +1,6 @@
+12-30 15:44:44.783  4107  4122 I VaultSyntheticBenchmark: original_bytes=459,import_and_verify_ms=38,repeat_verify_ms=12
+12-30 15:44:44.827  4107  4122 I VaultSyntheticBenchmark: original_bytes=911,import_and_verify_ms=35,repeat_verify_ms=8
+12-30 15:44:45.025  4107  4122 I VaultSyntheticBenchmark: original_bytes=10486217,import_and_verify_ms=135,repeat_verify_ms=61
+12-30 15:44:45.797  4107  4122 I VaultSyntheticBenchmark: original_bytes=52429257,import_and_verify_ms=524,repeat_verify_ms=246
+12-30 15:44:47.262  4107  4122 I VaultSyntheticBenchmark: original_bytes=104857036,import_and_verify_ms=1010,repeat_verify_ms=454
+12-30 15:44:49.024  4107  4122 I VaultSyntheticBenchmark: library_documents=100,additional_import_ms=1761

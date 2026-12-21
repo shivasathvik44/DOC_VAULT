@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="21" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-30T07:26:48" hostname="localhost">
+  <testsuite name="com.vault.storage.EncryptedStorageTest" tests="20" failures="0" errors="0" skipped="0" time="5.394" timestamp="2026-12-30T07:26:48" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5580" />
+    </properties>
+    <testcase name="cancellationRevocationInterruptedReadsAndInsufficientStorageRollbackBatches" classname="com.vault.storage.EncryptedStorageTest" time="0.353" />
+    <testcase name="repeatedEncryptionUsesDistinctKeysNoncesAndCiphertext" classname="com.vault.storage.EncryptedStorageTest" time="0.141" />
+    <testcase name="tamperingAndInvalidTagsAreRejectedWithoutDeletingFiles" classname="com.vault.storage.EncryptedStorageTest" time="0.112" />
+    <testcase name="roundTripDigestAndLengthMatchOriginalBytes" classname="com.vault.storage.EncryptedStorageTest" time="0.108" />
+    <testcase name="metadataOperationsPreferencesWalletAndHierarchyPersistAcrossReopen" classname="com.vault.storage.EncryptedStorageTest" time="0.476" />
+    <testcase name="initializesEmptyAndDoesNotReseedCustomizations" classname="com.vault.storage.EncryptedStorageTest" time="0.110" />
+    <testcase name="plaintextPrivateStringsNeverReachDatabaseWalPreferencesOrEncryptedFiles" classname="com.vault.storage.EncryptedStorageTest" time="0.916" />
+    <testcase name="passwordProtectedAndMultiPagePdfBytesArePreservedWithoutParsing" classname="com.vault.storage.EncryptedStorageTest" time="0.141" />
+    <testcase name="duplicateSkipPreservesOriginalAndBatchDetectsDuplicates" classname="com.vault.storage.EncryptedStorageTest" time="0.188" />
+    <testcase name="sourceCanDisappearAndStoredCopyStillVerifies" classname="com.vault.storage.EncryptedStorageTest" time="0.149" />
+    <testcase name="interruptedDeletionRecoversAndMissingFilesRemainVisible" classname="com.vault.storage.EncryptedStorageTest" time="0.370" />
+    <testcase name="missingKeysNeverRegenerateOverExistingData" classname="com.vault.storage.EncryptedStorageTest" time="0.314" />
+    <testcase name="invalidEmptyUnknownLengthAndOversizedSourcesAreHandled" classname="com.vault.storage.EncryptedStorageTest" time="0.152" />
+    <testcase name="collectionRemovalRelocatesDocumentsAndNestedCollections" classname="com.vault.storage.EncryptedStorageTest" time="0.143" />
+    <testcase name="distinctContentWithSameFilenameBothPersist" classname="com.vault.storage.EncryptedStorageTest" time="0.147" />
+    <testcase name="wrongKeySwappedIdentityTruncationAndUnsupportedHeaderFailSafely" classname="com.vault.storage.EncryptedStorageTest" time="0.167" />
+    <testcase name="orphanEncryptedFilesAreRetainedAndStorageMetricsAreActual" classname="com.vault.storage.EncryptedStorageTest" time="0.128" />
+    <testcase name="providerGeneratedMetadataIvsAreFreshAndKeyInitializationIsExplicit" classname="com.vault.storage.EncryptedStorageTest" time="0.106" />
+    <testcase name="allImportCrashBoundariesRecoverWithoutLosingCommittedDocuments" classname="com.vault.storage.EncryptedStorageTest" time="1.097" />
+    <testcase name="foreignKeysAndTransactionRollbackAreEnforced" classname="com.vault.storage.EncryptedStorageTest" time="0.076" />
+  </testsuite>
+  <testsuite name="com.vault.storage.SchemaReadinessTest" tests="1" failures="0" errors="0" skipped="0" time="0.045" timestamp="2026-12-30T07:26:48" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5580" />
+    </properties>
+    <testcase name="exportedSchemaCreatesAndValidatesWithoutDestructiveFallback" classname="com.vault.storage.SchemaReadinessTest" time="0.045" />
+  </testsuite>
+</testsuites>

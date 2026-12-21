@@ -1,0 +1,13 @@
+source provider: Synthetic provider previously uninstalled successfully
+provider package absent: True
+airplane mode: 1
+ciphertext before force-stop: 55f84308ffcbb60f0955915b00b7c0fc96a4b802ef0df569503cd2066130bc70  no_backup/vault/documents/8c0021ee-00b0-45b7-b380-a0c5fe7efebc.vault
+old process: 6539
+after-source-removal-force-stop: Stored synthetic sample-a.pdf found; authenticated verification completed; no source provider installed
+ciphertext unchanged after force-stop: True
+reboot requested: True
+Reboot completed: sys.boot_completed=1
+Source provider still absent: True
+After reboot: sample-a.pdf found and authenticated verification completed
+Ciphertext unchanged after reboot: True
+Airplane mode after reboot: 1

@@ -1,0 +1,2 @@
+app/build/outputs/apk/debug/app-debug.apk: bytes=15716966,sha256=7e295fda00ec053b453f1efe603d174b389270fad0866f271b855188130a454f
+app/build/outputs/apk/release/app-release-unsigned.apk: bytes=11033490,sha256=ea9d4a44dfa6940d62272d90577acc6c69d84c2ea52a02139c705c8bd0f5f1dd
