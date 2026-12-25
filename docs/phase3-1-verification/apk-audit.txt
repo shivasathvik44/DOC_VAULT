@@ -1,0 +1,26 @@
+=== debug: /home/capslock/DOC/app/build/outputs/apk/debug/app-debug.apk ===
+size=15925215, sha256=ba9db2aa58e4e1bc921bfb85131c93517036f53de955e6fd0838d5707c4b49a8
+package: name='com.vault.prototype' versionCode='4' versionName='0.3.1' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+permissions: package: com.vault.prototype | permission: com.vault.prototype.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION | uses-permission: name='com.vault.prototype.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+pdf_assets_in_apk=[]
+manifest_flags:
+  A: http://schemas.android.com/apk/res/android:debuggable(0x0101000f)=true
+  A: http://schemas.android.com/apk/res/android:allowBackup(0x01010280)=false
+  A: http://schemas.android.com/apk/res/android:exported(0x01010010)=false
+  A: http://schemas.android.com/apk/res/android:isolatedProcess(0x010103a9)=true
+  A: http://schemas.android.com/apk/res/android:exported(0x01010010)=true
+  A: http://schemas.android.com/apk/res/android:exported(0x01010010)=false
+  A: http://schemas.android.com/apk/res/android:exported(0x01010010)=true
+  A: http://schemas.android.com/apk/res/android:exported(0x01010010)=false
+=== release: /home/capslock/DOC/app/build/outputs/apk/release/app-release-unsigned.apk ===
+size=11197650, sha256=e0780917ed933492db5c56dbe2897a34e3c4ab0ee6089c14aecb0609bfa5f9c4
+package: name='com.vault.prototype' versionCode='4' versionName='0.3.1' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+permissions: package: com.vault.prototype | permission: com.vault.prototype.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION | uses-permission: name='com.vault.prototype.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+pdf_assets_in_apk=[]
+manifest_flags:
+  A: http://schemas.android.com/apk/res/android:allowBackup(0x01010280)=false
+  A: http://schemas.android.com/apk/res/android:exported(0x01010010)=false
+  A: http://schemas.android.com/apk/res/android:isolatedProcess(0x010103a9)=true
+  A: http://schemas.android.com/apk/res/android:exported(0x01010010)=true
+  A: http://schemas.android.com/apk/res/android:exported(0x01010010)=false
+  A: http://schemas.android.com/apk/res/android:exported(0x01010010)=false

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.vault.InMemoryVaultRepositoryTest" tests="24" skipped="0" failures="0" errors="0" timestamp="2026-12-30T14:19:57.538Z" hostname="fedora" time="0.147">
+  <properties/>
+  <testcase name="collection customization preserves contents and stable identity" classname="com.vault.InMemoryVaultRepositoryTest" time="0.064"/>
+  <testcase name="rename trims and modifies timestamp without changing identity" classname="com.vault.InMemoryVaultRepositoryTest" time="0.002"/>
+  <testcase name="batch uses distinct ids and contiguous wallet positions" classname="com.vault.InMemoryVaultRepositoryTest" time="0.003"/>
+  <testcase name="wallet reorder changes only the pinned order" classname="com.vault.InMemoryVaultRepositoryTest" time="0.001"/>
+  <testcase name="other documents remains a valid fixed fallback" classname="com.vault.InMemoryVaultRepositoryTest" time="0.002"/>
+  <testcase name="wallet rejects missing duplicate and foreign ids" classname="com.vault.InMemoryVaultRepositoryTest" time="0.002"/>
+  <testcase name="moving document to missing collection is rejected" classname="com.vault.InMemoryVaultRepositoryTest" time="0.0"/>
+  <testcase name="delete document removes it from wallet and search" classname="com.vault.InMemoryVaultRepositoryTest" time="0.002"/>
+  <testcase name="collection cannot move to missing parent" classname="com.vault.InMemoryVaultRepositoryTest" time="0.001"/>
+  <testcase name="moving document preserves pin and updates hierarchy counts" classname="com.vault.InMemoryVaultRepositoryTest" time="0.0"/>
+  <testcase name="batch import is atomic when a parent is invalid" classname="com.vault.InMemoryVaultRepositoryTest" time="0.001"/>
+  <testcase name="empty collection can be deleted" classname="com.vault.InMemoryVaultRepositoryTest" time="0.001"/>
+  <testcase name="access timestamp does not alter document content" classname="com.vault.InMemoryVaultRepositoryTest" time="0.001"/>
+  <testcase name="arbitrary deep collections have ordered breadcrumbs and inherited counts" classname="com.vault.InMemoryVaultRepositoryTest" time="0.051"/>
+  <testcase name="collection cannot parent itself or move into descendant" classname="com.vault.InMemoryVaultRepositoryTest" time="0.005"/>
+  <testcase name="new sample defaults to other documents and remains unpinned" classname="com.vault.InMemoryVaultRepositoryTest" time="0.001"/>
+  <testcase name="pin is idempotent and unpin normalizes order" classname="com.vault.InMemoryVaultRepositoryTest" time="0.001"/>
+  <testcase name="nonempty deletion refuses direct documents or children" classname="com.vault.InMemoryVaultRepositoryTest" time="0.001"/>
+  <testcase name="empty and oversized document names are rejected atomically" classname="com.vault.InMemoryVaultRepositoryTest" time="0.001"/>
+  <testcase name="safe deletion relocates contents with nested structure intact" classname="com.vault.InMemoryVaultRepositoryTest" time="0.0"/>
+  <testcase name="preferences update does not change sample data" classname="com.vault.InMemoryVaultRepositoryTest" time="0.001"/>
+  <testcase name="safe deletion rejects descendant destination" classname="com.vault.InMemoryVaultRepositoryTest" time="0.0"/>
+  <testcase name="search is case insensitive and includes tags and ancestor collection names" classname="com.vault.InMemoryVaultRepositoryTest" time="0.001"/>
+  <testcase name="defaults contain nine categories and flexible education tree" classname="com.vault.InMemoryVaultRepositoryTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

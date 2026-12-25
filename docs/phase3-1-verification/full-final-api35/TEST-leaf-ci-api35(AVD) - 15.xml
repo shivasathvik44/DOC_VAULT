@@ -1,0 +1,148 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="70" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-30T14:23:55" hostname="localhost">
+  <testsuite name="com.vault.Phase31UiRefinementTest" tests="9" failures="0" errors="0" skipped="0" time="9.241" timestamp="2026-12-30T14:23:55" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5558" />
+    </properties>
+    <testcase name="recentlyAddedDisplaysThreeUnpinnedDocumentsAndOpensViewer" classname="com.vault.Phase31UiRefinementTest" time="1.872" />
+    <testcase name="floatingNavigationHidesOnViewerAndImportRoutes" classname="com.vault.Phase31UiRefinementTest" time="2.300" />
+    <testcase name="skeletonsRespectThresholdRevealWithoutDelayAndCachedTabsNeverFlashSkeletons" classname="com.vault.Phase31UiRefinementTest" time="1.125" />
+    <testcase name="unavailableRuntimeShowsRecoveryWithoutHidingTruth" classname="com.vault.Phase31UiRefinementTest" time="0.328" />
+    <testcase name="longTitleAndLargeFontStackRemainsReadableWithoutOverlapClipping" classname="com.vault.Phase31UiRefinementTest" time="0.415" />
+    <testcase name="floatingNavigationIsTrueOverlayAndLastItemsScrollAboveIt" classname="com.vault.Phase31UiRefinementTest" time="0.753" />
+    <testcase name="layeredStackShowsProgressiveWidthsCappedDepthOverlapAndHitTesting" classname="com.vault.Phase31UiRefinementTest" time="0.932" />
+    <testcase name="navigationIndicatorWorksInReducedMotion" classname="com.vault.Phase31UiRefinementTest" time="0.443" />
+    <testcase name="singleContinuousNavigationIndicatorMovesAndHandlesRapidTaps" classname="com.vault.Phase31UiRefinementTest" time="1.073" />
+  </testsuite>
+  <testsuite name="com.vault.VaultJourneyTest" tests="7" failures="0" errors="0" skipped="0" time="8.374" timestamp="2026-12-30T14:23:55" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5558" />
+    </properties>
+    <testcase name="walletCardExpandsAndReturnsFromPreview" classname="com.vault.VaultJourneyTest" time="0.720" />
+    <testcase name="plannedSecurityIsHonestAndThemeCanChange" classname="com.vault.VaultJourneyTest" time="0.745" />
+    <testcase name="mockImportCreatesUnpinnedDocumentInDefaultCollection" classname="com.vault.VaultJourneyTest" time="1.355" />
+    <testcase name="renameMoveAndPinStaySynchronizedAcrossScreens" classname="com.vault.VaultJourneyTest" time="1.998" />
+    <testcase name="nestedEducationAndTabStateArePreserved" classname="com.vault.VaultJourneyTest" time="0.741" />
+    <testcase name="searchFindsUnpinnedDocumentsOutsideWallet" classname="com.vault.VaultJourneyTest" time="0.911" />
+    <testcase name="userCreatedCollectionCanContainAnotherCollection" classname="com.vault.VaultJourneyTest" time="1.904" />
+  </testsuite>
+  <testsuite name="com.vault.storage.EncryptedStorageTest" tests="20" failures="0" errors="0" skipped="0" time="4.421" timestamp="2026-12-30T14:23:55" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5558" />
+    </properties>
+    <testcase name="cancellationRevocationInterruptedReadsAndInsufficientStorageRollbackBatches" classname="com.vault.storage.EncryptedStorageTest" time="0.336" />
+    <testcase name="repeatedEncryptionUsesDistinctKeysNoncesAndCiphertext" classname="com.vault.storage.EncryptedStorageTest" time="0.127" />
+    <testcase name="tamperingAndInvalidTagsAreRejectedWithoutDeletingFiles" classname="com.vault.storage.EncryptedStorageTest" time="0.120" />
+    <testcase name="roundTripDigestAndLengthMatchOriginalBytes" classname="com.vault.storage.EncryptedStorageTest" time="0.114" />
+    <testcase name="metadataOperationsPreferencesWalletAndHierarchyPersistAcrossReopen" classname="com.vault.storage.EncryptedStorageTest" time="0.494" />
+    <testcase name="initializesEmptyAndDoesNotReseedCustomizations" classname="com.vault.storage.EncryptedStorageTest" time="0.104" />
+    <testcase name="plaintextPrivateStringsNeverReachDatabaseWalPreferencesOrEncryptedFiles" classname="com.vault.storage.EncryptedStorageTest" time="0.150" />
+    <testcase name="passwordProtectedAndMultiPagePdfBytesArePreservedWithoutParsing" classname="com.vault.storage.EncryptedStorageTest" time="0.115" />
+    <testcase name="duplicateSkipPreservesOriginalAndBatchDetectsDuplicates" classname="com.vault.storage.EncryptedStorageTest" time="0.201" />
+    <testcase name="sourceCanDisappearAndStoredCopyStillVerifies" classname="com.vault.storage.EncryptedStorageTest" time="0.113" />
+    <testcase name="interruptedDeletionRecoversAndMissingFilesRemainVisible" classname="com.vault.storage.EncryptedStorageTest" time="0.334" />
+    <testcase name="missingKeysNeverRegenerateOverExistingData" classname="com.vault.storage.EncryptedStorageTest" time="0.304" />
+    <testcase name="invalidEmptyUnknownLengthAndOversizedSourcesAreHandled" classname="com.vault.storage.EncryptedStorageTest" time="0.136" />
+    <testcase name="collectionRemovalRelocatesDocumentsAndNestedCollections" classname="com.vault.storage.EncryptedStorageTest" time="0.127" />
+    <testcase name="distinctContentWithSameFilenameBothPersist" classname="com.vault.storage.EncryptedStorageTest" time="0.144" />
+    <testcase name="wrongKeySwappedIdentityTruncationAndUnsupportedHeaderFailSafely" classname="com.vault.storage.EncryptedStorageTest" time="0.164" />
+    <testcase name="orphanEncryptedFilesAreRetainedAndStorageMetricsAreActual" classname="com.vault.storage.EncryptedStorageTest" time="0.129" />
+    <testcase name="providerGeneratedMetadataIvsAreFreshAndKeyInitializationIsExplicit" classname="com.vault.storage.EncryptedStorageTest" time="0.076" />
+    <testcase name="allImportCrashBoundariesRecoverWithoutLosingCommittedDocuments" classname="com.vault.storage.EncryptedStorageTest" time="1.068" />
+    <testcase name="foreignKeysAndTransactionRollbackAreEnforced" classname="com.vault.storage.EncryptedStorageTest" time="0.065" />
+  </testsuite>
+  <testsuite name="com.vault.storage.PdfViewerJourneyTest" tests="7" failures="0" errors="0" skipped="0" time="15.495" timestamp="2026-12-30T14:23:55" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5558" />
+    </properties>
+    <testcase name="actualPagesNavigationZoomPresentationAndReturnWork" classname="com.vault.storage.PdfViewerJourneyTest" time="4.470" />
+    <testcase name="passwordIsTransientAndWrongPasswordCanRetry" classname="com.vault.storage.PdfViewerJourneyTest" time="2.744" />
+    <testcase name="pinchAndAccessibleZoomControlsCoexist" classname="com.vault.storage.PdfViewerJourneyTest" time="1.503" />
+    <testcase name="pinnedCardReturnsExpandedAndPrivateCoverRemainsOptIn" classname="com.vault.storage.PdfViewerJourneyTest" time="1.813" />
+    <testcase name="pagePositionAndPageCountPersistAcrossActivityRecreation" classname="com.vault.storage.PdfViewerJourneyTest" time="1.838" />
+    <testcase name="passwordDraftDoesNotEnterSavedState" classname="com.vault.storage.PdfViewerJourneyTest" time="1.334" />
+    <testcase name="backgroundingHidesPixelsAndReopensWithFreshAuthentication" classname="com.vault.storage.PdfViewerJourneyTest" time="1.793" />
+  </testsuite>
+  <testsuite name="com.vault.storage.Phase31UxPerformanceTest" tests="1" failures="0" errors="0" skipped="0" time="2.399" timestamp="2026-12-30T14:23:55" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5558" />
+    </properties>
+    <testcase name="measureTabSwitchingCardMotionSearchAndQuickActionsFrameMetrics" classname="com.vault.storage.Phase31UxPerformanceTest" time="2.399" />
+  </testsuite>
+  <testsuite name="com.vault.storage.Phase3AccessTest" tests="12" failures="0" errors="0" skipped="0" time="7.348" timestamp="2026-12-30T14:23:55" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5558" />
+    </properties>
+    <testcase name="bitmapCacheBudgetAndMemoryPressureEvictReferences" classname="com.vault.storage.Phase3AccessTest" time="0.011" />
+    <testcase name="missingWrapKeyPreservesCiphertextAndReleasesFailedLease" classname="com.vault.storage.Phase3AccessTest" time="0.179" />
+    <testcase name="fullAuthenticationRejectsTamperedTailBeforeParserGetsAnyDescriptor" classname="com.vault.storage.Phase3AccessTest" time="0.141" />
+    <testcase name="cancellingAuthenticationReleasesItsLease" classname="com.vault.storage.Phase3AccessTest" time="0.271" />
+    <testcase name="randomReadsContinueAuthenticationAfterVerification" classname="com.vault.storage.Phase3AccessTest" time="0.137" />
+    <testcase name="authenticatedRandomReadsMatchBytesAndDescriptorRejectsWrites" classname="com.vault.storage.Phase3AccessTest" time="0.105" />
+    <testcase name="rendererDeathRevokesAccessAndAllowsFreshSession" classname="com.vault.storage.Phase3AccessTest" time="0.859" />
+    <testcase name="passwordFailureAndRetryNeverRewriteTheProtectedOriginal" classname="com.vault.storage.Phase3AccessTest" time="1.201" />
+    <testcase name="wrongImmutableIdentityAndTruncatedEnvelopeAreRejected" classname="com.vault.storage.Phase3AccessTest" time="0.085" />
+    <testcase name="viewingCreatesNoPersistentPlaintextPdfOrPreviewCache" classname="com.vault.storage.Phase3AccessTest" time="0.455" />
+    <testcase name="malformedAndOversizedPagesFailWithoutDeletingCommittedData" classname="com.vault.storage.Phase3AccessTest" time="0.818" />
+    <testcase name="mixedPagesCroppedZoomAndScannedImagesRenderWithoutChangingOriginal" classname="com.vault.storage.Phase3AccessTest" time="3.086" />
+  </testsuite>
+  <testsuite name="com.vault.storage.Phase3LibraryScaleTest" tests="1" failures="0" errors="0" skipped="0" time="5.513" timestamp="2026-12-30T14:23:55" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5558" />
+    </properties>
+    <testcase name="hundredRealStoredCardsScrollAndSearchWithStableOrder" classname="com.vault.storage.Phase3LibraryScaleTest" time="5.513" />
+  </testsuite>
+  <testsuite name="com.vault.storage.Phase3MigrationTest" tests="1" failures="0" errors="0" skipped="0" time="0.100" timestamp="2026-12-30T14:23:55" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5558" />
+    </properties>
+    <testcase name="v1ToV2PreservesEncryptedFieldsIdentifiersAndPreferences" classname="com.vault.storage.Phase3MigrationTest" time="0.100" />
+  </testsuite>
+  <testsuite name="com.vault.storage.Phase3PerformanceTest" tests="1" failures="0" errors="0" skipped="0" time="13.793" timestamp="2026-12-30T14:23:55" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5558" />
+    </properties>
+    <testcase name="representativeAuthenticationRenderingMemoryAndRepeatedSessionMeasurements" classname="com.vault.storage.Phase3PerformanceTest" time="13.793" />
+  </testsuite>
+  <testsuite name="com.vault.storage.RealPickerJourneyTest" tests="4" failures="0" errors="0" skipped="0" time="17.894" timestamp="2026-12-30T14:23:55" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5558" />
+    </properties>
+    <testcase name="cancellingAReadingImportRollsBackAndPreservesExistingDocuments" classname="com.vault.storage.RealPickerJourneyTest" time="4.090" />
+    <testcase name="cancellingTheSystemPickerDoesNotImportAnything" classname="com.vault.storage.RealPickerJourneyTest" time="2.553" />
+    <testcase name="multiplePickerCommitsTwoIndependentCopiesAsOneBatch" classname="com.vault.storage.RealPickerJourneyTest" time="6.181" />
+    <testcase name="systemPickerImportDetailsAndRecreationRemainOfflineAndPersistent" classname="com.vault.storage.RealPickerJourneyTest" time="5.070" />
+  </testsuite>
+  <testsuite name="com.vault.storage.SchemaReadinessTest" tests="1" failures="0" errors="0" skipped="0" time="0.053" timestamp="2026-12-30T14:23:55" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5558" />
+    </properties>
+    <testcase name="exportedSchemaCreatesAndValidatesWithoutDestructiveFallback" classname="com.vault.storage.SchemaReadinessTest" time="0.053" />
+  </testsuite>
+  <testsuite name="com.vault.storage.SecureRenderingTest" tests="1" failures="0" errors="0" skipped="0" time="0.505" timestamp="2026-12-30T14:23:55" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5558" />
+    </properties>
+    <testcase name="existingEnvelopeOpensThroughAuthenticatedProxyInIsolatedNativeRenderer" classname="com.vault.storage.SecureRenderingTest" time="0.505" />
+  </testsuite>
+  <testsuite name="com.vault.storage.SensitiveStateTest" tests="2" failures="0" errors="0" skipped="0" time="1.207" timestamp="2026-12-30T14:23:55" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5558" />
+    </properties>
+    <testcase name="searchTextIsNotWrittenToSavedState" classname="com.vault.storage.SensitiveStateTest" time="0.459" />
+    <testcase name="editableCollectionNameIsNotWrittenToSavedState" classname="com.vault.storage.SensitiveStateTest" time="0.748" />
+  </testsuite>
+  <testsuite name="com.vault.storage.StreamingBenchmarkTest" tests="2" failures="0" errors="0" skipped="0" time="4.395" timestamp="2026-12-30T14:23:55" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5558" />
+    </properties>
+    <testcase name="representativeSizesAndHundredDocumentLibrary" classname="com.vault.storage.StreamingBenchmarkTest" time="3.910" />
+    <testcase name="unknownLengthStreamCannotExceedMaximumOrBatchLimits" classname="com.vault.storage.StreamingBenchmarkTest" time="0.485" />
+  </testsuite>
+  <testsuite name="com.vault.storage.WalletDragJourneyTest" tests="1" failures="0" errors="0" skipped="0" time="3.714" timestamp="2026-12-30T14:23:55" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5558" />
+    </properties>
+    <testcase name="walletDragPersistsOnceAndEarlierLaterControlsRemainAvailable" classname="com.vault.storage.WalletDragJourneyTest" time="3.714" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,9 @@
+--------- beginning of main
+12-30 17:03:10.968  7408  7422 I VaultRenderBenchmark: stored_library_added=100,all_pinned=true,import_ms=2132,six_wallet_scrolls_ms=264,library_search_ms=314
+12-30 17:03:15.836  7408  7422 I VaultRenderBenchmark: bytes=459,pages=1,auth_ms=13,first_page_ms=458,render_ms=27,main_pss_kib=173493,renderer_pss_kib=66968,renderer_peak_rss_kib=149448,cache_bytes=1440000,main_fds=140,main_handler_ms=0
+12-30 17:03:16.373  7408  7422 I VaultRenderBenchmark: bytes=5227,pages=5,auth_ms=9,first_page_ms=437,render_ms=29,main_pss_kib=175236,renderer_pss_kib=67632,renderer_peak_rss_kib=150956,cache_bytes=2037600,main_fds=140,main_handler_ms=0
+12-30 17:03:17.176  7408  7422 I VaultRenderBenchmark: bytes=10486198,pages=1,auth_ms=65,first_page_ms=547,render_ms=34,main_pss_kib=182295,renderer_pss_kib=77242,renderer_peak_rss_kib=166396,cache_bytes=1440000,main_fds=142,main_handler_ms=0
+12-30 17:03:18.908  7408  7422 I VaultRenderBenchmark: bytes=52429238,pages=1,auth_ms=274,first_page_ms=1047,render_ms=110,main_pss_kib=184143,renderer_pss_kib=118218,renderer_peak_rss_kib=248324,cache_bytes=1440000,main_fds=142,main_handler_ms=0
+12-30 17:03:21.977  7408  7422 I VaultRenderBenchmark: bytes=104857016,pages=1,auth_ms=521,first_page_ms=1641,render_ms=130,main_pss_kib=185054,renderer_pss_kib=169481,renderer_peak_rss_kib=350776,cache_bytes=1440000,main_fds=142,main_handler_ms=0
+12-30 17:03:23.659  7408  7422 I VaultRenderBenchmark: bytes=24313156,pages=6,auth_ms=135,first_page_ms=709,render_ms=59,main_pss_kib=180470,renderer_pss_kib=71363,renderer_peak_rss_kib=163904,cache_bytes=2037600,main_fds=142,main_handler_ms=0
+12-30 17:03:30.279  7408  7422 I VaultRenderBenchmark: repeated_sessions=12,fd_before=136,fd_after=133,main_pss_kib=166754

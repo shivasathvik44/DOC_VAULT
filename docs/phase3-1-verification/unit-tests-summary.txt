@@ -1,0 +1,3 @@
+TEST-com.vault.InMemoryVaultRepositoryTest.xml: tests=24, failures=0, errors=0, skipped=0, time=0.147
+TEST-com.vault.ModelsIndexTest.xml: tests=2, failures=0, errors=0, skipped=0, time=0.027
+TOTAL: tests=26, failures=0, errors=0, skipped=0

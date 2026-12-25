@@ -1,0 +1,11 @@
+Installed Phase 2 APK 0.2.0, imported via system picker, pinned a document and selected Dark; installed Phase 3 with adb install -r, no clearing of data.
+Room version: 1 -> 2
+documents: all 3 original rows/columns byte-identical, including encrypted metadata, identifiers, fingerprints, wallet order and preferences
+collections: all 14 original rows/columns byte-identical, including encrypted metadata, identifiers, fingerprints, wallet order and preferences
+vault_control: all 1 original rows/columns byte-identical, including encrypted metadata, identifiers, fingerprints, wallet order and preferences
+Every original ciphertext SHA-256 unchanged
+Viewer after upgrade UI: [('', 'Close document viewer', '[55,108][113,166]'), ('sample-a', '', '[147,97][309,144]'), ('Other Documents', '', '[147,144][385,178]'), ('', 'Document information', '[841,108][899,166]'), ('', 'Document actions', '[967,108][1025,166]'), ('Unable to display PDF', '', '[63,748][619,816]'), ('The document renderer is unavailable. Retry or view document information.', '', '[63,858][1017,984]'), ('Retry', '', '[126,1063][212,1116]'), ('Back', '', '[99,1231][179,1284]')]
+
+Final APK: original Phase 2 sample-a opens in the actual viewer, shows Page 1 of 5 and Rendered PDF page 1. Existing keys and immutable source identity remain usable.
+Background/recents/foreground: original document reopened after fresh preparation; Back returned to expanded original card.
+After actual viewing and background/return: every original ciphertext checksum still unchanged.

@@ -1,0 +1,11 @@
+Locally generated reportlab text/mixed-size five-page PDF and six synthetic image scans.
+Synthetic detached CMS signed PDF generated with OpenSSL and an ephemeral self-signed test certificate.
+Host verification: CMS Verification successful
+This does not implement signature verification in Vault.
+synthetic-multipage.pdf: 911 bytes
+synthetic-password.pdf: 1641 bytes
+synthetic-viewer.pdf: 5227 bytes
+synthetic-scanned.pdf: 24313156 bytes
+synthetic-unusual.pdf: 1360 bytes
+synthetic-signed.pdf: 33806 bytes
+Additional AES-256 five-page fixture with explicitly chosen synthetic test password generated and reopened successfully.

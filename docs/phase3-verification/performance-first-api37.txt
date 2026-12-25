@@ -1,0 +1,8 @@
+--------- beginning of main
+12-30 16:36:55.905  4282  4304 I VaultRenderBenchmark: bytes=459,pages=1,auth_ms=18,first_page_ms=400,render_ms=25,main_pss_kib=120433,renderer_pss_kib=63356,cache_bytes=1440000,main_fds=117,main_handler_ms=0
+12-30 16:36:56.439  4282  4304 I VaultRenderBenchmark: bytes=5227,pages=5,auth_ms=18,first_page_ms=416,render_ms=33,main_pss_kib=120966,renderer_pss_kib=63685,cache_bytes=2037600,main_fds=117,main_handler_ms=0
+12-30 16:36:57.352  4282  4304 I VaultRenderBenchmark: bytes=10486198,pages=1,auth_ms=71,first_page_ms=567,render_ms=31,main_pss_kib=124957,renderer_pss_kib=73378,cache_bytes=1440000,main_fds=117,main_handler_ms=0
+12-30 16:36:59.121  4282  4304 I VaultRenderBenchmark: bytes=52429238,pages=1,auth_ms=286,first_page_ms=1020,render_ms=78,main_pss_kib=127009,renderer_pss_kib=114341,cache_bytes=1440000,main_fds=117,main_handler_ms=0
+12-30 16:37:02.319  4282  4304 I VaultRenderBenchmark: bytes=104857016,pages=1,auth_ms=522,first_page_ms=1636,render_ms=129,main_pss_kib=129096,renderer_pss_kib=165601,cache_bytes=1440000,main_fds=117,main_handler_ms=0
+12-30 16:37:03.930  4282  4304 I VaultRenderBenchmark: bytes=24313156,pages=6,auth_ms=130,first_page_ms=578,render_ms=53,main_pss_kib=128599,renderer_pss_kib=67750,cache_bytes=2037600,main_fds=117,main_handler_ms=0
+12-30 16:37:10.091  4282  4304 I VaultRenderBenchmark: repeated_sessions=12,fd_before=111,fd_after=111,main_pss_kib=120497

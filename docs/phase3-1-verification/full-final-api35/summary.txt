@@ -1,0 +1,2 @@
+TEST-leaf-ci-api35(AVD) - 15.xml: tests=70, failures=0, errors=0, skipped=0, time=0.000
+TOTAL API 35: tests=70, failures=0, errors=0, skipped=0

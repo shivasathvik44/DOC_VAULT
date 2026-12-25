@@ -1,0 +1,41 @@
+INSTRUMENTATION_STATUS: class=com.vault.storage.PdfViewerJourneyTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.vault.storage.PdfViewerJourneyTest:
+INSTRUMENTATION_STATUS: test=walletDragPersistsOnceAndEarlierLaterControlsRemainAvailable
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.vault.storage.PdfViewerJourneyTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:1017)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:506)
+	at com.vault.storage.PdfViewerJourneyTest.walletDragPersistsOnceAndEarlierLaterControlsRemainAvailable(PdfViewerJourneyTest.kt:270)
+
+INSTRUMENTATION_STATUS: stream=
+Error in walletDragPersistsOnceAndEarlierLaterControlsRemainAvailable(com.vault.storage.PdfViewerJourneyTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:1017)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:506)
+	at com.vault.storage.PdfViewerJourneyTest.walletDragPersistsOnceAndEarlierLaterControlsRemainAvailable(PdfViewerJourneyTest.kt:270)
+
+INSTRUMENTATION_STATUS: test=walletDragPersistsOnceAndEarlierLaterControlsRemainAvailable
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 14.948
+There was 1 failure:
+1) walletDragPersistsOnceAndEarlierLaterControlsRemainAvailable(com.vault.storage.PdfViewerJourneyTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 10000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:1017)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:506)
+	at com.vault.storage.PdfViewerJourneyTest.walletDragPersistsOnceAndEarlierLaterControlsRemainAvailable(PdfViewerJourneyTest.kt:270)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

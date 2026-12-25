@@ -1,0 +1,5 @@
+model=sdk_gphone64_x86_64
+sdk=35
+release=15
+abi=x86_64
+page_size=4096

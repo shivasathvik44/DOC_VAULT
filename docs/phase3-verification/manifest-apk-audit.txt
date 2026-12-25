@@ -1,0 +1,4 @@
+debug: permissions=['com.vault.prototype.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION']; renderer isolatedProcess=true, exported=false
+app/build/outputs/apk/debug/app-debug.apk: size=16271256,sha256=bf27ce4bff29f67c59cd2f0f1d982a4521152d5105c04fb63897371ec5361815; no PDF test assets
+release: permissions=['com.vault.prototype.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION']; renderer isolatedProcess=true, exported=false
+app/build/outputs/apk/release/app-release-unsigned.apk: size=11131902,sha256=c7c40f5b8097ca74f193ece648f1027552f8d4efe3a8afdb3b52f47d51955041; no PDF test assets

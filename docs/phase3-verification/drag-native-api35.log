@@ -1,0 +1,47 @@
+INSTRUMENTATION_STATUS: class=com.vault.storage.PdfViewerJourneyTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.vault.storage.PdfViewerJourneyTest:
+INSTRUMENTATION_STATUS: test=walletDragPersistsOnceAndEarlierLaterControlsRemainAvailable
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.vault.storage.PdfViewerJourneyTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertNotNull(Assert.java:713)
+	at org.junit.Assert.assertNotNull(Assert.java:723)
+	at com.vault.storage.PdfViewerJourneyTest.walletDragPersistsOnceAndEarlierLaterControlsRemainAvailable(PdfViewerJourneyTest.kt:260)
+
+INSTRUMENTATION_STATUS: stream=
+Error in walletDragPersistsOnceAndEarlierLaterControlsRemainAvailable(com.vault.storage.PdfViewerJourneyTest):
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertNotNull(Assert.java:713)
+	at org.junit.Assert.assertNotNull(Assert.java:723)
+	at com.vault.storage.PdfViewerJourneyTest.walletDragPersistsOnceAndEarlierLaterControlsRemainAvailable(PdfViewerJourneyTest.kt:260)
+
+INSTRUMENTATION_STATUS: test=walletDragPersistsOnceAndEarlierLaterControlsRemainAvailable
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 6.597
+There was 1 failure:
+1) walletDragPersistsOnceAndEarlierLaterControlsRemainAvailable(com.vault.storage.PdfViewerJourneyTest)
+java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertNotNull(Assert.java:713)
+	at org.junit.Assert.assertNotNull(Assert.java:723)
+	at com.vault.storage.PdfViewerJourneyTest.walletDragPersistsOnceAndEarlierLaterControlsRemainAvailable(PdfViewerJourneyTest.kt:260)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

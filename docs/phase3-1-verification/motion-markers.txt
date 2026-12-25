@@ -1,0 +1,9 @@
+--------- beginning of main
+12-30 18:59:18.696  7831  7845 I VaultMotionMarker: marker=w2l,offset_ms=700
+12-30 18:59:19.486  7831  7845 I VaultMotionMarker: marker=l2s,offset_ms=1491
+12-30 18:59:20.686  7831  7845 I VaultMotionMarker: marker=s2w,offset_ms=2690
+12-30 18:59:21.727  7831  7845 I VaultMotionMarker: marker=rapid,offset_ms=3732
+12-30 18:59:23.654  7831  7845 I VaultMotionMarker: marker=expand,offset_ms=5659
+12-30 18:59:24.435  7831  7845 I VaultMotionMarker: marker=collapse,offset_ms=6439
+12-30 18:59:25.380  7831  7845 I VaultMotionMarker: marker=drag,offset_ms=7384
+12-30 18:59:32.226  7831  7845 I VaultMotionMarker: marker=quick_menu,offset_ms=14230

@@ -1,0 +1,21 @@
+{
+  "device": "API 35 emulator",
+  "roots": [
+    "cache",
+    "files",
+    "no_backup"
+  ],
+  "files_scanned": 168,
+  "bytes_scanned": 750278,
+  "synthetic_marker_matches": 0,
+  "png_jpeg_file_headers": 0,
+  "pdf_image_file_extensions": 0,
+  "logcat_buffer_bytes": 16282727,
+  "logcat_synthetic_marker_counts": {
+    "PRIVATE_VIEWER_FILENAME": 0,
+    "PRIVATE_TEST_PAGE_": 0,
+    "WRONG_PRIVATE_PASSWORD_MARKER": 0,
+    "VaultSynthetic-Only-123": 0
+  },
+  "limits": "Finite current private-storage/log buffers only; compiled code/packaged synthetic test assets excluded. No guarantee about memory, GPU/kernel buffers, historical evicted logs or filesystem remanence."
+}

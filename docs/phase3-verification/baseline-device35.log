@@ -1,0 +1,13 @@
+
+com.vault.VaultJourneyTest:.......
+com.vault.storage.EncryptedStorageTest:....................
+com.vault.storage.RealPickerJourneyTest:....
+com.vault.storage.SchemaReadinessTest:.
+com.vault.storage.SensitiveStateTest:..
+com.vault.storage.StreamingBenchmarkTest:..
+
+Time: 58.23
+
+OK (36 tests)
+
+
