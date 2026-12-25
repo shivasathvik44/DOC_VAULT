@@ -1,0 +1,13 @@
+# Viewer security boundary
+
+Phase 3 adds protection for actual PDF pixels, not application authentication. FLAG_SECURE is applied before viewer/preview content enters composition and retained through return transitions. Sensitive surfaces are hidden at lifecycle pause/stop; sources, renderer binding, pipes, passwords and bitmap caches are released. Restoring a viewer requires fresh authentication. No PDF password, rendered bitmap, document byte stream or sensitive text draft is saveable state.
+
+A committed read lease pins the same opened ciphertext inode for full verification and subsequent Tink authenticated random reads. Application deletion is refused while in use. No plaintext PDF file, app cache entry, public thumbnail, external viewer grant or key transfer is used. The isolated process receives only a read-only Android proxy descriptor and a transient password; main-process callbacks retain all keys. Rendered raw pixels return through bounded anonymous pipes. A native parser compromise still receives plaintext for this one document and could misrender pixels; isolation does not establish document authenticity.
+
+API 26+ proxy support is required. If unavailable, viewing fails closed. Native API 35+ supports transient LoadParams passwords. Older native APIs report protected content as unsupported. Password-related SecurityException is ambiguous for some security schemes; never claim all such failures prove a wrong password. Strings cannot be guaranteed erased in managed runtimes. No password is persisted or used to rewrite a PDF.
+
+Keystore keys are not authentication-gated. Structural metadata (including last page and preview opt-in) remains visible in Room. The application does not defend against rooted/compromised systems, external cameras, memory inspection or all malicious accessibility services. FLAG_SECURE depends on OS/display enforcement. Covers, if enabled, obey the same secure-window/lifecycle policy and must not be retained across backgrounding. No independent security review or production assurance is implied.
+
+## Phase 4 application boundary
+
+Application authentication now precedes all private UI and repository initialization. A generation-owned permit gates leases, sources, renderer binding/reads and delivery; pause/top-activity loss closes resources even within grace, and full revocation discards private UI/cache ownership. Existing keys/file format remain unchanged and are not cryptographically user-authentication-bound. See [authentication architecture](AUTHENTICATION_ARCHITECTURE.md) and [actual Phase4 verification](../PHASE_4_REPORT.md).
