@@ -1,0 +1,2 @@
+21acb01f2ff20393f1fcbc7fc77e843fdd92556b3176fa5735a0f7019d40a1ef  artifacts/phase4-audit/Vault-0.3.1-audit-debug.apk
+0d733842c0ed8ddedf5db5b4270f034893a74e3662df715ca4eeb32e16b55ebf  artifacts/phase4-audit/Vault-0.3.1-audit-release-unsigned.apk
