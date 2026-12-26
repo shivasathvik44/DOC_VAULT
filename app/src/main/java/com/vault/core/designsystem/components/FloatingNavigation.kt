@@ -65,7 +65,8 @@ fun FloatingNavigationIsland(
     val density = LocalDensity.current
     val pillShape = RoundedCornerShape(VaultRadius.pill)
     val surfaceColor = MaterialTheme.colorScheme.surfaceContainerLowest
-    val borderColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = if (dark) 0.55f else 0.45f)
+    val borderColor =
+        MaterialTheme.colorScheme.outlineVariant.copy(alpha = if (dark) 0.55f else 0.45f)
 
     val tabLefts = remember { FloatArray(PrimaryDestinations.size) }
     val tabWidths = remember { FloatArray(PrimaryDestinations.size) }
@@ -112,7 +113,8 @@ fun FloatingNavigationIsland(
             // Single shared sliding selection highlight beneath all destinations.
             if (indicatorWidth.value > 0f) {
                 Box(
-                    Modifier.offset { IntOffset(indicatorX.value.roundToInt(), 0) }
+                    Modifier.align(androidx.compose.ui.AbsoluteAlignment.TopLeft)
+                        .absoluteOffset { IntOffset(indicatorX.value.roundToInt(), 0) }
                         .testTag("nav-active-indicator")
                         .width(with(density) { indicatorWidth.value.coerceAtLeast(0f).toDp() })
                         .fillMaxHeight()
@@ -147,7 +149,10 @@ fun FloatingNavigationIsland(
                             .onGloballyPositioned { coords ->
                                 val x = coords.positionInParent().x
                                 val w = coords.size.width.toFloat()
-                                if (abs(tabLefts[index] - x) > 0.5f || abs(tabWidths[index] - w) > 0.5f) {
+                                if (
+                                    abs(tabLefts[index] - x) > 0.5f ||
+                                        abs(tabWidths[index] - w) > 0.5f
+                                ) {
                                     tabLefts[index] = x
                                     tabWidths[index] = w
                                     measuredVersion++
@@ -170,11 +175,7 @@ fun FloatingNavigationIsland(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
                     ) {
-                        VaultSymbol(
-                            item.symbol,
-                            tint = foreground,
-                            modifier = Modifier.size(21.dp),
-                        )
+                        VaultSymbol(item.symbol, tint = foreground, modifier = Modifier.size(21.dp))
                         Text(
                             item.label,
                             style = MaterialTheme.typography.labelMedium,
@@ -275,20 +276,17 @@ fun FloatingNavigationHost(
     val imeVisible =
         WindowInsets.ime.getBottom(density) > WindowInsets.navigationBars.getBottom(density)
     val navOverlayInsets =
-        WindowInsets.navigationBars.union(WindowInsets.displayCutout).only(
-            WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal
-        )
+        WindowInsets.navigationBars
+            .union(WindowInsets.displayCutout)
+            .only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal)
     val topInset = safeInsets.calculateTopPadding()
     val bottomInset = safeInsets.calculateBottomPadding()
     val startInset = safeInsets.calculateStartPadding(layoutDirection)
     val endInset = safeInsets.calculateEndPadding(layoutDirection)
     val fontScale = density.fontScale.coerceAtLeast(1f)
-    val estimatedNavHeight =
-        maxOf(VaultSize.navigation, (48 + 18 * fontScale).dp)
+    val estimatedNavHeight = maxOf(VaultSize.navigation, (48 + 18 * fontScale).dp)
 
-    BoxWithConstraints(
-        Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
-    ) {
+    BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         val narrow = maxWidth < 350.dp
         val gutter = if (narrow) 14.dp else VaultSpacing.screen
         val contentPadding =

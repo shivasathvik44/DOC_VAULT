@@ -80,8 +80,7 @@ data class Collection(
 )
 
 /** Planned configuration is metadata only: no simulated security switches. */
-@Immutable
-data class FutureSecurityConfiguration(val available: Boolean = false)
+@Immutable data class FutureSecurityConfiguration(val available: Boolean = false)
 
 @Immutable
 data class AppPreferences(
@@ -93,16 +92,13 @@ data class AppPreferences(
 )
 
 @Immutable
-private class VaultSnapshotIndex(
-    documents: List<Document>,
-    collections: List<Collection>,
-) {
+private class VaultSnapshotIndex(documents: List<Document>, collections: List<Collection>) {
     val collectionsById: Map<String, Collection> = collections.associateBy { it.id }
     val documentsById: Map<String, Document> = documents.associateBy { it.id }
     val childrenByParent: Map<String?, List<Collection>> =
-        collections.groupBy { it.parentCollectionId }.mapValues { (_, list) ->
-            list.sortedBy { it.sortPosition }
-        }
+        collections
+            .groupBy { it.parentCollectionId }
+            .mapValues { (_, list) -> list.sortedBy { it.sortPosition } }
     val documentsByParent: Map<String, List<Document>> = documents.groupBy { it.parentCollectionId }
     val pinnedDocuments: List<Document> =
         documents.filter { it.isPinned }.sortedBy { it.walletPosition }
@@ -121,28 +117,31 @@ private class VaultSnapshotIndex(
                 .thenBy { it.id }
         )
 
-    val ancestorsByCollection: Map<String, List<Collection>>
-    val pathByCollection: Map<String, String>
-    val documentCountByCollection: Map<String, Int>
+    // Cache only visited breadcrumbs; eagerly retaining every full chain is quadratic in depth.
+    private val ancestry =
+        object : LinkedHashMap<String, List<Collection>>(16, 0.75f, true) {
+            override fun removeEldestEntry(
+                eldest: MutableMap.MutableEntry<String, List<Collection>>?
+            ) = size > 32
+        }
 
-    init {
-        val ancestors = HashMap<String, List<Collection>>(collections.size)
-        val paths = HashMap<String, String>(collections.size)
-        for (collection in collections) {
-            val chain = ArrayList<Collection>(4)
-            val seen = HashSet<String>(4)
-            var cursor: Collection? = collection
+    @Synchronized
+    fun ancestors(id: String): List<Collection> =
+        ancestry.getOrPut(id) {
+            val chain = ArrayList<Collection>()
+            val seen = HashSet<String>()
+            var cursor = collectionsById[id]
             while (cursor != null && seen.add(cursor.id)) {
                 chain.add(cursor)
                 cursor = collectionsById[cursor.parentCollectionId]
             }
             chain.reverse()
-            ancestors[collection.id] = chain
-            paths[collection.id] = chain.joinToString(" / ") { it.name }
+            chain.toList()
         }
-        ancestorsByCollection = ancestors
-        pathByCollection = paths
 
+    val documentCountByCollection: Map<String, Int>
+
+    init {
         // Iterative bottom-up count accumulation (cycle-safe, handles 100+ depth levels).
         val order = ArrayList<String>(collections.size)
         val seenOrder = HashSet<String>(collections.size)
@@ -179,9 +178,8 @@ data class VaultSnapshot(
     val storage: StorageMetrics = StorageMetrics(),
     val recoveryNotices: List<String> = emptyList(),
 ) {
-    private val index: VaultSnapshotIndex by lazy(LazyThreadSafetyMode.PUBLICATION) {
-        VaultSnapshotIndex(documents, collections)
-    }
+    private val index: VaultSnapshotIndex by
+        lazy(LazyThreadSafetyMode.PUBLICATION) { VaultSnapshotIndex(documents, collections) }
 
     /** Precompute lookup tables off the main thread before delivering snapshots to Compose. */
     fun warmIndex(): VaultSnapshot {
@@ -203,7 +201,7 @@ data class VaultSnapshot(
         (if (excludePinned) index.recentUnpinnedDocuments else index.recentAllDocuments).take(limit)
 
     fun ancestors(id: String?): List<Collection> =
-        if (id == null) emptyList() else index.ancestorsByCollection[id].orEmpty()
+        if (id == null) emptyList() else index.ancestors(id)
 
     fun descendantIds(id: String): Set<String> {
         val result = mutableSetOf<String>()
@@ -218,7 +216,8 @@ data class VaultSnapshot(
 
     fun documentCount(id: String): Int = index.documentCountByCollection[id] ?: 0
 
-    fun path(id: String?): String = if (id == null) "" else index.pathByCollection[id].orEmpty()
+    fun path(id: String?): String =
+        if (id == null) "" else index.ancestors(id).joinToString(" / ") { it.name }
 
     fun searchDocuments(query: String): List<Document> {
         val q = query.trim()
