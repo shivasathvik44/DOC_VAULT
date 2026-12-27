@@ -1,7 +1,5 @@
 package com.vault.core.navigation
 
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
@@ -19,6 +17,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
+import androidx.core.content.edit
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -44,16 +43,20 @@ import com.vault.feature.wallet.WalletScreen
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun VaultApp(model: VaultViewModel = viewModel(factory = VaultViewModel.Factory)) {
+    val securityHost = com.vault.core.auth.LocalSecurityHost.current
     val snapshot by model.state.collectAsStateWithLifecycle()
+    LaunchedEffect(snapshot.runtimeStatus, snapshot.preferences.theme) {
+        if (snapshot.runtimeStatus == RuntimeStatus.Ready)
+            securityHost?.vault?.securityPreferences?.edit {
+                putString("theme", snapshot.preferences.theme.name)
+            }
+    }
     val importing by model.importState.collectAsStateWithLifecycle()
     val verifying by model.verifying.collectAsStateWithLifecycle()
 
     if (snapshot.runtimeStatus == RuntimeStatus.Unavailable) {
         VaultTheme(snapshot.preferences) {
-            Surface(
-                Modifier.fillMaxSize(),
-                color = MaterialTheme.colorScheme.background,
-            ) {
+            Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                 Column(
                     Modifier.fillMaxSize().safeDrawingPadding().padding(24.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
@@ -70,10 +73,7 @@ fun VaultApp(model: VaultViewModel = viewModel(factory = VaultViewModel.Factory)
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error,
                     )
-                    Button(
-                        { model.retryOpen() },
-                        shape = RoundedCornerShape(VaultRadius.pill),
-                    ) {
+                    Button({ model.retryOpen() }, shape = RoundedCornerShape(VaultRadius.pill)) {
                         Text("Try opening again")
                     }
                 }
@@ -91,32 +91,12 @@ fun VaultApp(model: VaultViewModel = viewModel(factory = VaultViewModel.Factory)
                 if (route == "library/root" || route == "collection/{id}") "library" else route
             val currentParent =
                 if (route == "collection/{id}") entry?.arguments?.getString("id") else null
-            var importParent by rememberSaveable { mutableStateOf(OTHER_COLLECTION_ID) }
             var quick by remember { mutableStateOf(false) }
             val mainHandler = remember { android.os.Handler(android.os.Looper.getMainLooper()) }
             var pendingPickerRunnable by remember { mutableStateOf<Runnable?>(null) }
             DisposableEffect(Unit) {
                 onDispose { pendingPickerRunnable?.let(mainHandler::removeCallbacks) }
             }
-            val singlePicker =
-                rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-                    quick = false
-                    if (uri != null) {
-                        model.importer?.select(listOf(uri), importParent)
-                        nav.navigate("import/false")
-                    } else model.inform("PDF selection cancelled")
-                }
-            val multiplePicker =
-                rememberLauncherForActivityResult(
-                    ActivityResultContracts.OpenMultipleDocuments()
-                ) { uris ->
-                    quick = false
-                    if (uris.isNotEmpty()) {
-                        model.importer?.select(uris, importParent)
-                        nav.navigate("import/true")
-                    } else model.inform("PDF selection cancelled")
-                }
-
             val view = LocalView.current
             val dark = LocalVaultDark.current
             LaunchedEffect(dark, view) {
@@ -266,28 +246,56 @@ fun VaultApp(model: VaultViewModel = viewModel(factory = VaultViewModel.Factory)
                                                 listOf("library/root", "collection/{id}")
                                     val modalRoute =
                                         targetState.destination.route in
-                                            listOf("document/{id}", "details/{id}", "import/{multiple}")
+                                            listOf(
+                                                "document/{id}",
+                                                "details/{id}",
+                                                "import/{multiple}",
+                                            )
                                     when {
                                         nestedForward && !reduced ->
-                                            fadeIn(tween(destDuration, easing = VaultMotionTokens.easing)) +
+                                            fadeIn(
+                                                tween(
+                                                    destDuration,
+                                                    easing = VaultMotionTokens.easing,
+                                                )
+                                            ) +
                                                 slideInHorizontally(
-                                                    tween(destDuration, easing = VaultMotionTokens.easing)
-                                                ) { it / 14 }
+                                                    tween(
+                                                        destDuration,
+                                                        easing = VaultMotionTokens.easing,
+                                                    )
+                                                ) {
+                                                    it / 14
+                                                }
                                         modalRoute && !reduced ->
                                             fadeIn(tween(sharedDuration)) +
-                                                scaleIn(tween(sharedDuration), initialScale = 0.975f)
-                                        else ->
-                                            fadeIn(tween(destDuration, easing = VaultMotionTokens.easing)) +
                                                 scaleIn(
-                                                    tween(destDuration, easing = VaultMotionTokens.easing),
+                                                    tween(sharedDuration),
+                                                    initialScale = 0.975f,
+                                                )
+                                        else ->
+                                            fadeIn(
+                                                tween(
+                                                    destDuration,
+                                                    easing = VaultMotionTokens.easing,
+                                                )
+                                            ) +
+                                                scaleIn(
+                                                    tween(
+                                                        destDuration,
+                                                        easing = VaultMotionTokens.easing,
+                                                    ),
                                                     initialScale =
                                                         if (reduced) 1f
-                                                        else VaultMotionTokens.destinationRevealScale,
+                                                        else
+                                                            VaultMotionTokens.destinationRevealScale,
                                                 )
                                     }
                                 },
                                 exitTransition = {
-                                    fadeOut(tween(destExitDuration, easing = VaultMotionTokens.easing))
+                                    fadeOut(
+                                        tween(destExitDuration, easing = VaultMotionTokens.easing)
+                                    )
                                 },
                                 popEnterTransition = {
                                     fadeIn(tween(destDuration, easing = VaultMotionTokens.easing))
@@ -299,25 +307,42 @@ fun VaultApp(model: VaultViewModel = viewModel(factory = VaultViewModel.Factory)
                                                 listOf("library/root", "collection/{id}")
                                     val modalPop =
                                         initialState.destination.route in
-                                            listOf("document/{id}", "details/{id}", "import/{multiple}")
+                                            listOf(
+                                                "document/{id}",
+                                                "details/{id}",
+                                                "import/{multiple}",
+                                            )
                                     when {
                                         nestedPop && !reduced ->
                                             fadeOut(tween(destExitDuration)) +
                                                 slideOutHorizontally(
-                                                    tween(destDuration, easing = VaultMotionTokens.easing)
-                                                ) { it / 14 }
+                                                    tween(
+                                                        destDuration,
+                                                        easing = VaultMotionTokens.easing,
+                                                    )
+                                                ) {
+                                                    it / 14
+                                                }
                                         modalPop && !reduced ->
                                             fadeOut(tween(sharedDuration / 2)) +
-                                                scaleOut(tween(sharedDuration), targetScale = 0.975f)
+                                                scaleOut(
+                                                    tween(sharedDuration),
+                                                    targetScale = 0.975f,
+                                                )
                                         else ->
                                             fadeOut(
-                                                tween(destExitDuration, easing = VaultMotionTokens.easing)
+                                                tween(
+                                                    destExitDuration,
+                                                    easing = VaultMotionTokens.easing,
+                                                )
                                             )
                                     }
                                 },
                             ) {
                                 composable("wallet") {
-                                    CompositionLocalProvider(LocalVaultAnimatedScope provides this) {
+                                    CompositionLocalProvider(
+                                        LocalVaultAnimatedScope provides this
+                                    ) {
                                         WalletScreen(
                                             snapshot = snapshot,
                                             padding = padding,
@@ -345,7 +370,9 @@ fun VaultApp(model: VaultViewModel = viewModel(factory = VaultViewModel.Factory)
                                                 onDocumentActions = onDocumentActions,
                                                 onCollectionActions = onCollectionActions,
                                                 onLayout = { layout ->
-                                                    model.preference { it.copy(libraryLayout = layout) }
+                                                    model.preference {
+                                                        it.copy(libraryLayout = layout)
+                                                    }
                                                 },
                                                 onCreate = {
                                                     createParent = null
@@ -413,7 +440,9 @@ fun VaultApp(model: VaultViewModel = viewModel(factory = VaultViewModel.Factory)
                                 }
                                 composable("document/{id}") { viewer ->
                                     val id = viewer.arguments?.getString("id").orEmpty()
-                                    CompositionLocalProvider(LocalVaultAnimatedScope provides this) {
+                                    CompositionLocalProvider(
+                                        LocalVaultAnimatedScope provides this
+                                    ) {
                                         if (model.isDemo) {
                                             DocumentViewerScreen(
                                                 snapshot.document(id),
@@ -496,7 +525,13 @@ fun VaultApp(model: VaultViewModel = viewModel(factory = VaultViewModel.Factory)
                                                 { name, parent, icon, color ->
                                                     var id: String? = null
                                                     model.performAwait("Collection created") {
-                                                        id = createCollection(name, parent, icon, color)
+                                                        id =
+                                                            createCollection(
+                                                                name,
+                                                                parent,
+                                                                icon,
+                                                                color,
+                                                            )
                                                     }
                                                     id
                                                 },
@@ -526,9 +561,10 @@ fun VaultApp(model: VaultViewModel = viewModel(factory = VaultViewModel.Factory)
                             pendingPickerRunnable?.let(mainHandler::removeCallbacks)
                             val launch = Runnable {
                                 pendingPickerRunnable = null
-                                importParent = currentParent ?: OTHER_COLLECTION_ID
-                                if (multiple) multiplePicker.launch(arrayOf("application/pdf"))
-                                else singlePicker.launch(arrayOf("application/pdf"))
+                                securityHost?.selectPdf(
+                                    multiple,
+                                    currentParent ?: OTHER_COLLECTION_ID,
+                                )
                             }
                             pendingPickerRunnable = launch
                             mainHandler.postDelayed(launch, 64L)
@@ -614,7 +650,9 @@ fun VaultApp(model: VaultViewModel = viewModel(factory = VaultViewModel.Factory)
                     onDismissRequest = { panel = null },
                     containerColor = MaterialTheme.colorScheme.surface,
                     shape = RoundedCornerShape(VaultRadius.sheet),
-                    title = { Text("Document information", style = MaterialTheme.typography.titleMedium) },
+                    title = {
+                        Text("Document information", style = MaterialTheme.typography.titleMedium)
+                    },
                     text = {
                         Column(
                             Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState())
@@ -782,18 +820,45 @@ fun VaultApp(model: VaultViewModel = viewModel(factory = VaultViewModel.Factory)
                     true,
                 )
             }
+            if (ready && securityHost?.selection?.value != null) {
+                AlertDialog(
+                    onDismissRequest = { securityHost.selection.value = null },
+                    title = { Text("PDF selection ready") },
+                    text = {
+                        Text(
+                            "Continue organizing the selection returned by Android? Nothing is imported until you save."
+                        )
+                    },
+                    confirmButton = {
+                        TextButton({
+                            val selected = securityHost.consumeSelection()
+                            if (selected != null) {
+                                model.importer?.select(selected.uris, selected.parent)
+                                nav.navigate("import/${selected.multiple}")
+                            } else model.inform("Selection expired. Choose the PDF again.")
+                        }) {
+                            Text("Continue import")
+                        }
+                    },
+                    dismissButton = {
+                        TextButton({ securityHost.selection.value = null }) { Text("Discard") }
+                    },
+                )
+            }
             if (panel == "privacy") {
                 AlertDialog(
                     onDismissRequest = { panel = null },
                     containerColor = MaterialTheme.colorScheme.surface,
                     shape = RoundedCornerShape(VaultRadius.sheet),
-                    title = { Text("Personal by design", style = MaterialTheme.typography.titleMedium) },
+                    title = {
+                        Text("Personal by design", style = MaterialTheme.typography.titleMedium)
+                    },
                     text = {
                         Text(
                             if (model.isDemo)
                                 "Fictional in-memory demonstration. No PDF files are stored."
                             else
-                                "Vault stores independent encrypted PDF copies locally, without accounts, network integration, analytics or cloud sync. Sensitive names, filenames and tags are encrypted fields. Structural metadata remains visible.\n\nActual viewer and preview surfaces apply Android screenshot protection and release content when backgrounded. App authentication and portable backup are not implemented. An unlocked or compromised device/process can access the running vault.\n\nDevelopment build: use synthetic PDFs only. Clearing data, uninstalling, losing keys or losing this device may permanently destroy access. Keep your original documents elsewhere.",
+                                "Vault stores independent encrypted PDF copies locally, without accounts, network integration, analytics or cloud sync. Sensitive names, filenames and tags are encrypted fields. Structural metadata remains visible.\n\nAndroid authentication gates access in Vault. Private windows use screenshot protection; locking revokes application sessions and PDF access. Existing data keys are not user-authentication-bound. Portable backup is unavailable. A compromised device or process remains outside this boundary.\n\nDevelopment build: use synthetic PDFs only. Clearing data, uninstalling, losing keys or losing this device may permanently destroy access. Keep your original documents elsewhere.",
                             style = MaterialTheme.typography.bodyMedium,
                         )
                     },

@@ -223,7 +223,9 @@ fun AddDocumentScreen(
                             state.phase == ImportPhase.Saving
                     ) {
                         LinearProgressIndicator(
-                            progress = { (state.bytesRead.toFloat() / state.totalBytes).coerceIn(0f, 1f) },
+                            progress = {
+                                (state.bytesRead.toFloat() / state.totalBytes).coerceIn(0f, 1f)
+                            },
                             modifier = Modifier.fillMaxWidth(),
                         )
                         Text(
@@ -237,10 +239,7 @@ fun AddDocumentScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     if (state.phase != ImportPhase.Finalizing) {
-                        OutlinedButton(
-                            { leave() },
-                            shape = RoundedCornerShape(VaultRadius.pill),
-                        ) {
+                        OutlinedButton({ leave() }, shape = RoundedCornerShape(VaultRadius.pill)) {
                             Text("Cancel import")
                         }
                     } else {

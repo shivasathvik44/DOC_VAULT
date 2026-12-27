@@ -12,7 +12,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -22,6 +22,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.vault.core.auth.*
 import com.vault.core.common.formatBytes
 import com.vault.core.designsystem.components.*
 import com.vault.core.designsystem.theme.LocalVaultDark
@@ -47,6 +48,35 @@ fun SettingsScreen(
     onManage: () -> Unit,
     onPrivacy: () -> Unit,
 ) {
+    val host = LocalSecurityHost.current
+    var timeoutDialog by remember { mutableStateOf(false) }
+    val timeout = host?.vault?.sessions?.timeout ?: LockTimeout.Immediately
+    if (timeoutDialog && host != null)
+        AlertDialog(
+            onDismissRequest = { timeoutDialog = false },
+            title = { Text("Lock after leaving Vault") },
+            text = {
+                ProtectDialogTouches()
+                Column {
+                    LockTimeout.entries.forEach { option ->
+                        TextButton(
+                            {
+                                timeoutDialog = false
+                                host.changeTimeout(option)
+                            },
+                            Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                        ) {
+                            Text(option.label)
+                        }
+                    }
+                    Text(
+                        "Screen-off and manual lock always lock immediately. Changing this preference requires recent Android authentication.",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+            },
+            confirmButton = { TextButton({ timeoutDialog = false }) { Text("Cancel") } },
+        )
     val prefs = snapshot.preferences
     val pinnedCount = snapshot.pinned().size
     val storageSummary =
@@ -59,69 +89,101 @@ fun SettingsScreen(
             )
         }
 
-    val viewerRows =
-        remember {
-            listOf(
-                SettingsRowData(
-                    "viewer-default",
-                    "Default view",
-                    "Fit to width · page position remembered",
-                    Symbol.Document,
-                ),
-                SettingsRowData(
-                    "viewer-preview",
-                    "Private card previews",
-                    "Off by default · enable per document in viewer Tools",
-                    Symbol.Expand,
-                ),
-                SettingsRowData(
-                    "viewer-secure",
-                    "Viewer screenshot protection",
-                    "Enabled before document pixels appear",
-                    Symbol.Shield,
-                ),
-                SettingsRowData(
-                    "viewer-bg",
-                    "Background privacy",
-                    "Pages hidden and reading access released",
-                    Symbol.Device,
-                ),
-            )
-        }
+    val viewerRows = remember {
+        listOf(
+            SettingsRowData(
+                "viewer-default",
+                "Default view",
+                "Fit to width · page position remembered",
+                Symbol.Document,
+            ),
+            SettingsRowData(
+                "viewer-preview",
+                "Private card previews",
+                "Off by default · enable per document in viewer Tools",
+                Symbol.Expand,
+            ),
+            SettingsRowData(
+                "viewer-secure",
+                "Viewer screenshot protection",
+                "Enabled before document pixels appear",
+                Symbol.Shield,
+            ),
+            SettingsRowData(
+                "viewer-bg",
+                "Background privacy",
+                "Pages hidden and reading access released",
+                Symbol.Device,
+            ),
+        )
+    }
     val securityRows =
-        remember {
-            listOf(
-                SettingsRowData("sec-lock", "App lock", "Planned", Symbol.Shield, planned = true),
-                SettingsRowData(
-                    "sec-bio",
-                    "Biometric unlock",
-                    "Planned",
-                    Symbol.Identity,
-                    planned = true,
-                ),
-                SettingsRowData(
-                    "sec-auto",
-                    "Automatic lock",
-                    "Planned",
-                    Symbol.Settings,
-                    planned = true,
-                ),
-                SettingsRowData(
-                    "sec-screen",
-                    "Screenshot protection",
-                    "Planned",
-                    Symbol.Device,
-                    planned = true,
-                ),
-                SettingsRowData(
-                    "sec-recents",
-                    "Hide content from recent apps",
-                    "Planned",
-                    Symbol.Library,
-                    planned = true,
-                ),
-            )
-        }
+        listOf(
+            SettingsRowData(
+                "sec-lock",
+                "App lock",
+                if (host == null) "Demonstration only" else "Required · Android authentication",
+                Symbol.Shield,
+            ),
+            SettingsRowData(
+                "sec-bio",
+                "Strong biometrics",
+                if (host?.authenticator?.strongAvailable == true) "Available"
+                else "Not available or not enrolled · use device screen lock",
+                Symbol.Identity,
+            ),
+            SettingsRowData(
+                "sec-credential",
+                "Device screen lock",
+                if (host?.authenticator?.credentialAvailable == true)
+                    "Available · verified by Android"
+                else "Configure in Android security settings",
+                Symbol.Device,
+            ),
+            SettingsRowData(
+                "sec-auto",
+                "Automatic lock",
+                timeout.label,
+                Symbol.Settings,
+                onClick =
+                    if (host == null) null
+                    else {
+                        { timeoutDialog = true }
+                    },
+            ),
+            SettingsRowData(
+                "sec-screen",
+                "Screenshot protection",
+                "Enabled across private screens · Android FLAG_SECURE",
+                Symbol.Shield,
+            ),
+            SettingsRowData(
+                "sec-recents",
+                "Recent-app protection",
+                "Secure window · explicit suppression on Android 13+",
+                Symbol.Library,
+            ),
+            SettingsRowData(
+                "sec-encryption",
+                "Document encryption",
+                "Encrypted at rest · existing data keys are not user-authentication-bound",
+                Symbol.Shield,
+            ),
+            SettingsRowData(
+                "sec-now",
+                "Lock Vault now",
+                "Revoke this session and close document access",
+                Symbol.Shield,
+                onClick = host?.let { { it.lockVault() } },
+            ),
+            SettingsRowData(
+                "sec-info",
+                "Security information",
+                "Application access control, key policy and recovery limits",
+                Symbol.Info,
+                onClick = onPrivacy,
+            ),
+        )
     val storageRows =
         remember(
             snapshot.documents.size,
@@ -131,7 +193,12 @@ fun SettingsScreen(
             onManage,
         ) {
             listOf(
-                SettingsRowData("st-docs", "Documents", "${snapshot.documents.size}", Symbol.Document),
+                SettingsRowData(
+                    "st-docs",
+                    "Documents",
+                    "${snapshot.documents.size}",
+                    Symbol.Document,
+                ),
                 SettingsRowData(
                     "st-cols",
                     "Collections",
@@ -152,29 +219,28 @@ fun SettingsScreen(
                 ),
             )
         }
-    val backupRows =
-        remember {
-            listOf(
-                SettingsRowData(
-                    "bak-export",
-                    "Export encrypted backup",
-                    "Unavailable in Phase 3.1",
-                    Symbol.Document,
-                    planned = true,
-                ),
-                SettingsRowData(
-                    "bak-restore",
-                    "Restore from backup",
-                    "Unavailable in Phase 3.1",
-                    Symbol.Folder,
-                    planned = true,
-                ),
-            )
-        }
+    val backupRows = remember {
+        listOf(
+            SettingsRowData(
+                "bak-export",
+                "Export encrypted backup",
+                "Unavailable · planned for a later phase",
+                Symbol.Document,
+                planned = true,
+            ),
+            SettingsRowData(
+                "bak-restore",
+                "Restore from backup",
+                "Unavailable · planned for a later phase",
+                Symbol.Folder,
+                planned = true,
+            ),
+        )
+    }
     val aboutRows =
         remember(onPrivacy) {
             listOf(
-                SettingsRowData("ab-ver", "Vault.", "0.3.1 · Development build", Symbol.Wallet),
+                SettingsRowData("ab-ver", "Vault.", "0.4.0 · Development build", Symbol.Wallet),
                 SettingsRowData(
                     "ab-offline",
                     "Offline by design",
@@ -220,10 +286,7 @@ fun SettingsScreen(
                 Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp)) {
                     Text("Theme", style = MaterialTheme.typography.titleSmall)
                     Spacer(Modifier.height(10.dp))
-                    ThemeSelector(
-                        prefs.theme,
-                        { onPreferences(prefs.copy(theme = it)) },
-                    )
+                    ThemeSelector(prefs.theme, { onPreferences(prefs.copy(theme = it)) })
                 }
             }
         }
@@ -232,7 +295,8 @@ fun SettingsScreen(
                 SettingsItem(
                     "Library layout",
                     if (prefs.libraryLayout == LibraryLayout.Grid) "Grid" else "List",
-                    symbol = if (prefs.libraryLayout == LibraryLayout.Grid) Symbol.Grid else Symbol.List,
+                    symbol =
+                        if (prefs.libraryLayout == LibraryLayout.Grid) Symbol.Grid else Symbol.List,
                     onClick = {
                         onPreferences(
                             prefs.copy(
@@ -273,7 +337,7 @@ fun SettingsScreen(
         item("security-intro") {
             GroupedSurfaceItem(position = GroupPosition.Top) {
                 Text(
-                    "Files and sensitive metadata are encrypted at rest. App lock and vault-wide screen privacy controls remain planned. Use synthetic PDFs only.",
+                    "Android authentication is required to access Vault. Locking revokes application access; existing encryption keys themselves are not authentication-bound. Use synthetic PDFs only.",
                     Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -282,7 +346,9 @@ fun SettingsScreen(
         }
         itemsIndexed(securityRows, key = { _, row -> row.key }) { idx, row ->
             GroupedSurfaceItem(
-                position = if (idx == securityRows.lastIndex) GroupPosition.Bottom else GroupPosition.Middle
+                position =
+                    if (idx == securityRows.lastIndex) GroupPosition.Bottom
+                    else GroupPosition.Middle
             ) {
                 SettingsItem(row.title, row.detail, row.planned, row.symbol, row.onClick)
             }
@@ -303,7 +369,8 @@ fun SettingsScreen(
         }
         itemsIndexed(backupRows, key = { _, row -> row.key }) { idx, row ->
             GroupedSurfaceItem(
-                position = if (idx == backupRows.lastIndex) GroupPosition.Bottom else GroupPosition.Middle
+                position =
+                    if (idx == backupRows.lastIndex) GroupPosition.Bottom else GroupPosition.Middle
             ) {
                 SettingsItem(row.title, row.detail, row.planned, row.symbol, row.onClick)
             }
@@ -325,9 +392,7 @@ fun SettingsScreen(
             }
         }
 
-        item("notice") {
-            PrototypeNotice(Modifier.padding(top = 20.dp))
-        }
+        item("notice") { PrototypeNotice(Modifier.padding(top = 20.dp)) }
     }
 }
 
@@ -374,7 +439,8 @@ private fun GroupedSurfaceItem(position: GroupPosition, content: @Composable () 
             GroupPosition.Middle -> RoundedCornerShape(0.dp)
             GroupPosition.Bottom -> RoundedCornerShape(bottomStart = r, bottomEnd = r)
         }
-    val borderColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = if (dark) 0.48f else 0.36f)
+    val borderColor =
+        MaterialTheme.colorScheme.outlineVariant.copy(alpha = if (dark) 0.48f else 0.36f)
     Column(
         Modifier.fillMaxWidth()
             .then(
@@ -478,11 +544,7 @@ fun ThemeSelector(
             val active = selected == theme
             Surface(
                 Modifier.weight(1f)
-                    .selectable(
-                        active,
-                        onClick = { onSelect(theme) },
-                        role = Role.RadioButton,
-                    ),
+                    .selectable(active, onClick = { onSelect(theme) }, role = Role.RadioButton),
                 shape = RoundedCornerShape(14.dp),
                 color =
                     if (active) MaterialTheme.colorScheme.secondaryContainer

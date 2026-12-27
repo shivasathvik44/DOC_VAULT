@@ -69,7 +69,9 @@ fun DocumentViewerScreen(
         onDispose { controller?.show(WindowInsetsCompat.Type.systemBars()) }
     }
     BackHandler(fullscreen) { fullscreen = false }
-    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).safeDrawingPadding()) {
+    Box(
+        Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).safeDrawingPadding()
+    ) {
         Column(Modifier.fillMaxSize()) {
             if (!fullscreen) {
                 Surface(color = MaterialTheme.colorScheme.surface, shadowElevation = 2.dp) {
@@ -128,7 +130,10 @@ fun DocumentViewerScreen(
                             { zoom = (zoom - .25f).coerceAtLeast(1f) },
                             enabled = zoom > 1f,
                         )
-                        Text("${(zoom * 100).toInt()}%", style = MaterialTheme.typography.labelLarge)
+                        Text(
+                            "${(zoom * 100).toInt()}%",
+                            style = MaterialTheme.typography.labelLarge,
+                        )
                         VaultIconButton(
                             Symbol.ZoomIn,
                             "Zoom in",

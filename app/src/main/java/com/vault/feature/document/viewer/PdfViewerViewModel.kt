@@ -35,9 +35,11 @@ class PdfViewerViewModel(private val app: VaultApplication) : ViewModel() {
     fun open(documentId: String, restorePage: Int, password: CharArray? = null) {
         if (mutable.value.phase in listOf("verifying", "opening", "first") && password == null)
             return
+        val resumePage =
+            if (id == documentId && mutable.value.phase == "paused") page else restorePage
         release()
         id = documentId
-        page = restorePage.coerceAtLeast(0)
+        page = resumePage.coerceAtLeast(0)
         val epoch = ++generation
         mutable.value = PdfViewerState("verifying", page = page, generation = epoch)
         opening =
@@ -152,19 +154,21 @@ class PdfViewerViewModel(private val app: VaultApplication) : ViewModel() {
         saving =
             viewModelScope.launch {
                 delay(350)
-                app.repository.await().viewerProgress(id, index)
+                runCatching { app.repository.await().viewerProgress(id, index) }
             }
     }
 
     fun cover(enabled: Boolean) {
-        viewModelScope.launch { app.repository.await().viewerProgress(id, cover = enabled) }
+        viewModelScope.launch {
+            runCatching { app.repository.await().viewerProgress(id, cover = enabled) }
+        }
     }
 
     fun pause() {
         if (id.isNotEmpty() && mutable.value.pages > 0)
             viewModelScope.launch(start = CoroutineStart.UNDISPATCHED) {
                 withContext(NonCancellable + Dispatchers.IO) {
-                    app.repository.await().viewerProgress(id, page)
+                    runCatching { app.repository.await().viewerProgress(id, page) }
                 }
             }
         release()

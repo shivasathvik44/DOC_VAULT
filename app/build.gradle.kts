@@ -12,9 +12,12 @@ android {
         applicationId = "com.vault.prototype"
         minSdk = 26
         targetSdk = 37
-        versionCode = 4
-        versionName = "0.3.1"
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        versionCode = 5
+        versionName = "0.4.0"
+        testInstrumentationRunner =
+            if (providers.gradleProperty("vaultRealAuthTests").orNull == "true")
+                "androidx.test.runner.AndroidJUnitRunner"
+            else "com.vault.VaultTestRunner"
     }
     buildFeatures {
         compose = true
@@ -44,6 +47,7 @@ dependencies {
     androidTestImplementation(libs.room.testing)
     androidTestImplementation(libs.uiautomator)
     implementation(libs.androidx.core)
+    implementation(libs.androidx.biometric)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime)
     implementation(libs.androidx.lifecycle.viewmodel)

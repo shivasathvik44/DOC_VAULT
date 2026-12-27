@@ -26,6 +26,8 @@ private constructor(private val context: Context, private val source: Authentica
     Closeable {
     private val closed = AtomicBoolean()
     private val pipes = ConcurrentHashMap.newKeySet<ParcelFileDescriptor>()
+    private val bindingLock = Any()
+    private var bindingContinuation: CancellableContinuation<IPdfRenderer>? = null
     private var bound = false
     private var connection: ServiceConnection? = null
     private var remote: IPdfRenderer? = null
@@ -49,7 +51,11 @@ private constructor(private val context: Context, private val source: Authentica
                 val conn =
                     object : ServiceConnection {
                         override fun onServiceConnected(name: ComponentName, binder: IBinder) {
-                            if (closed.get()) return
+                            if (closed.get() || !source.permit.isAuthorized()) {
+                                continuation.cancel()
+                                return
+                            }
+                            bindingContinuation = null
                             val api = IPdfRenderer.Stub.asInterface(binder)
                             remote = api
                             if (continuation.isActive) continuation.resume(api)
@@ -76,20 +82,24 @@ private constructor(private val context: Context, private val source: Authentica
                                 continuation.resumeWithException(PdfProblem("disconnected"))
                         }
                     }
-                connection = conn
-                val intent = Intent(context, IsolatedPdfRenderService::class.java)
-                bound =
-                    if (Build.VERSION.SDK_INT >= 29)
-                        context.bindIsolatedService(
-                            intent,
-                            Context.BIND_AUTO_CREATE,
-                            java.util.UUID.randomUUID().toString().replace("-", ""),
-                            context.mainExecutor,
-                            conn,
-                        )
-                    else context.bindService(intent, conn, Context.BIND_AUTO_CREATE)
-                if (!bound && continuation.isActive)
-                    continuation.resumeWithException(PdfProblem("unavailable"))
+                synchronized(bindingLock) {
+                    checkOpen()
+                    bindingContinuation = continuation
+                    connection = conn
+                    val intent = Intent(context, IsolatedPdfRenderService::class.java)
+                    bound =
+                        if (Build.VERSION.SDK_INT >= 29)
+                            context.bindIsolatedService(
+                                intent,
+                                Context.BIND_AUTO_CREATE,
+                                java.util.UUID.randomUUID().toString().replace("-", ""),
+                                context.mainExecutor,
+                                conn,
+                            )
+                        else context.bindService(intent, conn, Context.BIND_AUTO_CREATE)
+                    if (!bound && continuation.isActive)
+                        continuation.resumeWithException(PdfProblem("unavailable"))
+                }
                 continuation.invokeOnCancellation { close() }
             }
         }
@@ -99,6 +109,7 @@ private constructor(private val context: Context, private val source: Authentica
             checkOpen()
             val size = remote!!.pageSize(page)
             if (size.size != 2 || size.any { it !in 1..14400 }) throw PdfProblem("dimensions")
+            checkOpen()
             PageSize(size[0], size[1])
         }
 
@@ -149,12 +160,14 @@ private constructor(private val context: Context, private val source: Authentica
         }
 
     private fun checkOpen() {
+        source.permit.check()
         if (source.failed) throw PdfProblem("authentication")
         if (closed.get() || disconnected) throw PdfProblem("disconnected")
     }
 
     override fun close() {
         if (!closed.compareAndSet(false, true)) return
+        source.permit.forget(this)
         pipes.forEach {
             try {
                 it.close()
@@ -162,13 +175,14 @@ private constructor(private val context: Context, private val source: Authentica
         }
         pipes.clear()
         source.close()
-        if (bound) {
-            bound = false
-            connection?.let {
-                try {
-                    context.unbindService(it)
-                } catch (_: Exception) {}
+        synchronized(bindingLock) {
+            bindingContinuation?.cancel()
+            bindingContinuation = null
+            if (bound) {
+                bound = false
+                connection?.let { runCatching { context.unbindService(it) } }
             }
+            connection = null
         }
         remote = null
     }
@@ -181,6 +195,7 @@ private constructor(private val context: Context, private val source: Authentica
         ): PdfRenderSession {
             val session = PdfRenderSession(context.applicationContext, source)
             try {
+                source.permit.track(session)
                 val api = withTimeout(10000) { session.bind() }
                 val result =
                     withContext(Dispatchers.IO) {
@@ -192,6 +207,7 @@ private constructor(private val context: Context, private val source: Authentica
                 session.pages =
                     result.getInt("pages").also { if (it !in 1..10000) throw PdfProblem("limits") }
                 session.passwordUsed = password != null
+                session.checkOpen()
                 return session
             } catch (e: Throwable) {
                 session.close()

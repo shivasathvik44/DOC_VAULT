@@ -18,7 +18,53 @@ class PdfImportCoordinator(
     private var sources: List<PdfSource> = emptyList()
     private var job: Job? = null
 
+    private var revoked = false
+
+    fun revoke() {
+        revoked = true
+        job?.cancel()
+        sources = emptyList()
+        mutable.value = ImportState()
+    }
+
+    fun suspendAccess() {
+        if (
+            revoked ||
+                state.value.phase !in
+                    setOf(
+                        ImportPhase.Selecting,
+                        ImportPhase.Organize,
+                        ImportPhase.Preparing,
+                        ImportPhase.Reading,
+                        ImportPhase.Saving,
+                        ImportPhase.Duplicates,
+                        ImportPhase.Finalizing,
+                    )
+        )
+            return
+        val active = job
+        val prepared = state.value.prepared
+        active?.cancel()
+        sources = emptyList()
+        mutable.value =
+            ImportState(
+                ImportPhase.Failed,
+                error =
+                    "Access was paused. Check Library for completed documents, then choose the PDF again.",
+            )
+        scope.launch {
+            active?.join()
+            if (prepared != null) runCatching { repository.cancelImport(prepared.batchId) }
+        }
+    }
+
+    private fun authorize() {
+        check(!revoked)
+        repository.permit.check()
+    }
+
     fun select(uris: List<Uri>, parent: String = OTHER_COLLECTION_ID) {
+        authorize()
         if (state.value.busy || state.value.phase == ImportPhase.Duplicates) return
         mutable.value = ImportState(ImportPhase.Selecting, suggestedParent = parent)
         job =
@@ -29,6 +75,7 @@ class PdfImportCoordinator(
                         withContext(Dispatchers.IO) {
                             uris.distinct().map { ContentUriSource.inspect(resolver, it) }
                         }
+                    authorize()
                     mutable.value =
                         ImportState(
                             ImportPhase.Organize,
@@ -44,6 +91,7 @@ class PdfImportCoordinator(
     }
 
     fun submit(options: ImportOptions) {
+        authorize()
         if (state.value.phase !in listOf(ImportPhase.Organize, ImportPhase.Failed)) return
         val initial = state.value
         mutable.value = initial.copy(phase = ImportPhase.Preparing, error = null)
@@ -52,6 +100,7 @@ class PdfImportCoordinator(
                 try {
                     val prepared =
                         repository.prepareImport(sources, options) { index, bytes, total ->
+                            authorize()
                             mutable.value =
                                 initial.copy(
                                     phase = ImportPhase.Saving,
@@ -60,6 +109,7 @@ class PdfImportCoordinator(
                                     totalBytes = total,
                                 )
                         }
+                    authorize()
                     if (prepared.duplicates.isNotEmpty())
                         mutable.value =
                             initial.copy(phase = ImportPhase.Duplicates, prepared = prepared)
@@ -71,6 +121,7 @@ class PdfImportCoordinator(
     }
 
     fun resolve(keepIds: Set<String>) {
+        authorize()
         val prepared = state.value.prepared ?: return
         if (state.value.phase != ImportPhase.Duplicates) return
         mutable.value = state.value.copy(phase = ImportPhase.Finalizing)
@@ -87,6 +138,7 @@ class PdfImportCoordinator(
     private suspend fun finalize(prepared: PreparedImport, keepIds: Set<String>) {
         mutable.value = state.value.copy(phase = ImportPhase.Finalizing)
         val ids = repository.commitImport(prepared, keepIds)
+        authorize()
         mutable.value =
             state.value.copy(phase = ImportPhase.Complete, completedIds = ids, prepared = null)
         sources = emptyList()
@@ -122,6 +174,7 @@ class PdfImportCoordinator(
     }
 
     private fun fail(error: Exception) {
+        if (revoked || !repository.permit.isAuthorized()) return
         if (error is CancellationException && state.value.phase == ImportPhase.Cancelling) return
         mutable.value =
             state.value.copy(

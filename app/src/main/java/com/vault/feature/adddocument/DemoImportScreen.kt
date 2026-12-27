@@ -74,10 +74,7 @@ fun DemoImportScreen(
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        VaultSurface(
-            cornerRadius = VaultRadius.card,
-            color = MaterialTheme.colorScheme.surface,
-        ) {
+        VaultSurface(cornerRadius = VaultRadius.card, color = MaterialTheme.colorScheme.surface) {
             Column(
                 Modifier.fillMaxWidth().padding(22.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,

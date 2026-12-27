@@ -3,11 +3,11 @@ package com.vault.feature.document.viewer
 import android.view.WindowManager
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
@@ -129,15 +129,10 @@ fun PdfViewerScreen(
     }
 
     Column(
-        Modifier.fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .safeDrawingPadding()
+        Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).safeDrawingPadding()
     ) {
         if (!full) {
-            Surface(
-                color = MaterialTheme.colorScheme.surface,
-                shadowElevation = 2.dp,
-            ) {
+            Surface(color = MaterialTheme.colorScheme.surface, shadowElevation = 2.dp) {
                 Row(
                     Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -165,9 +160,7 @@ fun PdfViewerScreen(
                 }
             }
         }
-        BoxWithConstraints(
-            Modifier.weight(1f).fillMaxWidth().vaultDocumentBounds(document.id)
-        ) {
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().vaultDocumentBounds(document.id)) {
             val viewportHeight = maxHeight
             when {
                 !visible || state.phase == "paused" ->
@@ -279,8 +272,7 @@ fun PdfViewerScreen(
                                 ),
                     ) {
                         Column(
-                            Modifier.fillMaxWidth()
-                                .padding(start = 14.dp, end = 14.dp, top = 10.dp)
+                            Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 10.dp)
                         ) {
                             Row(
                                 Modifier.horizontalScroll(rememberScrollState()),
@@ -472,6 +464,7 @@ private fun PdfPasswordDialog(
             shape = RoundedCornerShape(VaultRadius.sheet),
             title = { Text("PDF password", style = MaterialTheme.typography.titleMedium) },
             text = {
+                com.vault.core.auth.ProtectDialogTouches()
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
                         if (rejected)

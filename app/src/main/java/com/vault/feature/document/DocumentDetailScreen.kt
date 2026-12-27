@@ -106,13 +106,8 @@ fun DocumentDetailScreen(
         ) {
             Text("Open document")
         }
-        VaultSurface(
-            cornerRadius = VaultRadius.medium,
-            color = MaterialTheme.colorScheme.surface,
-        ) {
-            Box(Modifier.fillMaxWidth().padding(18.dp)) {
-                DocumentInformation(document, path)
-            }
+        VaultSurface(cornerRadius = VaultRadius.medium, color = MaterialTheme.colorScheme.surface) {
+            Box(Modifier.fillMaxWidth().padding(18.dp)) { DocumentInformation(document, path) }
         }
         OutlinedButton(
             onVerify,

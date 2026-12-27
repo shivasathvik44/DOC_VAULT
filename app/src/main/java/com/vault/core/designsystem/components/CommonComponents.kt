@@ -189,7 +189,10 @@ fun EmptyState(
     ) {
         Box(
             Modifier.size(64.dp)
-                .background(MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.72f), CircleShape),
+                .background(
+                    MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.72f),
+                    CircleShape,
+                ),
             contentAlignment = Alignment.Center,
         ) {
             VaultSymbol(
@@ -236,10 +239,7 @@ fun BreadcrumbNavigation(ancestors: List<Collection>, onNavigate: (String?) -> U
                 modifier = Modifier.size(11.dp),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            BreadcrumbChip(
-                collection.name,
-                active = idx == ancestors.lastIndex,
-            ) {
+            BreadcrumbChip(collection.name, active = idx == ancestors.lastIndex) {
                 onNavigate(collection.id)
             }
         }
@@ -287,7 +287,10 @@ fun ConfirmationDialog(
         containerColor = MaterialTheme.colorScheme.surface,
         shape = RoundedCornerShape(VaultRadius.sheet),
         title = { Text(title, style = MaterialTheme.typography.titleMedium) },
-        text = { Text(message, style = MaterialTheme.typography.bodyMedium) },
+        text = {
+            com.vault.core.auth.ProtectDialogTouches()
+            Text(message, style = MaterialTheme.typography.bodyMedium)
+        },
         confirmButton = {
             TextButton(
                 onConfirm,

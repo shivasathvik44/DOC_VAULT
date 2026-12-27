@@ -81,6 +81,7 @@ class VaultViewModel(
         return try {
             val repo = repository ?: throw VaultFailure(FailureCode.StorageUnavailable)
             repo.operation()
+            currentCoroutineContext().ensureActive()
             if (success != null) feedback.send(success)
             true
         } catch (e: CancellationException) {
@@ -113,6 +114,8 @@ class VaultViewModel(
         viewModelScope.launch {
             try {
                 (repository as? PersistentVaultRepository)?.retryInitialization()
+            } catch (_: com.vault.core.auth.AuthorizationExpired) {
+                // Revocation owns navigation and feedback.
             } finally {
                 retrying = false
             }
@@ -132,6 +135,19 @@ class VaultViewModel(
                 verifyingMutable.value = false
             }
         }
+    }
+
+    fun suspendImportAccess() {
+        importer?.suspendAccess()
+    }
+
+    override fun onCleared() {
+        importer?.revoke()
+        importer = null
+        repository = null
+        mutable.value = VaultSnapshot(runtimeStatus = RuntimeStatus.Loading)
+        importMutable.value = ImportState()
+        feedback.close()
     }
 
     companion object {
