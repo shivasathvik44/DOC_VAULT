@@ -5,6 +5,7 @@ import android.os.*
 import android.os.storage.StorageManager
 import android.system.ErrnoException
 import android.system.OsConstants
+import com.vault.core.auth.SessionPermit
 import com.vault.core.common.*
 import java.io.Closeable
 import java.io.FileInputStream
@@ -18,6 +19,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  */
 class SecureReadLease
 internal constructor(
+    internal val permit: SessionPermit,
     internal val input: FileInputStream,
     internal val documentId: String,
     internal val storageId: String,
@@ -27,11 +29,21 @@ internal constructor(
 ) : Closeable {
     private val closed = AtomicBoolean()
 
+    init {
+        try {
+            permit.track(this)
+        } catch (e: Throwable) {
+            close()
+            throw e
+        }
+    }
+
     override fun close() {
         if (closed.compareAndSet(false, true))
             try {
                 input.close()
             } finally {
+                permit.forget(this)
                 release()
             }
     }
@@ -44,6 +56,9 @@ internal constructor(
     val length: Long,
     private val lease: SecureReadLease,
 ) : Closeable {
+    val permit
+        get() = lease.permit
+
     private val closed = AtomicBoolean()
     private val lock = Any()
     private var thread: HandlerThread? = null
@@ -51,8 +66,18 @@ internal constructor(
     var failed = false
         private set
 
+    init {
+        try {
+            permit.track(this)
+        } catch (e: Throwable) {
+            close()
+            throw e
+        }
+    }
+
     fun read(offset: Long, size: Int, data: ByteArray): Int =
         synchronized(lock) {
+            permit.check()
             if (closed.get() || failed) throw VaultFailure(FailureCode.Integrity)
             require(offset >= 0 && size >= 0 && size <= data.size)
             if (offset >= length) return 0
@@ -66,6 +91,7 @@ internal constructor(
                     if (n == 0) throw VaultFailure(FailureCode.Integrity)
                     read += n
                 }
+                permit.check()
                 read
             } catch (e: Exception) {
                 failed = true
@@ -76,6 +102,7 @@ internal constructor(
 
     /** No writable descriptor, pipe or persistent plaintext file is used as renderer input. */
     fun descriptor(context: Context): ParcelFileDescriptor {
+        permit.check()
         check(thread == null)
         val worker = HandlerThread("vault-authenticated-reads").also { it.start() }
         thread = worker
@@ -85,7 +112,10 @@ internal constructor(
                 .openProxyFileDescriptor(
                     ParcelFileDescriptor.MODE_READ_ONLY,
                     object : ProxyFileDescriptorCallback() {
-                        override fun onGetSize(): Long = length
+                        override fun onGetSize(): Long {
+                            permit.check()
+                            return length
+                        }
 
                         override fun onRead(offset: Long, size: Int, data: ByteArray): Int =
                             try {
@@ -108,6 +138,7 @@ internal constructor(
 
     override fun close() {
         if (closed.compareAndSet(false, true)) {
+            permit.forget(this)
             synchronized(lock) {
                 try {
                     channel.close()
