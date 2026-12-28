@@ -42,6 +42,10 @@ class RealPickerJourneyTest {
         val selected = device.wait(Until.findObject(By.text("sample-a.pdf")), 10000)
         assertNotNull("Synthetic provider document must appear in the real system picker", selected)
         selected!!.click()
+        compose.waitUntil(15000) {
+            compose.onAllNodesWithText("Continue import").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithText("Continue import").performClick()
         compose.waitUntil(10000) {
             compose.onAllNodesWithText("Encrypt & import").fetchSemanticsNodes().isNotEmpty()
         }
@@ -105,7 +109,7 @@ class RealPickerJourneyTest {
                 .fetchSemanticsNodes()
                 .isNotEmpty()
         }
-        val repository =
+        var repository =
             kotlinx.coroutines.runBlocking {
                 (compose.activity.application as com.vault.VaultApplication).repository.await()
             }
@@ -129,6 +133,16 @@ class RealPickerJourneyTest {
             ) ?: device.findObject(By.text("OPEN")) ?: device.findObject(By.text("Open"))
         assertNotNull("System picker must offer the multiple-selection action", accept)
         accept!!.click()
+        compose.waitUntil(15000) {
+            compose.onAllNodesWithText("Continue import").fetchSemanticsNodes().isNotEmpty()
+        }
+        assertFalse(repository.permit.isAuthorized())
+        assertTrue(repository.state.value.documents.isEmpty())
+        repository =
+            kotlinx.coroutines.runBlocking {
+                (compose.activity.application as com.vault.VaultApplication).repository.await()
+            }
+        compose.onNodeWithText("Continue import").performClick()
         compose.waitUntil(10000) {
             compose.onAllNodesWithText("Encrypt & import").fetchSemanticsNodes().isNotEmpty()
         }
@@ -175,7 +189,7 @@ class RealPickerJourneyTest {
                 .fetchSemanticsNodes()
                 .isNotEmpty()
         }
-        val repository =
+        var repository =
             kotlinx.coroutines.runBlocking {
                 (compose.activity.application as com.vault.VaultApplication).repository.await()
             }
@@ -189,6 +203,16 @@ class RealPickerJourneyTest {
         val slow = device.wait(Until.findObject(By.text("sample-slow.pdf")), 10000)
         assertNotNull(slow)
         slow!!.click()
+        compose.waitUntil(15000) {
+            compose.onAllNodesWithText("Continue import").fetchSemanticsNodes().isNotEmpty()
+        }
+        assertFalse(repository.permit.isAuthorized())
+        assertTrue(repository.state.value.documents.isEmpty())
+        repository =
+            kotlinx.coroutines.runBlocking {
+                (compose.activity.application as com.vault.VaultApplication).repository.await()
+            }
+        compose.onNodeWithText("Continue import").performClick()
         compose.waitUntil(10000) {
             compose.onAllNodesWithText("Encrypt & import").fetchSemanticsNodes().isNotEmpty()
         }
@@ -229,7 +253,7 @@ class RealPickerJourneyTest {
                 .fetchSemanticsNodes()
                 .isNotEmpty()
         }
-        val repository =
+        var repository =
             kotlinx.coroutines.runBlocking {
                 (compose.activity.application as com.vault.VaultApplication).repository.await()
             }
@@ -256,6 +280,12 @@ class RealPickerJourneyTest {
                 .fetchSemanticsNodes()
                 .isNotEmpty()
         }
+        assertFalse(repository.permit.isAuthorized())
+        assertTrue(repository.state.value.documents.isEmpty())
+        repository =
+            kotlinx.coroutines.runBlocking {
+                (compose.activity.application as com.vault.VaultApplication).repository.await()
+            }
         assertEquals(before, repository.state.value.documents.size)
     }
 }

@@ -95,7 +95,12 @@ class PdfViewerJourneyTest {
         ready()
         compose.onNodeWithContentDescription("Next page").performClick()
         ready(2)
+        val app = compose.activity.application as VaultApplication
+        val epoch = app.sessions.current().generation
         compose.activityRule.scenario.recreate()
+        println(
+            "PHASE4_CONFIG before=$epoch after=${app.sessions.state.value.generation} phase=${app.sessions.state.value.phase}"
+        )
         ready(2)
         val repository = runBlocking {
             (compose.activity.application as VaultApplication).repository.await()
@@ -159,6 +164,21 @@ class PdfViewerJourneyTest {
         )
         compose.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
         compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
+        // Full automatic locking discards the private viewer route; test-only auth returns Wallet.
+        compose.waitUntil(15000) {
+            compose.onAllNodesWithTag("nav-wallet").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithContentDescription("PDF page 1").assertDoesNotExist()
+        compose.waitUntil(15000) {
+            compose
+                .onAllNodesWithContentDescription("Search all documents and collections")
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+        }
+        compose
+            .onNodeWithContentDescription("Search all documents and collections")
+            .performTextInput(title)
+        compose.onAllNodes(hasText(title) and !hasSetTextAction()).onLast().performClick()
         ready()
         compose.onNodeWithContentDescription("PDF page 1").assertExists()
     }
@@ -205,7 +225,30 @@ class PdfViewerJourneyTest {
             compose.onAllNodesWithTag("wallet-stack").fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag("wallet-stack").performScrollToNode(hasText(title))
+        val titleBounds = compose.onNodeWithText(title).fetchSemanticsNode().boundsInRoot
+        val islandTop =
+            compose
+                .onNodeWithTag("floating-navigation-overlay")
+                .fetchSemanticsNode()
+                .boundsInRoot
+                .top
+        println("PHASE4 wallet_title_bottom=${titleBounds.bottom} floating_overlay_top=$islandTop")
+        if (titleBounds.bottom >= islandTop) {
+            compose.onNodeWithTag("wallet-stack").performSemanticsAction(
+                androidx.compose.ui.semantics.SemanticsActions.ScrollBy
+            ) {
+                it(0f, titleBounds.bottom - islandTop + 64f)
+            }
+            compose.waitForIdle()
+        }
+        assertTrue(
+            "Physical card tap must clear the floating navigation overlay",
+            compose.onNodeWithText(title).fetchSemanticsNode().boundsInRoot.bottom < islandTop,
+        )
         compose.onNodeWithText(title).performClick()
+        compose.waitUntil(10000) {
+            compose.onAllNodesWithText("Open document").fetchSemanticsNodes().isNotEmpty()
+        }
         compose.onNodeWithText("Open document").performScrollTo().performClick()
         ready()
         compose.onNodeWithText("Tools").performClick()

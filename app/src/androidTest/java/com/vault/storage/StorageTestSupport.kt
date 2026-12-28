@@ -93,7 +93,8 @@ class Harness(val hook: (StorageBoundary) -> Unit = {}, val free: (() -> Long)? 
     var scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     var database = VaultDatabase.open(context, root)
     val storage = if (free == null) DocumentStorage(root) else DocumentStorage(root, free)
-    var repo = PersistentVaultRepository(database, storage, keys, scope, hook)
+    var permit = com.vault.TestAuthorization.permit()
+    var repo = PersistentVaultRepository(database, storage, keys, scope, permit, hook)
 
     suspend fun start(): Harness {
         repo.initialize()
@@ -106,7 +107,8 @@ class Harness(val hook: (StorageBoundary) -> Unit = {}, val free: (() -> Long)? 
         repo.close()
         scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         database = VaultDatabase.open(context, root)
-        repo = PersistentVaultRepository(database, storage, keys, scope, hook)
+        permit = com.vault.TestAuthorization.permit()
+        repo = PersistentVaultRepository(database, storage, keys, scope, permit, hook)
         repo.initialize()
     }
 

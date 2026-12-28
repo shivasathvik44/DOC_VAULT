@@ -92,7 +92,7 @@ class VaultJourneyTest {
     }
 
     @Test
-    fun plannedSecurityIsHonestAndThemeCanChange() {
+    fun securityPolicyIsHonestAndThemeCanChange() {
         compose.onNodeWithTag("nav-settings").performClick()
         compose.onNodeWithText("Dark", useUnmergedTree = true).performClick()
         compose.onNodeWithText("Light", useUnmergedTree = true).performClick()
@@ -100,7 +100,7 @@ class VaultJourneyTest {
             .onNodeWithTag("settings-list")
             .performScrollToNode(hasText("App lock"))
             .assertExists()
-        compose.onAllNodesWithText("Planned").onFirst().assertExists()
+        compose.onNodeWithText("Demonstration only").assertExists()
         compose.onNodeWithContentDescription("Add document or collection").assertDoesNotExist()
     }
 

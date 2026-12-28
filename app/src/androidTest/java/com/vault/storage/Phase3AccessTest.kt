@@ -101,6 +101,7 @@ class Phase3AccessTest {
             val row = h.database.dao().documents().single()
             val wrong =
                 SecureReadLease(
+                    com.vault.TestAuthorization.permit(),
                     FileInputStream(h.storage.final(row.storageId)),
                     UUID.randomUUID().toString(),
                     row.storageId,

@@ -22,20 +22,20 @@ class WalletDragJourneyTest {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val device = UiDevice.getInstance(instrumentation)
         val app = instrumentation.targetContext.applicationContext as VaultApplication
-        val repo = app.repository.await()
-        val prefix = "REORDER_${UUID.randomUUID()}"
-        repeat(2) { index ->
-            val prepared =
-                repo.prepareImport(
-                    listOf(
-                        SyntheticPdf(filename = "$prefix-$index.pdf", marker = "$prefix-$index")
-                    ),
-                    ImportOptions("$prefix-$index", pin = true),
-                ) { _, _, _ ->
-                }
-            repo.commitImport(prepared)
-        }
         ActivityScenario.launch(MainActivity::class.java).use {
+            val repo = app.repository.await()
+            val prefix = "REORDER_${UUID.randomUUID()}"
+            repeat(2) { index ->
+                val prepared =
+                    repo.prepareImport(
+                        listOf(
+                            SyntheticPdf(filename = "$prefix-$index.pdf", marker = "$prefix-$index")
+                        ),
+                        ImportOptions("$prefix-$index", pin = true),
+                    ) { _, _, _ ->
+                    }
+                repo.commitImport(prepared)
+            }
             val edit = device.wait(Until.findObject(By.text("Edit order")), 10000)
             assertNotNull(edit)
             edit!!.click()

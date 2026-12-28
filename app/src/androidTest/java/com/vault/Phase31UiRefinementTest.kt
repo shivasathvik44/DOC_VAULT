@@ -53,7 +53,9 @@ class Phase31UiRefinementTest {
             activity.setContent {
                 if (fontScale != null) {
                     val base = LocalDensity.current
-                    CompositionLocalProvider(LocalDensity provides Density(base.density, fontScale)) {
+                    CompositionLocalProvider(
+                        LocalDensity provides Density(base.density, fontScale)
+                    ) {
                         VaultApp(model)
                     }
                 } else {
@@ -63,6 +65,35 @@ class Phase31UiRefinementTest {
         }
         compose.waitForIdle()
         return repo
+    }
+
+    @Test
+    fun navigationIndicatorMatchesPhysicalBoundsInRtl() {
+        compose.activityRule.scenario.onActivity { activity ->
+            activity.setContent {
+                var selected by androidx.compose.runtime.remember { mutableStateOf("wallet") }
+                CompositionLocalProvider(
+                    androidx.compose.ui.platform.LocalLayoutDirection provides
+                        androidx.compose.ui.unit.LayoutDirection.Rtl,
+                    LocalReducedMotion provides true,
+                ) {
+                    VaultTheme {
+                        com.vault.core.designsystem.components.FloatingNavigationIsland(
+                            selected,
+                            { selected = it },
+                        )
+                    }
+                }
+            }
+        }
+        for (route in listOf("wallet", "library", "settings")) {
+            compose.onNodeWithTag("nav-$route").performClick()
+            compose.waitForIdle()
+            val tab = compose.onNodeWithTag("nav-$route").fetchSemanticsNode().boundsInRoot
+            val indicator =
+                compose.onNodeWithTag("nav-active-indicator").fetchSemanticsNode().boundsInRoot
+            assertEquals("RTL $route center", tab.center.x, indicator.center.x, 2f)
+        }
     }
 
     @Test
@@ -81,11 +112,17 @@ class Phase31UiRefinementTest {
         val addBounds = compose.onNodeWithTag("nav-add-button").fetchSemanticsNode().boundsInRoot
         assertTrue(addBounds.left > navSettings.right)
 
-        // Scrolling to bottom moves the final item completely above the floating navigation overlay.
-        compose.onNodeWithTag("wallet-stack").performScrollToNode(hasText("Just what you need, when you need it."))
+        // Scrolling to bottom moves the final item completely above the floating navigation
+        // overlay.
+        compose
+            .onNodeWithTag("wallet-stack")
+            .performScrollToNode(hasText("Just what you need, when you need it."))
         compose.waitForIdle()
         val footerBounds =
-            compose.onNodeWithText("Just what you need, when you need it.").fetchSemanticsNode().boundsInRoot
+            compose
+                .onNodeWithText("Just what you need, when you need it.")
+                .fetchSemanticsNode()
+                .boundsInRoot
         val overlayAfter =
             compose.onNodeWithTag("floating-navigation-overlay").fetchSemanticsNode().boundsInRoot
         assertTrue(
@@ -100,7 +137,8 @@ class Phase31UiRefinementTest {
 
         compose.onNodeWithTag("nav-settings").performClick()
         compose.onNodeWithTag("nav-add-button").assertDoesNotExist()
-        val settingsBounds = compose.onNodeWithTag("settings-list").fetchSemanticsNode().boundsInRoot
+        val settingsBounds =
+            compose.onNodeWithTag("settings-list").fetchSemanticsNode().boundsInRoot
         assertTrue(settingsBounds.bottom >= overlayBounds.bottom - 2f)
     }
 
@@ -124,20 +162,29 @@ class Phase31UiRefinementTest {
     fun singleContinuousNavigationIndicatorMovesAndHandlesRapidTaps() {
         launchDemo("nav-indicator")
         compose.onAllNodesWithTag("nav-active-indicator").assertCountEquals(1)
-        val walletX = compose.onNodeWithTag("nav-active-indicator").fetchSemanticsNode().boundsInRoot.left
+        val walletX =
+            compose.onNodeWithTag("nav-active-indicator").fetchSemanticsNode().boundsInRoot.left
 
         compose.onNodeWithTag("nav-library").performClick()
         compose.onNodeWithTag("nav-library").assertIsSelected()
         compose.onNodeWithTag("nav-wallet").assertIsNotSelected()
         compose.onAllNodesWithTag("nav-active-indicator").assertCountEquals(1)
-        val libraryX = compose.onNodeWithTag("nav-active-indicator").fetchSemanticsNode().boundsInRoot.left
-        assertTrue("Indicator must move right from Wallet ($walletX) to Library ($libraryX)", libraryX > walletX)
+        val libraryX =
+            compose.onNodeWithTag("nav-active-indicator").fetchSemanticsNode().boundsInRoot.left
+        assertTrue(
+            "Indicator must move right from Wallet ($walletX) to Library ($libraryX)",
+            libraryX > walletX,
+        )
 
         compose.onNodeWithTag("nav-settings").performClick()
         compose.onNodeWithTag("nav-settings").assertIsSelected()
         compose.onAllNodesWithTag("nav-active-indicator").assertCountEquals(1)
-        val settingsX = compose.onNodeWithTag("nav-active-indicator").fetchSemanticsNode().boundsInRoot.left
-        assertTrue("Indicator must move right from Library ($libraryX) to Settings ($settingsX)", settingsX > libraryX)
+        val settingsX =
+            compose.onNodeWithTag("nav-active-indicator").fetchSemanticsNode().boundsInRoot.left
+        assertTrue(
+            "Indicator must move right from Library ($libraryX) to Settings ($settingsX)",
+            settingsX > libraryX,
+        )
 
         // Rapid switching settles cleanly with one active indicator at the final tab.
         compose.onNodeWithTag("nav-wallet").performClick()
@@ -147,7 +194,8 @@ class Phase31UiRefinementTest {
         compose.waitForIdle()
         compose.onAllNodesWithTag("nav-active-indicator").assertCountEquals(1)
         compose.onNodeWithTag("nav-settings").assertIsSelected()
-        val finalIndicator = compose.onNodeWithTag("nav-active-indicator").fetchSemanticsNode().boundsInRoot
+        val finalIndicator =
+            compose.onNodeWithTag("nav-active-indicator").fetchSemanticsNode().boundsInRoot
         val settingsTab = compose.onNodeWithTag("nav-settings").fetchSemanticsNode().boundsInRoot
         assertTrue(kotlin.math.abs(finalIndicator.left - settingsTab.left) < 12f)
     }
@@ -160,10 +208,12 @@ class Phase31UiRefinementTest {
             base.copy(preferences = base.preferences.copy(animation = AnimationPreference.Reduced)),
         )
         compose.onAllNodesWithTag("nav-active-indicator").assertCountEquals(1)
-        val wX = compose.onNodeWithTag("nav-active-indicator").fetchSemanticsNode().boundsInRoot.left
+        val wX =
+            compose.onNodeWithTag("nav-active-indicator").fetchSemanticsNode().boundsInRoot.left
         compose.onNodeWithTag("nav-library").performClick()
         compose.onNodeWithTag("nav-library").assertIsSelected()
-        val lX = compose.onNodeWithTag("nav-active-indicator").fetchSemanticsNode().boundsInRoot.left
+        val lX =
+            compose.onNodeWithTag("nav-active-indicator").fetchSemanticsNode().boundsInRoot.left
         assertTrue(lX > wX)
     }
 
@@ -176,25 +226,44 @@ class Phase31UiRefinementTest {
         val b2 = compose.onNodeWithTag("wallet-card-insurance").fetchSemanticsNode().boundsInRoot
         val b3 = compose.onNodeWithTag("wallet-card-itinerary").fetchSemanticsNode().boundsInRoot
 
-        assertTrue("Rear card 0 (${b0.width}) must be narrower than card 1 (${b1.width})", b0.width < b1.width)
-        assertTrue("Card 1 (${b1.width}) must be narrower than card 2 (${b2.width})", b1.width < b2.width)
-        assertTrue("Card 2 (${b2.width}) must be narrower than front card 3 (${b3.width})", b2.width < b3.width)
+        assertTrue(
+            "Rear card 0 (${b0.width}) must be narrower than card 1 (${b1.width})",
+            b0.width < b1.width,
+        )
+        assertTrue(
+            "Card 1 (${b1.width}) must be narrower than card 2 (${b2.width})",
+            b1.width < b2.width,
+        )
+        assertTrue(
+            "Card 2 (${b2.width}) must be narrower than front card 3 (${b3.width})",
+            b2.width < b3.width,
+        )
 
         // Overlap: card 0's bottom edge extends beneath card 1's top edge.
-        assertTrue("Card 0 bottom (${b0.bottom}) must overlap behind card 1 top (${b1.top})", b0.bottom > b1.top)
+        assertTrue(
+            "Card 0 bottom (${b0.bottom}) must overlap behind card 1 top (${b1.top})",
+            b0.bottom > b1.top,
+        )
 
-        // Tapping rear card 0 expands Aadhaar Card, widening it to full width and revealing controls.
+        // Tapping rear card 0 expands Aadhaar Card, widening it to full width and revealing
+        // controls.
         compose.onNodeWithTag("wallet-card-aadhaar").performClick()
         compose.onNodeWithText("Collapse").assertExists()
-        val expanded = compose.onNodeWithTag("wallet-card-aadhaar").fetchSemanticsNode().boundsInRoot
-        assertTrue("Expanded card width (${expanded.width}) must match front card width (${b3.width})", expanded.width >= b3.width - 2f)
+        val expanded =
+            compose.onNodeWithTag("wallet-card-aadhaar").fetchSemanticsNode().boundsInRoot
+        assertTrue(
+            "Expanded card width (${expanded.width}) must match front card width (${b3.width})",
+            expanded.width >= b3.width - 2f,
+        )
 
         // Collapsing restores original narrower rear width.
         compose.onNodeWithText("Collapse").performClick()
-        val collapsed = compose.onNodeWithTag("wallet-card-aadhaar").fetchSemanticsNode().boundsInRoot
+        val collapsed =
+            compose.onNodeWithTag("wallet-card-aadhaar").fetchSemanticsNode().boundsInRoot
         assertTrue(kotlin.math.abs(collapsed.width - b0.width) < 2f)
 
-        // Pin two more docs -> 6 total pinned cards; depth caps at 4 levels so card 0 and 1 match max inset.
+        // Pin two more docs -> 6 total pinned cards; depth caps at 4 levels so card 0 and 1 match
+        // max inset.
         runBlocking {
             repo.setPinned("pan", true)
             repo.setPinned("voter", true)
@@ -203,24 +272,29 @@ class Phase31UiRefinementTest {
         val c0 = compose.onNodeWithTag("wallet-card-aadhaar").fetchSemanticsNode().boundsInRoot
         val c1 = compose.onNodeWithTag("wallet-card-degree").fetchSemanticsNode().boundsInRoot
         val c2 = compose.onNodeWithTag("wallet-card-insurance").fetchSemanticsNode().boundsInRoot
-        assertTrue("Depth capping keeps far-rear widths bounded", kotlin.math.abs(c0.width - c1.width) < 2f)
+        assertTrue(
+            "Depth capping keeps far-rear widths bounded",
+            kotlin.math.abs(c0.width - c1.width) < 2f,
+        )
         assertTrue(c0.width > 100f && c2.width >= c0.width)
     }
 
     @Test
     fun longTitleAndLargeFontStackRemainsReadableWithoutOverlapClipping() {
         val base = com.vault.data.mock.SampleData.snapshot()
-        val longTitle = "Comprehensive Long Title Verification Document For Multi-Line Wallet Stack Rendering"
+        val longTitle =
+            "Comprehensive Long Title Verification Document For Multi-Line Wallet Stack Rendering"
         val customDocs =
-            base.documents.map {
-                if (it.id == "aadhaar") it.copy(title = longTitle) else it
-            }
+            base.documents.map { if (it.id == "aadhaar") it.copy(title = longTitle) else it }
         launchDemo("large-font-stack", base.copy(documents = customDocs), fontScale = 1.6f)
         compose.onNodeWithText(longTitle).assertExists()
         // At fontScale 1.6f (>1.25f), cards separate cleanly so titles never overlap/clip.
         val b0 = compose.onNodeWithTag("wallet-card-aadhaar").fetchSemanticsNode().boundsInRoot
         val b1 = compose.onNodeWithTag("wallet-card-degree").fetchSemanticsNode().boundsInRoot
-        assertTrue("Large font mode separates cards cleanly (${b0.bottom} <= ${b1.top})", b0.bottom <= b1.top + 2f)
+        assertTrue(
+            "Large font mode separates cards cleanly (${b0.bottom} <= ${b1.top})",
+            b0.bottom <= b1.top + 2f,
+        )
     }
 
     @Test
@@ -229,9 +303,12 @@ class Phase31UiRefinementTest {
         compose.onNodeWithTag("wallet-stack").performScrollToNode(hasText("Recently added"))
         compose.onNodeWithText("Recently added").assertExists()
         compose.onNodeWithText("View all").assertExists()
-        // SampleData unpinned newest three: welcome, ssc-marks, inter-transfer (or latest by createdAt)
+        // SampleData unpinned newest three: welcome, ssc-marks, inter-transfer (or latest by
+        // createdAt)
         val expectedRecent =
-            com.vault.data.mock.SampleData.snapshot().warmIndex().recentDocuments(3, excludePinned = true)
+            com.vault.data.mock.SampleData.snapshot()
+                .warmIndex()
+                .recentDocuments(3, excludePinned = true)
         assertEquals(3, expectedRecent.size)
         compose.onNodeWithText(expectedRecent.first().title).performScrollTo().performClick()
         compose.onNodeWithContentDescription("Close document preview").assertExists()
@@ -274,9 +351,7 @@ class Phase31UiRefinementTest {
         compose.activityRule.scenario.onActivity { activity ->
             activity.setContent {
                 CompositionLocalProvider(LocalReducedMotion provides true) {
-                    VaultTheme {
-                        DocumentPageSkeleton("Verifying document integrity…", {})
-                    }
+                    VaultTheme { DocumentPageSkeleton("Verifying document integrity…", {}) }
                 }
             }
         }
