@@ -1,0 +1,29 @@
+I/System.out( 3377): PHASE4_UPGRADE_SEED documents=48 aliases=3 schema=2
+I/System.out( 4048): PHASE4 post_auth_repository_ready_ms=369
+I/System.out( 4048): PHASE4 post_auth_wallet_visible_ms=980
+I/System.out( 4048): PHASE4 actual_credential_to_repository_ms=5504
+I/System.out( 4048): PHASE4_UPGRADE verified_keys_ciphertext_original_pdf_hierarchy_order_preferences_and_native_render=true
+I/System.out( 4048): PHASE4 real_screen_off_revocation_and_separate_app_gate=true
+I/System.out( 4551): PHASE4 post_auth_repository_ready_ms=298
+I/System.out( 4551): PHASE4 post_auth_wallet_visible_ms=687
+I/System.out( 4551): PHASE4 actual_credential_to_repository_ms=5138
+I/System.out( 4551): PHASE4_UPGRADE verified_keys_ciphertext_original_pdf_hierarchy_order_preferences_and_native_render=true
+I/System.out( 4551): PHASE4 real_screen_off_revocation_and_separate_app_gate=true
+I/System.out( 5256): PHASE4 post_auth_repository_ready_ms=252
+I/System.out( 5256): PHASE4 post_auth_wallet_visible_ms=755
+I/System.out( 5256): PHASE4 actual_credential_to_repository_ms=5210
+I/System.out( 5256): PHASE4_UPGRADE verified_keys_ciphertext_original_pdf_hierarchy_order_preferences_and_native_render=true
+I/System.out( 5256): PHASE4 real_screen_off_revocation_and_separate_app_gate=true
+I/System.out( 5585): PHASE4 window_focus=false state=AuthState(phase=Authenticating, generation=1, foreground=true, message=null)
+I/System.out( 5585): PHASE4 window_focus=true state=AuthState(phase=Locked, generation=1, foreground=true, message=Authentication cancelled.)
+I/System.out( 5585): PHASE4 window_focus=false state=AuthState(phase=Authenticating, generation=1, foreground=true, message=null)
+I/System.out( 5585): PHASE4 window_focus=true state=AuthState(phase=Locked, generation=1, foreground=true, message=Authentication cancelled.)
+I/System.out( 5585): PHASE4 window_focus=false state=AuthState(phase=Authenticating, generation=1, foreground=true, message=null)
+I/System.out( 5585): PHASE4 window_focus=true state=AuthState(phase=Unlocked, generation=5, foreground=true, message=null)
+I/System.out( 5585): PHASE4 post_auth_repository_ready_ms=264
+I/System.out( 5585): PHASE4 post_auth_wallet_visible_ms=680
+I/System.out( 5585): PHASE4 actual_credential_to_repository_ms=5230
+I/System.out( 5585): PHASE4_UPGRADE verified_keys_ciphertext_original_pdf_hierarchy_order_preferences_and_native_render=true
+I/System.out( 5585): PHASE4 window_focus=false state=AuthState(phase=Unlocked, generation=5, foreground=true, message=null)
+I/System.out( 5585): PHASE4 lifecycle_pause state=AuthState(phase=Locked, generation=6, foreground=false, message=null)
+I/System.out( 5585): PHASE4 lifecycle_stop state=AuthState(phase=Locked, generation=6, foreground=false, message=null)

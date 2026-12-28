@@ -1,0 +1,77 @@
+INSTRUMENTATION_STATUS: class=com.vault.Phase4SystemAuthTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+com.vault.Phase4SystemAuthTest:
+INSTRUMENTATION_STATUS: test=realCredentialCancellationWrongPinUnlockAndUpgradePreservation
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.vault.Phase4SystemAuthTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Expected authentication state was not reached: AuthState(phase=Unlocked, generation=5, foreground=true, message=null)
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.vault.Phase4SystemAuthTest.waitFor(Phase4SystemAuthTest.kt:39)
+	at com.vault.Phase4SystemAuthTest.realCredentialCancellationWrongPinUnlockAndUpgradePreservation(Phase4SystemAuthTest.kt:211)
+
+INSTRUMENTATION_STATUS: stream=
+Error in realCredentialCancellationWrongPinUnlockAndUpgradePreservation(com.vault.Phase4SystemAuthTest):
+java.lang.AssertionError: Expected authentication state was not reached: AuthState(phase=Unlocked, generation=5, foreground=true, message=null)
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.vault.Phase4SystemAuthTest.waitFor(Phase4SystemAuthTest.kt:39)
+	at com.vault.Phase4SystemAuthTest.realCredentialCancellationWrongPinUnlockAndUpgradePreservation(Phase4SystemAuthTest.kt:211)
+
+INSTRUMENTATION_STATUS: test=realCredentialCancellationWrongPinUnlockAndUpgradePreservation
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.vault.Phase4SystemAuthTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=genuineEnrolledEmulatorBiometricUnlocksOnlyCurrentRequest
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.vault.Phase4SystemAuthTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
+	at org.junit.Assume.assumeThat(Assume.java:106)
+	at org.junit.Assume.assumeTrue(Assume.java:50)
+	at com.vault.Phase4SystemAuthTest.genuineEnrolledEmulatorBiometricUnlocksOnlyCurrentRequest(Phase4SystemAuthTest.kt:120)
+
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=genuineEnrolledEmulatorBiometricUnlocksOnlyCurrentRequest
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=com.vault.Phase4SystemAuthTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=realScreenOffRevokesAndDeviceUnlockDoesNotAuthorizeVault
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.vault.Phase4SystemAuthTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=3
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=realScreenOffRevokesAndDeviceUnlockDoesNotAuthorizeVault
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 62.258
+There was 1 failure:
+1) realCredentialCancellationWrongPinUnlockAndUpgradePreservation(com.vault.Phase4SystemAuthTest)
+java.lang.AssertionError: Expected authentication state was not reached: AuthState(phase=Unlocked, generation=5, foreground=true, message=null)
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.vault.Phase4SystemAuthTest.waitFor(Phase4SystemAuthTest.kt:39)
+	at com.vault.Phase4SystemAuthTest.realCredentialCancellationWrongPinUnlockAndUpgradePreservation(Phase4SystemAuthTest.kt:211)
+
+FAILURES!!!
+Tests run: 3,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

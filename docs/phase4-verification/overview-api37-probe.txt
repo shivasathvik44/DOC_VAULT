@@ -1,0 +1,7 @@
+  mCurrentFocus=Window{91f1c3b u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+  mFocusedApp=ActivityRecord{164331342 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t2}
+      topResumedActivity=ActivityRecord{164331342 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t2}
+    topResumedActivity=ActivityRecord{184543943 u0 com.vault.prototype/com.vault.MainActivity t68}
+  ResumedActivity: ActivityRecord{164331342 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t2}
+  mCurrentFocus=Window{91f1c3b u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+  mFocusedApp=ActivityRecord{164331342 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t2}

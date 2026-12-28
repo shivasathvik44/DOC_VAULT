@@ -1,0 +1,24 @@
+{
+  "unchanged_crypto_database_and_schemas": {
+    "app/src/main/java/com/vault/core/security/KeyManager.kt": true,
+    "app/src/main/java/com/vault/core/security/DocumentCrypto.kt": true,
+    "app/src/main/java/com/vault/core/security/MetadataCrypto.kt": true,
+    "app/src/main/java/com/vault/data/local/VaultDatabase.kt": true,
+    "app/schemas/com.vault.data.local.VaultDatabase/1.json": true,
+    "app/schemas/com.vault.data.local.VaultDatabase/2.json": true
+  },
+  "test_only_markers_in_normal_apks": {
+    "debug": {
+      "TestVaultApplication": false,
+      "TestAuthorization": false,
+      "246810": false,
+      "SYNTHETIC_PHASE4_PRIVATE_TITLE": false
+    },
+    "release": {
+      "TestVaultApplication": false,
+      "TestAuthorization": false,
+      "246810": false,
+      "SYNTHETIC_PHASE4_PRIVATE_TITLE": false
+    }
+  }
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.vault.ModelsIndexTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-30T20:54:37.255Z" hostname="fedora" time="0.062">
+  <properties/>
+  <testcase name="recentDocumentsRespectCreationOrderAndExcludePinnedByDefault" classname="com.vault.ModelsIndexTest" time="0.0"/>
+  <testcase name="precomputedSnapshotIndexMatchesHierarchyAndCountsAtDeepNesting" classname="com.vault.ModelsIndexTest" time="0.018"/>
+  <testcase name="indexInvalidatesAcrossEveryHierarchyAndDocumentMutation" classname="com.vault.ModelsIndexTest" time="0.007"/>
+  <testcase name="deepIndexConstructionMeasurement" classname="com.vault.ModelsIndexTest" time="0.037"/>
+  <system-out><![CDATA[AUDIT_INDEX depth=1000 warmMs=1 ancestry=1000
+AUDIT_INDEX depth=3000 warmMs=4 ancestry=3000
+AUDIT_INDEX depth=10000 warmMs=12 ancestry=10000
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

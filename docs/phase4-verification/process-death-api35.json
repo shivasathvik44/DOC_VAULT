@@ -1,0 +1,6 @@
+{
+  "genuine_biometric_unlocked_before_force_stop": true,
+  "new_process_locked_without_private_titles": true,
+  "pid_changed": true,
+  "launch": "Starting: Intent { cmp=com.vault.prototype/com.vault.MainActivity }\nStatus: ok\nLaunchState: COLD\nActivity: com.vault.prototype/com.vault.MainActivity\nTotalTime: 827\nWaitTime: 828\nComplete\n"
+}

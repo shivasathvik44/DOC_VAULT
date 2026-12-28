@@ -1,0 +1,1 @@
+I/System.out( 4746): PHASE4 wallet_title_bottom=912.0 floating_overlay_top=1652.0

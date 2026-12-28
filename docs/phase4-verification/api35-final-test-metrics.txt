@@ -1,0 +1,12 @@
+--------- beginning of main
+I/System.out( 2162): PHASE4 manual_lock_to_absent_private_tree_ms=88
+I/System.out( 2162): PHASE4 repeated_fake_auth_cycles=8 elapsed_ms=1194 fd_before=134 fd_after=132 pss_kib=152089
+I/System.out( 2162): PHASE4_CONFIG before=101 after=101 phase=Unlocked
+I/VaultUxBenchmark( 2162): journey=wallet_to_library,wall_ms=117.8,frames=1,jank=1,p50_ms=66.75,p95_ms=66.75,max_ms=66.75,cpu_md_max_ms=2.98
+I/VaultUxBenchmark( 2162): journey=library_to_settings,wall_ms=96.4,frames=1,jank=1,p50_ms=50.18,p95_ms=50.18,max_ms=50.18,cpu_md_max_ms=1.81
+I/VaultUxBenchmark( 2162): journey=settings_to_wallet,wall_ms=99.8,frames=1,jank=1,p50_ms=50.27,p95_ms=50.27,max_ms=50.27,cpu_md_max_ms=1.69
+I/VaultUxBenchmark( 2162): journey=rapid_tab_switches_9x,wall_ms=799.3,frames=9,jank=9,p50_ms=50.29,p95_ms=66.97,max_ms=66.97,cpu_md_max_ms=4.29
+I/VaultUxBenchmark( 2162): journey=card_expand_and_collapse,wall_ms=349.7,frames=3,jank=3,p50_ms=116.78,p95_ms=133.48,max_ms=133.48,cpu_md_max_ms=2.47
+I/VaultUxBenchmark( 2162): journey=quick_action_open_dismiss,wall_ms=235.5,frames=8,jank=8,p50_ms=16.83,p95_ms=33.48,max_ms=33.48,cpu_md_max_ms=12.77
+I/VaultUxBenchmark( 2162): journey=search_filter,wall_ms=333.1,frames=7,jank=7,p50_ms=16.82,p95_ms=33.53,max_ms=33.53,cpu_md_max_ms=16.70
+I/System.out( 2162): PHASE4 renderer_revocation_ms=2

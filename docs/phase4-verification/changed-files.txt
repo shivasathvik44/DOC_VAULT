@@ -1,0 +1,56 @@
+MODIFIED from preserved 3.1 source
+README.md
+app/build.gradle.kts
+app/src/androidTest/java/com/vault/Phase31UiRefinementTest.kt
+app/src/androidTest/java/com/vault/VaultJourneyTest.kt
+app/src/androidTest/java/com/vault/storage/PdfViewerJourneyTest.kt
+app/src/androidTest/java/com/vault/storage/Phase3AccessTest.kt
+app/src/androidTest/java/com/vault/storage/RealPickerJourneyTest.kt
+app/src/androidTest/java/com/vault/storage/StorageTestSupport.kt
+app/src/androidTest/java/com/vault/storage/WalletDragJourneyTest.kt
+app/src/main/AndroidManifest.xml
+app/src/main/java/com/vault/MainActivity.kt
+app/src/main/java/com/vault/VaultApplication.kt
+app/src/main/java/com/vault/core/designsystem/components/CommonComponents.kt
+app/src/main/java/com/vault/core/designsystem/components/FloatingNavigation.kt
+app/src/main/java/com/vault/core/model/Models.kt
+app/src/main/java/com/vault/core/navigation/VaultApp.kt
+app/src/main/java/com/vault/core/navigation/VaultViewModel.kt
+app/src/main/java/com/vault/core/security/SecureDocumentSession.kt
+app/src/main/java/com/vault/data/repository/PersistentVaultRepository.kt
+app/src/main/java/com/vault/feature/adddocument/AddDocumentScreen.kt
+app/src/main/java/com/vault/feature/adddocument/DemoImportScreen.kt
+app/src/main/java/com/vault/feature/adddocument/PdfImportCoordinator.kt
+app/src/main/java/com/vault/feature/document/DocumentDetailScreen.kt
+app/src/main/java/com/vault/feature/document/DocumentViewerScreen.kt
+app/src/main/java/com/vault/feature/document/renderer/PdfRenderSession.kt
+app/src/main/java/com/vault/feature/document/viewer/PdfViewerScreen.kt
+app/src/main/java/com/vault/feature/document/viewer/PdfViewerViewModel.kt
+app/src/main/java/com/vault/feature/settings/SettingsScreen.kt
+app/src/test/java/com/vault/ModelsIndexTest.kt
+gradle/libs.versions.toml
+
+NEW source files
+app/src/androidTest/java/com/vault/Phase4GateTest.kt
+app/src/androidTest/java/com/vault/Phase4SystemAuthTest.kt
+app/src/androidTest/java/com/vault/VaultTestRunner.kt
+app/src/androidTest/java/com/vault/storage/Phase31UpgradeSeedTest.kt
+app/src/androidTest/java/com/vault/storage/Phase4AuthorizationTest.kt
+app/src/main/java/com/vault/core/auth/AndroidAuthenticator.kt
+app/src/main/java/com/vault/core/auth/AuthGate.kt
+app/src/main/java/com/vault/core/auth/SessionCoordinator.kt
+app/src/test/java/com/vault/SessionCoordinatorTest.kt
+
+REMOVED source files
+(none)
+
+Additional deliverables
+PHASE_4A_AUDIT.md
+PHASE_4_REPORT.md
+docs/AUTHENTICATION_ARCHITECTURE.md
+docs/SESSION_LIFECYCLE.md
+docs/KEY_AUTHORIZATION_STRATEGY.md
+docs/SECURITY_THREAT_MODEL.md
+docs/VIEWER_SECURITY.md
+scripts/verify_phase4_overview.py
+docs/phase4-verification/

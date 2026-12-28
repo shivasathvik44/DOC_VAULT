@@ -1,0 +1,6 @@
+{
+  "native_device_credential_unlock": true,
+  "launcher_focused_in_overview": true,
+  "fresh_vault_unlock_required_on_return": true,
+  "normal_application_without_instrumentation": true
+}

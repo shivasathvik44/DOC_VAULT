@@ -1,0 +1,4 @@
+I/System.out( 6881): PHASE4_UPGRADE_SEED documents=25 aliases=3 schema=2
+I/System.out( 7203): PHASE4 renderer_revocation_ms=0
+I/System.out( 8952): PHASE4 actual_credential_to_repository_ms=5002
+I/System.out( 8952): PHASE4_UPGRADE verified_keys_ciphertext_original_pdf_hierarchy_order_preferences_and_native_render=true

@@ -1,0 +1,11 @@
+I/System.out( 6881): PHASE4_UPGRADE_SEED documents=25 aliases=3 schema=2
+I/System.out( 7203): PHASE4 renderer_revocation_ms=0
+I/System.out( 8952): PHASE4 actual_credential_to_repository_ms=5002
+I/System.out( 8952): PHASE4_UPGRADE verified_keys_ciphertext_original_pdf_hierarchy_order_preferences_and_native_render=true
+I/System.out( 9146): PHASE4 renderer_revocation_ms=2
+I/System.out(10608): PHASE4_CONFIG before=8 after=8 phase=Unlocked
+I/System.out(11264): PHASE4 genuine_android_emulated_enrolled_strong_biometric=true
+I/System.out(11511): PHASE4 manual_lock_to_absent_private_tree_ms=99
+I/System.out(11511): PHASE4 repeated_fake_auth_cycles=8 elapsed_ms=1517 fd_before=134 fd_after=134 pss_kib=162000
+I/System.out(11511): PHASE4_CONFIG before=101 after=101 phase=Unlocked
+I/System.out(11511): PHASE4 renderer_revocation_ms=2

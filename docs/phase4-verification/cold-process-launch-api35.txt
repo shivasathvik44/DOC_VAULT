@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.vault.prototype/com.vault.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.vault.prototype/com.vault.MainActivity
+TotalTime: 827
+WaitTime: 828
+Complete

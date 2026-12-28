@@ -1,0 +1,44 @@
+INSTRUMENTATION_STATUS: class=com.vault.Phase4SystemAuthTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.vault.Phase4SystemAuthTest:
+INSTRUMENTATION_STATUS: test=realCredentialCancellationWrongPinUnlockAndUpgradePreservation
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.vault.Phase4SystemAuthTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Expected authentication state was not reached
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.vault.Phase4SystemAuthTest.waitFor(Phase4SystemAuthTest.kt:38)
+	at com.vault.Phase4SystemAuthTest.realCredentialCancellationWrongPinUnlockAndUpgradePreservation(Phase4SystemAuthTest.kt:73)
+
+INSTRUMENTATION_STATUS: stream=
+Error in realCredentialCancellationWrongPinUnlockAndUpgradePreservation(com.vault.Phase4SystemAuthTest):
+java.lang.AssertionError: Expected authentication state was not reached
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.vault.Phase4SystemAuthTest.waitFor(Phase4SystemAuthTest.kt:38)
+	at com.vault.Phase4SystemAuthTest.realCredentialCancellationWrongPinUnlockAndUpgradePreservation(Phase4SystemAuthTest.kt:73)
+
+INSTRUMENTATION_STATUS: test=realCredentialCancellationWrongPinUnlockAndUpgradePreservation
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 33.682
+There was 1 failure:
+1) realCredentialCancellationWrongPinUnlockAndUpgradePreservation(com.vault.Phase4SystemAuthTest)
+java.lang.AssertionError: Expected authentication state was not reached
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.vault.Phase4SystemAuthTest.waitFor(Phase4SystemAuthTest.kt:38)
+	at com.vault.Phase4SystemAuthTest.realCredentialCancellationWrongPinUnlockAndUpgradePreservation(Phase4SystemAuthTest.kt:73)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

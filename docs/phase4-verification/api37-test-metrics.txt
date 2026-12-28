@@ -1,0 +1,47 @@
+--------- beginning of main
+I/System.out( 5256): PHASE4 post_auth_repository_ready_ms=252
+I/System.out( 5256): PHASE4 post_auth_wallet_visible_ms=755
+I/System.out( 5256): PHASE4 actual_credential_to_repository_ms=5210
+I/System.out( 5256): PHASE4_UPGRADE verified_keys_ciphertext_original_pdf_hierarchy_order_preferences_and_native_render=true
+I/System.out( 5256): PHASE4 real_screen_off_revocation_and_separate_app_gate=true
+I/System.out( 5585): PHASE4 window_focus=false state=AuthState(phase=Authenticating, generation=1, foreground=true, message=null)
+I/System.out( 5585): PHASE4 window_focus=true state=AuthState(phase=Locked, generation=1, foreground=true, message=Authentication cancelled.)
+I/System.out( 5585): PHASE4 window_focus=false state=AuthState(phase=Authenticating, generation=1, foreground=true, message=null)
+I/System.out( 5585): PHASE4 window_focus=true state=AuthState(phase=Locked, generation=1, foreground=true, message=Authentication cancelled.)
+I/System.out( 5585): PHASE4 window_focus=false state=AuthState(phase=Authenticating, generation=1, foreground=true, message=null)
+I/System.out( 5585): PHASE4 window_focus=true state=AuthState(phase=Unlocked, generation=5, foreground=true, message=null)
+I/System.out( 5585): PHASE4 post_auth_repository_ready_ms=264
+I/System.out( 5585): PHASE4 post_auth_wallet_visible_ms=680
+I/System.out( 5585): PHASE4 actual_credential_to_repository_ms=5230
+I/System.out( 5585): PHASE4_UPGRADE verified_keys_ciphertext_original_pdf_hierarchy_order_preferences_and_native_render=true
+I/System.out( 5585): PHASE4 window_focus=false state=AuthState(phase=Unlocked, generation=5, foreground=true, message=null)
+I/System.out( 5585): PHASE4 lifecycle_pause state=AuthState(phase=Locked, generation=6, foreground=false, message=null)
+I/System.out( 5585): PHASE4 lifecycle_stop state=AuthState(phase=Locked, generation=6, foreground=false, message=null)
+I/System.out( 6060): PHASE4 post_auth_repository_ready_ms=366
+I/System.out( 6060): PHASE4 post_auth_wallet_visible_ms=961
+I/System.out( 6060): PHASE4 actual_credential_to_repository_ms=5431
+I/System.out( 6060): PHASE4_UPGRADE verified_keys_ciphertext_original_pdf_hierarchy_order_preferences_and_native_render=true
+I/System.out( 6060): PHASE4 real_screen_off_revocation_and_separate_app_gate=true
+I/System.out( 6353): PHASE4 post_auth_repository_ready_ms=272
+I/System.out( 6353): PHASE4 post_auth_wallet_visible_ms=660
+I/System.out( 6353): PHASE4 actual_credential_to_repository_ms=5243
+I/System.out( 6353): PHASE4_UPGRADE verified_keys_ciphertext_original_pdf_hierarchy_order_preferences_and_native_render=true
+I/System.out( 6353): PHASE4 instrumented_overview_capture_allowed=true
+I/System.out( 6353): PHASE4 real_screen_off_revocation_and_separate_app_gate=true
+I/System.out( 6612): PHASE4 post_auth_repository_ready_ms=277
+I/System.out( 6612): PHASE4 post_auth_wallet_visible_ms=670
+I/System.out( 6612): PHASE4 actual_credential_to_repository_ms=5143
+I/System.out( 6612): PHASE4_UPGRADE verified_keys_ciphertext_original_pdf_hierarchy_order_preferences_and_native_render=true
+I/System.out( 6612): PHASE4 instrumented_overview_capture_allowed=true
+I/System.out( 6612): PHASE4 real_screen_off_revocation_and_separate_app_gate=true
+I/System.out( 7093): PHASE4 manual_lock_to_absent_private_tree_ms=102
+I/System.out( 7093): PHASE4 repeated_fake_auth_cycles=8 elapsed_ms=838 fd_before=143 fd_after=144 pss_kib=156939
+I/System.out( 7093): PHASE4_CONFIG before=101 after=101 phase=Unlocked
+I/VaultUxBenchmark( 7093): journey=wallet_to_library,wall_ms=152.0,frames=0,jank=0,p50_ms=0.00,p95_ms=0.00,max_ms=0.00,cpu_md_max_ms=0.00
+I/VaultUxBenchmark( 7093): journey=library_to_settings,wall_ms=129.2,frames=1,jank=1,p50_ms=83.43,p95_ms=83.43,max_ms=83.43,cpu_md_max_ms=3.16
+I/VaultUxBenchmark( 7093): journey=settings_to_wallet,wall_ms=136.4,frames=1,jank=1,p50_ms=100.09,p95_ms=100.09,max_ms=100.09,cpu_md_max_ms=4.02
+I/VaultUxBenchmark( 7093): journey=rapid_tab_switches_9x,wall_ms=1195.6,frames=9,jank=9,p50_ms=100.14,p95_ms=116.77,max_ms=116.77,cpu_md_max_ms=5.87
+I/VaultUxBenchmark( 7093): journey=card_expand_and_collapse,wall_ms=549.7,frames=3,jank=3,p50_ms=200.42,p95_ms=233.57,max_ms=233.57,cpu_md_max_ms=2.35
+I/VaultUxBenchmark( 7093): journey=quick_action_open_dismiss,wall_ms=268.7,frames=7,jank=7,p50_ms=27.84,p95_ms=50.27,max_ms=50.27,cpu_md_max_ms=21.24
+I/VaultUxBenchmark( 7093): journey=search_filter,wall_ms=414.5,frames=10,jank=10,p50_ms=23.06,p95_ms=57.39,max_ms=57.39,cpu_md_max_ms=27.55
+I/System.out( 7093): PHASE4 renderer_revocation_ms=2

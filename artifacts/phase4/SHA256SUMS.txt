@@ -1,0 +1,2 @@
+ec6e2f4c908435dd694a73cc68c4335faafedeb3e5777313c34783db0d30225f  Vault-0.4.0-debug.apk
+1a847b4e187cff21c6c2175f3cba67ad79bb367b682dd7c528dc7212883024be  Vault-0.4.0-release-unsigned.apk

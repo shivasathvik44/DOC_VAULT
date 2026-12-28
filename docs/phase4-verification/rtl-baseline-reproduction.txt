@@ -1,0 +1,44 @@
+INSTRUMENTATION_STATUS: class=com.vault.Phase31UiRefinementTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.vault.Phase31UiRefinementTest:
+INSTRUMENTATION_STATUS: test=navigationIndicatorMatchesPhysicalBoundsInRtl
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.vault.Phase31UiRefinementTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: RTL wallet center expected:<891.0> but was:<189.0>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:577)
+	at com.vault.Phase31UiRefinementTest.navigationIndicatorMatchesPhysicalBoundsInRtl(Phase31UiRefinementTest.kt:86)
+
+INSTRUMENTATION_STATUS: stream=
+Error in navigationIndicatorMatchesPhysicalBoundsInRtl(com.vault.Phase31UiRefinementTest):
+java.lang.AssertionError: RTL wallet center expected:<891.0> but was:<189.0>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:577)
+	at com.vault.Phase31UiRefinementTest.navigationIndicatorMatchesPhysicalBoundsInRtl(Phase31UiRefinementTest.kt:86)
+
+INSTRUMENTATION_STATUS: test=navigationIndicatorMatchesPhysicalBoundsInRtl
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 2.321
+There was 1 failure:
+1) navigationIndicatorMatchesPhysicalBoundsInRtl(com.vault.Phase31UiRefinementTest)
+java.lang.AssertionError: RTL wallet center expected:<891.0> but was:<189.0>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:577)
+	at com.vault.Phase31UiRefinementTest.navigationIndicatorMatchesPhysicalBoundsInRtl(Phase31UiRefinementTest.kt:86)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

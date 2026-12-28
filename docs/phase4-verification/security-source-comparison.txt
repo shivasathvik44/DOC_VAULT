@@ -1,0 +1,11 @@
+app/src/main/java/com/vault/core/security/DocumentCrypto.kt: UNCHANGED
+app/src/main/java/com/vault/core/security/KeyManager.kt: UNCHANGED
+app/src/main/java/com/vault/core/security/MetadataCrypto.kt: UNCHANGED
+app/src/main/java/com/vault/core/security/SecureDocumentSession.kt: UNCHANGED
+app/src/main/java/com/vault/data/local/DefaultCollections.kt: UNCHANGED
+app/src/main/java/com/vault/data/local/VaultDatabase.kt: UNCHANGED
+app/src/main/java/com/vault/data/storage/DocumentStorage.kt: UNCHANGED
+app/src/main/java/com/vault/feature/document/renderer/IsolatedPdfRenderService.kt: UNCHANGED
+app/src/main/java/com/vault/feature/document/renderer/PdfRenderSession.kt: UNCHANGED
+app/src/main/aidl/com/vault/feature/document/renderer/IPdfRenderer.aidl: UNCHANGED
+app/src/main/AndroidManifest.xml: UNCHANGED

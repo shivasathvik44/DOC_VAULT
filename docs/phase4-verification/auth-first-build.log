@@ -1,0 +1,109 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:compileDebugAidl
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:processDebugNavigationResources
+> Task :app:parseDebugLocalResources
+> Task :app:generateDebugRFile
+> Task :app:kspDebugKotlin
+
+> Task :app:compileDebugKotlin
+w: file:///home/capslock/DOC/app/src/main/java/com/vault/VaultApplication.kt:119:58 'static field TRIM_MEMORY_RUNNING_LOW: Int' is deprecated. Deprecated in Java.
+w: file:///home/capslock/DOC/app/src/main/java/com/vault/core/auth/SessionCoordinator.kt:86:13 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///home/capslock/DOC/app/src/main/java/com/vault/data/repository/PersistentVaultRepository.kt:154:9 Unused return value of 'runCatching'.
+w: file:///home/capslock/DOC/app/src/main/java/com/vault/data/repository/PersistentVaultRepository.kt:167:21 Unused return value of 'runCatching'.
+w: file:///home/capslock/DOC/app/src/main/java/com/vault/feature/document/renderer/IsolatedPdfRenderService.kt:101:39 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Bitmap'.
+w: file:///home/capslock/DOC/app/src/main/java/com/vault/feature/document/renderer/IsolatedPdfRenderService.kt:113:43 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Bitmap'.
+w: file:///home/capslock/DOC/app/src/main/java/com/vault/feature/document/renderer/PdfRenderSession.kt:132:31 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Bitmap'.
+w: file:///home/capslock/DOC/app/src/main/java/com/vault/feature/document/viewer/PdfViewerViewModel.kt:155:17 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///home/capslock/DOC/app/src/main/java/com/vault/feature/document/viewer/PdfViewerViewModel.kt:161:13 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///home/capslock/DOC/app/src/main/java/com/vault/feature/document/viewer/PdfViewerViewModel.kt:169:21 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+
+> Task :app:javaPreCompileDebug
+> Task :app:compileDebugJavaWithJavac
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:generateDebugGlobalSynthetics
+> Task :app:compressDebugJavaRes
+> Task :app:mergeDebugJavaResource
+> Task :app:checkDebugDuplicateClasses
+> Task :app:desugarDebugFileDependencies
+> Task :app:mergeExtDexDebug
+> Task :app:mergeLibDexDebug
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:compileDebugNavigationResources
+> Task :app:mergeDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :app:processDebugResources
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeDebugNativeLibs
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:kspDebugUnitTestKotlin
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:javaPreCompileDebugUnitTest
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:compressDebugUnitTestJavaRes
+> Task :app:extractDebugUnitTestJavaRes
+> Task :app:testDebugUnitTest
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:compileDebugAndroidTestAidl NO-SOURCE
+> Task :app:generateDebugAndroidTestResources
+> Task :app:packageDebugAndroidTestResources
+> Task :app:processDebugAndroidTestNavigationResources
+> Task :app:parseDebugAndroidTestLocalResources
+> Task :app:generateDebugAndroidTestRFile
+> Task :app:kspDebugAndroidTestKotlin
+
+> Task :app:compileDebugAndroidTestKotlin
+e: file:///home/capslock/DOC/app/src/androidTest/java/com/vault/storage/Phase3AccessTest.kt:103:17 No value passed for parameter 'fingerprint'.
+e: file:///home/capslock/DOC/app/src/androidTest/java/com/vault/storage/Phase3AccessTest.kt:104:21 Argument type mismatch: actual type is 'FileInputStream', but 'SessionPermit' was expected.
+e: file:///home/capslock/DOC/app/src/androidTest/java/com/vault/storage/Phase3AccessTest.kt:105:21 Argument type mismatch: actual type is 'String', but 'FileInputStream' was expected.
+e: file:///home/capslock/DOC/app/src/androidTest/java/com/vault/storage/Phase3AccessTest.kt:107:21 Argument type mismatch: actual type is 'Long', but 'String' was expected.
+e: file:///home/capslock/DOC/app/src/androidTest/java/com/vault/storage/Phase3AccessTest.kt:108:21 Argument type mismatch: actual type is 'ByteArray', but 'Long' was expected.
+
+> Task :app:compileDebugAndroidTestKotlin FAILED
+
+[Incubating] Problems report is available at: file:///home/capslock/DOC/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugAndroidTestKotlin' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: NO_VALUE_FOR_PARAMETER
+       Kotlin compiler error
+         No value passed for parameter 'fingerprint'.
+         Location: /home/capslock/DOC/app/src/androidTest/java/com/vault/storage/Phase3AccessTest.kt:103
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 2m 31s
+54 actionable tasks: 54 executed
