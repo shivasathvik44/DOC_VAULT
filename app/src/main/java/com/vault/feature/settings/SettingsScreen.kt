@@ -219,28 +219,10 @@ fun SettingsScreen(
                 ),
             )
         }
-    val backupRows = remember {
-        listOf(
-            SettingsRowData(
-                "bak-export",
-                "Export encrypted backup",
-                "Unavailable · planned for a later phase",
-                Symbol.Document,
-                planned = true,
-            ),
-            SettingsRowData(
-                "bak-restore",
-                "Restore from backup",
-                "Unavailable · planned for a later phase",
-                Symbol.Folder,
-                planned = true,
-            ),
-        )
-    }
     val aboutRows =
         remember(onPrivacy) {
             listOf(
-                SettingsRowData("ab-ver", "Vault.", "0.4.0 · Development build", Symbol.Wallet),
+                SettingsRowData("ab-ver", "Vault.", "0.5.0 · Development build", Symbol.Wallet),
                 SettingsRowData(
                     "ab-offline",
                     "Offline by design",
@@ -257,142 +239,119 @@ fun SettingsScreen(
             )
         }
 
-    LazyColumn(
-        modifier = Modifier.fillMaxSize().testTag("settings-list"),
-        contentPadding = padding,
-        verticalArrangement = Arrangement.Top,
-    ) {
-        item("title") {
-            Column(
-                Modifier.padding(top = 4.dp, bottom = 18.dp),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-                Text(
-                    "Settings",
-                    style = MaterialTheme.typography.headlineMedium,
-                    modifier = Modifier.semantics { heading() },
-                )
-                Text(
-                    "Make this space your own.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
+    Column(Modifier.fillMaxSize()) {
+        VaultHeader(modifier = Modifier.pageHeaderPadding(padding))
+        LazyColumn(
+            modifier = Modifier.weight(1f).fillMaxWidth().testTag("settings-list"),
+            contentPadding = pageBodyPadding(padding),
+            verticalArrangement = Arrangement.Top,
+        ) {
+            item("title") { SectionHeader("Settings", modifier = Modifier.padding(bottom = 4.dp)) }
 
-        item("appearance-heading") { SettingsGroupHeader("Appearance") }
-        item("appearance-theme") {
-            GroupedSurfaceItem(position = GroupPosition.Top) {
-                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp)) {
-                    Text("Theme", style = MaterialTheme.typography.titleSmall)
-                    Spacer(Modifier.height(10.dp))
-                    ThemeSelector(prefs.theme, { onPreferences(prefs.copy(theme = it)) })
+            item("appearance-heading") { SettingsGroupHeader("Appearance") }
+            item("appearance-theme") {
+                GroupedSurfaceItem(position = GroupPosition.Top) {
+                    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp)) {
+                        Text("Theme", style = MaterialTheme.typography.titleSmall)
+                        Spacer(Modifier.height(10.dp))
+                        ThemeSelector(prefs.theme, { onPreferences(prefs.copy(theme = it)) })
+                    }
                 }
             }
-        }
-        item("appearance-layout") {
-            GroupedSurfaceItem(position = GroupPosition.Middle) {
-                SettingsItem(
-                    "Library layout",
-                    if (prefs.libraryLayout == LibraryLayout.Grid) "Grid" else "List",
-                    symbol =
-                        if (prefs.libraryLayout == LibraryLayout.Grid) Symbol.Grid else Symbol.List,
-                    onClick = {
-                        onPreferences(
-                            prefs.copy(
-                                libraryLayout =
-                                    if (prefs.libraryLayout == LibraryLayout.Grid)
-                                        LibraryLayout.List
-                                    else LibraryLayout.Grid
+            item("appearance-layout") {
+                GroupedSurfaceItem(position = GroupPosition.Middle) {
+                    SettingsItem(
+                        "Library layout",
+                        if (prefs.libraryLayout == LibraryLayout.Grid) "Grid" else "List",
+                        symbol =
+                            if (prefs.libraryLayout == LibraryLayout.Grid) Symbol.Grid
+                            else Symbol.List,
+                        onClick = {
+                            onPreferences(
+                                prefs.copy(
+                                    libraryLayout =
+                                        if (prefs.libraryLayout == LibraryLayout.Grid)
+                                            LibraryLayout.List
+                                        else LibraryLayout.Grid
+                                )
                             )
-                        )
-                    },
-                )
+                        },
+                    )
+                }
             }
-        }
-        item("appearance-motion") {
-            GroupedSurfaceItem(position = GroupPosition.Bottom) {
-                SettingsItem(
-                    "Animation",
-                    if (prefs.animation == AnimationPreference.System) "Follow device settings"
-                    else "Reduced motion",
-                    symbol = Symbol.Settings,
-                    onClick = {
-                        onPreferences(
-                            prefs.copy(
-                                animation =
-                                    if (prefs.animation == AnimationPreference.System)
-                                        AnimationPreference.Reduced
-                                    else AnimationPreference.System
+            item("appearance-motion") {
+                GroupedSurfaceItem(position = GroupPosition.Bottom) {
+                    SettingsItem(
+                        "Animation",
+                        if (prefs.animation == AnimationPreference.System) "Follow device settings"
+                        else "Reduced motion",
+                        symbol = Symbol.Settings,
+                        onClick = {
+                            onPreferences(
+                                prefs.copy(
+                                    animation =
+                                        if (prefs.animation == AnimationPreference.System)
+                                            AnimationPreference.Reduced
+                                        else AnimationPreference.System
+                                )
                             )
-                        )
-                    },
-                )
+                        },
+                    )
+                }
             }
-        }
 
-        settingsGroupSection("Document viewer", viewerRows)
+            settingsGroupSection("Document viewer", viewerRows)
 
-        item("security-heading") { SettingsGroupHeader("Privacy & security") }
-        item("security-intro") {
-            GroupedSurfaceItem(position = GroupPosition.Top) {
+            item("security-heading") { SettingsGroupHeader("Privacy & security") }
+            item("security-intro") {
+                GroupedSurfaceItem(position = GroupPosition.Top) {
+                    Text(
+                        "Android authentication is required to access Vault. Locking revokes application access; existing encryption keys themselves are not authentication-bound. Use synthetic PDFs only.",
+                        Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            itemsIndexed(securityRows, key = { _, row -> row.key }) { idx, row ->
+                GroupedSurfaceItem(
+                    position =
+                        if (idx == securityRows.lastIndex) GroupPosition.Bottom
+                        else GroupPosition.Middle
+                ) {
+                    SettingsItem(row.title, row.detail, row.planned, row.symbol, row.onClick)
+                }
+            }
+
+            settingsGroupSection("Storage", storageRows)
+
+            item("data-preservation") {
                 Text(
-                    "Android authentication is required to access Vault. Locking revokes application access; existing encryption keys themselves are not authentication-bound. Use synthetic PDFs only.",
-                    Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+                    "Keep your originals. Uninstalling, clearing app data, key loss or device loss can permanently destroy access. Portable backup and recovery are unavailable and deferred indefinitely.",
+                    Modifier.padding(top = 18.dp),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-        }
-        itemsIndexed(securityRows, key = { _, row -> row.key }) { idx, row ->
-            GroupedSurfaceItem(
-                position =
-                    if (idx == securityRows.lastIndex) GroupPosition.Bottom
-                    else GroupPosition.Middle
-            ) {
-                SettingsItem(row.title, row.detail, row.planned, row.symbol, row.onClick)
-            }
-        }
 
-        settingsGroupSection("Storage", storageRows)
+            settingsGroupSection("About", aboutRows)
 
-        item("backup-heading") { SettingsGroupHeader("Backup & recovery") }
-        item("backup-warning") {
-            GroupedSurfaceItem(position = GroupPosition.Top) {
-                Text(
-                    "Keep your originals. Uninstalling, clearing app data, key loss or device loss can permanently destroy access. No portable backup exists.",
-                    Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.error,
-                )
-            }
-        }
-        itemsIndexed(backupRows, key = { _, row -> row.key }) { idx, row ->
-            GroupedSurfaceItem(
-                position =
-                    if (idx == backupRows.lastIndex) GroupPosition.Bottom else GroupPosition.Middle
-            ) {
-                SettingsItem(row.title, row.detail, row.planned, row.symbol, row.onClick)
-            }
-        }
-
-        settingsGroupSection("About", aboutRows)
-
-        if (snapshot.recoveryNotices.isNotEmpty()) {
-            item("recovery") {
-                Column(
-                    Modifier.padding(top = 18.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    SectionHeader("Storage attention")
-                    snapshot.recoveryNotices.forEach {
-                        Text(it, style = MaterialTheme.typography.bodyMedium)
+            if (snapshot.recoveryNotices.isNotEmpty()) {
+                item("recovery") {
+                    Column(
+                        Modifier.padding(top = 18.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        SectionHeader("Storage attention")
+                        snapshot.recoveryNotices.forEach {
+                            Text(it, style = MaterialTheme.typography.bodyMedium)
+                        }
                     }
                 }
             }
-        }
 
-        item("notice") { PrototypeNotice(Modifier.padding(top = 20.dp)) }
+            item("notice") { PrototypeNotice(Modifier.padding(top = 20.dp)) }
+        }
     }
 }
 
@@ -424,7 +383,7 @@ private fun SettingsGroupHeader(title: String) {
     Text(
         title,
         style = MaterialTheme.typography.titleMedium,
-        modifier = Modifier.padding(top = 20.dp, bottom = 10.dp).semantics { heading() },
+        modifier = Modifier.padding(top = 16.dp, bottom = 8.dp).semantics { heading() },
     )
 }
 
@@ -481,14 +440,14 @@ fun SettingsItem(
     Row(
         Modifier.fillMaxWidth()
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-            .heightIn(min = 58.dp)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .heightIn(min = 56.dp)
+            .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (symbol != null) {
             Box(
-                Modifier.size(34.dp)
+                Modifier.size(28.dp)
                     .clip(RoundedCornerShape(10.dp))
                     .background(MaterialTheme.colorScheme.surfaceContainerLow),
                 contentAlignment = Alignment.Center,

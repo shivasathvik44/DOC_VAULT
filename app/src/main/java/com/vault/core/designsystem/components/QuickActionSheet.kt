@@ -33,11 +33,11 @@ fun QuickActionSheet(
     ) {
         Column(
             Modifier.verticalScroll(rememberScrollState())
-                .padding(start = 24.dp, end = 24.dp, bottom = 28.dp),
+                .padding(start = 20.dp, end = 20.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             SectionHeader(
-                "Make room for what matters",
+                "Add to Vault",
                 if (LocalDemoMode.current) "Try the flow with fictional sample PDFs."
                 else "Choose PDFs with the system document picker.",
             )
@@ -79,7 +79,7 @@ private fun QuickAction(symbol: Symbol, title: String, description: String, onCl
             .clip(RoundedCornerShape(VaultRadius.search))
             .background(MaterialTheme.colorScheme.surfaceContainerLow)
             .clickable(onClick = onClick)
-            .heightIn(min = 66.dp)
+            .heightIn(min = 64.dp)
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

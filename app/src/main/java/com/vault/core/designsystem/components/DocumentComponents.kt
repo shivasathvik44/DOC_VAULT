@@ -1,7 +1,7 @@
 package com.vault.core.designsystem.components
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -10,7 +10,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -29,8 +28,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.vault.core.common.formatBytes
 import com.vault.core.designsystem.animation.vaultDocumentBounds
 import com.vault.core.designsystem.theme.*
 import com.vault.core.designsystem.tokens.*
@@ -51,7 +50,15 @@ fun WalletDocumentCard(
     isFront: Boolean = true,
     hasCardBehind: Boolean = false,
     dragging: Boolean = false,
+    onDetails: () -> Unit = onActions,
+    onExpandedSettled: () -> Unit = {},
 ) {
+    val visibility = remember { MutableTransitionState(expanded) }
+    visibility.targetState = expanded
+    val settled by rememberUpdatedState(onExpandedSettled)
+    LaunchedEffect(visibility.isIdle, visibility.currentState, expanded) {
+        if (visibility.isIdle && visibility.currentState && expanded) settled()
+    }
     val dark = LocalVaultDark.current
     val reduced = LocalReducedMotion.current
     val palette = document.cardColor.palette(dark)
@@ -79,8 +86,7 @@ fun WalletDocumentCard(
                     expanded -> VaultShadowTokens.expandedBlur
                     else -> VaultShadowTokens.ambientBlur
                 },
-            animationSpec =
-                VaultMotionTokens.tweenSpec(VaultMotionTokens.cardExpand, reduced),
+            animationSpec = VaultMotionTokens.tweenSpec(VaultMotionTokens.cardExpand, reduced),
             label = "wallet card shadow blur",
         )
     val ambientOffsetY by
@@ -92,23 +98,34 @@ fun WalletDocumentCard(
                     isFront || !stacked -> VaultShadowTokens.ambientOffsetY
                     else -> 3.dp
                 },
-            animationSpec =
-                VaultMotionTokens.tweenSpec(VaultMotionTokens.cardExpand, reduced),
+            animationSpec = VaultMotionTokens.tweenSpec(VaultMotionTokens.cardExpand, reduced),
             label = "wallet card shadow offset",
         )
 
     val ambientAlpha =
         when {
-            dragging -> if (dark) VaultShadowTokens.darkElevatedAlpha else VaultShadowTokens.lightElevatedAlpha
-            expanded -> if (dark) VaultShadowTokens.darkElevatedAlpha * 0.9f else VaultShadowTokens.lightElevatedAlpha * 0.9f
-            isFront || !stacked -> if (dark) VaultShadowTokens.darkAmbientAlpha else VaultShadowTokens.lightAmbientAlpha * 1.15f
-            else -> if (dark) VaultShadowTokens.darkAmbientAlpha * 0.55f else VaultShadowTokens.lightAmbientAlpha * 0.65f
+            dragging ->
+                if (dark) VaultShadowTokens.darkElevatedAlpha
+                else VaultShadowTokens.lightElevatedAlpha
+            expanded ->
+                if (dark) VaultShadowTokens.darkAmbientAlpha * 0.8f
+                else VaultShadowTokens.lightAmbientAlpha
+            isFront || !stacked ->
+                if (dark) VaultShadowTokens.darkAmbientAlpha
+                else VaultShadowTokens.lightAmbientAlpha * 1.15f
+            else ->
+                if (dark) VaultShadowTokens.darkAmbientAlpha * 0.55f
+                else VaultShadowTokens.lightAmbientAlpha * 0.65f
         }
     val contactAlpha =
         when {
             dragging || !hasCardBehind -> 0f
-            stacked -> if (dark) VaultShadowTokens.darkContactAlpha else VaultShadowTokens.lightContactAlpha * 1.2f
-            else -> if (dark) VaultShadowTokens.darkContactAlpha * 0.35f else VaultShadowTokens.lightContactAlpha * 0.35f
+            stacked ->
+                if (dark) VaultShadowTokens.darkContactAlpha
+                else VaultShadowTokens.lightContactAlpha * 1.2f
+            else ->
+                if (dark) VaultShadowTokens.darkContactAlpha * 0.35f
+                else VaultShadowTokens.lightContactAlpha * 0.35f
         }
 
     val expandMs =
@@ -151,15 +168,15 @@ fun WalletDocumentCard(
     ) {
         Column(
             Modifier.fillMaxWidth()
-                .heightIn(min = if (reorder == null && !expanded) VaultStackTokens.collapsedMinHeight else 0.dp)
-                .padding(horizontal = 20.dp, vertical = 16.dp)
+                .heightIn(min = if (reorder == null) VaultStackTokens.collapsedMinHeight else 0.dp)
+                .padding(horizontal = 22.dp, vertical = 20.dp)
         ) {
             Row(
                 Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                if (expanded || reorder != null) {
+                if (reorder != null) {
                     VaultSymbol(
                         document.cardIcon.symbol(),
                         tint = CardMutedInk,
@@ -174,7 +191,7 @@ fun WalletDocumentCard(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                if (expanded || reorder != null) {
+                if (reorder != null) {
                     VaultSymbol(
                         Symbol.Pin,
                         description = "Pinned to Wallet",
@@ -188,7 +205,7 @@ fun WalletDocumentCard(
                 Modifier.padding(top = 6.dp),
                 style = MaterialTheme.typography.titleLarge,
                 color = CardInk,
-                maxLines = if (expanded) 3 else 2,
+                maxLines = if (expanded) 3 else if (stacked) 1 else 2,
                 overflow = TextOverflow.Ellipsis,
             )
 
@@ -197,7 +214,7 @@ fun WalletDocumentCard(
                 CompositionLocalProvider(LocalContentColor provides CardInk) { reorder() }
             } else {
                 AnimatedVisibility(
-                    visible = expanded,
+                    visibleState = visibility,
                     enter =
                         fadeIn(tween(if (reduced) 0 else VaultMotionTokens.skeletonReveal)) +
                             expandVertically(
@@ -211,66 +228,61 @@ fun WalletDocumentCard(
                                 shrinkTowards = Alignment.Top,
                             ),
                 ) {
-                    Column(Modifier.fillMaxWidth().padding(top = 12.dp)) {
-                        Row(
-                            Modifier.fillMaxWidth().padding(bottom = 12.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween,
+                    Column(Modifier.fillMaxWidth().padding(top = 24.dp)) {
+                        Text(
+                            "${document.storageLabel()} · ${document.pageDescription()} · ${formatBytes(document.fileSize)}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = CardMutedInk,
+                        )
+                        if (
+                            document.previewEnabled &&
+                                document.storageStatus != DocumentStorageStatus.Sample
                         ) {
-                            Text(
-                                document.storageLabel(),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = CardMutedInk,
+                            DocumentPreview(
+                                document,
+                                page = 1,
+                                compact = true,
+                                modifier =
+                                    Modifier.padding(top = 12.dp).fillMaxWidth().height(116.dp),
                             )
+                        } else {
                             Text(
-                                document.pageDescription(),
+                                "Abstract cover · Contents hidden",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = CardMutedInk,
+                                modifier = Modifier.padding(top = 5.dp),
                             )
                         }
-                        DocumentPreview(
-                            document,
-                            page = 1,
-                            compact = true,
-                            modifier = Modifier.fillMaxWidth().height(148.dp),
-                        )
                         Row(
-                            Modifier.fillMaxWidth().padding(top = 14.dp),
+                            Modifier.fillMaxWidth().padding(top = 18.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            TextButton(
-                                onClick,
-                                colors = ButtonDefaults.textButtonColors(contentColor = CardInk),
-                            ) {
-                                Text("Collapse")
-                            }
-                            Spacer(Modifier.weight(1f))
                             Button(
                                 onOpen,
+                                modifier = Modifier.weight(1f).heightIn(min = VaultSize.touch),
                                 shape = RoundedCornerShape(VaultRadius.pill),
+                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+                            ) {
+                                Text("Show document")
+                            }
+                            FilledTonalButton(
+                                onDetails,
+                                modifier = Modifier.weight(1f).heightIn(min = VaultSize.touch),
+                                shape = RoundedCornerShape(VaultRadius.pill),
+                                contentPadding =
+                                    PaddingValues(horizontal = 12.dp, vertical = 10.dp),
                                 colors =
-                                    ButtonDefaults.buttonColors(
-                                        containerColor = CardInk,
-                                        contentColor = palette.top,
+                                    ButtonDefaults.filledTonalButtonColors(
+                                        containerColor =
+                                            Color.White.copy(alpha = if (dark) .28f else .60f),
+                                        contentColor = CardInk,
                                     ),
                             ) {
-                                Text(
-                                    if (document.storageStatus == DocumentStorageStatus.Sample)
-                                        "Open preview"
-                                    else "Open document"
-                                )
-                                Spacer(Modifier.width(8.dp))
-                                VaultSymbol(
-                                    Symbol.Expand,
-                                    tint = palette.top,
-                                    modifier = Modifier.size(15.dp),
-                                )
+                                Text("Details")
                             }
                         }
                     }
-                }
-                if (!expanded) {
-                    Spacer(Modifier.height(34.dp))
                 }
             }
         }
@@ -299,26 +311,29 @@ fun RecentlyAddedRow(
         onLongClickLabel = "Document actions",
     ) {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 66.dp).padding(horizontal = 14.dp, vertical = 12.dp),
+            Modifier.fillMaxWidth()
+                .heightIn(min = VaultSize.recentRow)
+                .padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Box(
-                Modifier.size(40.dp)
-                    .clip(RoundedCornerShape(11.dp))
+                Modifier.size(30.dp, 36.dp)
+                    .clip(RoundedCornerShape(7.dp))
                     .background(Brush.verticalGradient(listOf(palette.top, palette.bottom))),
                 contentAlignment = Alignment.Center,
             ) {
                 VaultSymbol(
                     document.cardIcon.symbol(),
                     tint = CardInk,
-                    modifier = Modifier.size(19.dp),
+                    modifier = Modifier.size(16.dp),
                 )
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     document.title,
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
+                    style =
+                        MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -337,11 +352,7 @@ fun RecentlyAddedRow(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            VaultIconButton(
-                Symbol.More,
-                "Actions for ${document.title}",
-                onActions,
-            )
+            VaultIconButton(Symbol.More, "Actions for ${document.title}", onActions)
         }
     }
 }
@@ -359,8 +370,10 @@ fun CollectionCard(
     VaultSurface(
         modifier = modifier.fillMaxWidth(),
         cornerRadius = VaultRadius.medium,
-        color = MaterialTheme.colorScheme.surface,
-        shadowBlur = 9.dp,
+        color =
+            if (list) MaterialTheme.colorScheme.surface
+            else collection.color.palette(LocalVaultDark.current).top,
+        shadowBlur = 7.dp,
         shadowOffsetY = 2.dp,
         borderColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.42f),
         onClick = onClick,
@@ -385,20 +398,24 @@ fun CollectionCard(
                 VaultIconButton(Symbol.More, "Actions for ${collection.name}", onActions)
             }
         } else {
-            Column(Modifier.padding(horizontal = 12.dp, vertical = 13.dp)) {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    CollectionEmblem(collection)
-                    Spacer(Modifier.weight(1f))
-                    VaultIconButton(Symbol.More, "Actions for ${collection.name}", onActions)
+            CompositionLocalProvider(LocalContentColor provides CardInk) {
+                Column(
+                    Modifier.heightIn(min = 124.dp).padding(horizontal = 14.dp, vertical = 10.dp)
+                ) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        CollectionEmblem(collection)
+                        Spacer(Modifier.weight(1f))
+                        VaultIconButton(Symbol.More, "Actions for ${collection.name}", onActions)
+                    }
+                    Text(
+                        collection.name,
+                        Modifier.padding(top = 12.dp, bottom = 3.dp),
+                        style = MaterialTheme.typography.titleSmall,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    CollectionCount(documents, children, CardMutedInk, compact = true)
                 }
-                Text(
-                    collection.name,
-                    Modifier.padding(top = 12.dp, bottom = 3.dp),
-                    style = MaterialTheme.typography.titleSmall,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                CollectionCount(documents, children)
             }
         }
     }
@@ -420,13 +437,22 @@ fun CollectionEmblem(collection: Collection, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun CollectionCount(documents: Int, children: Int) {
+private fun CollectionCount(
+    documents: Int,
+    children: Int,
+    ink: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+    compact: Boolean = false,
+) {
     Text(
-        "$documents ${if (documents == 1) "document" else "documents"}" +
-            if (children > 0) " · $children ${if (children == 1) "collection" else "collections"}" else "",
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        maxLines = 2,
+        (if (compact) "$documents ${if (documents == 1) "doc" else "docs"}"
+        else "$documents ${if (documents == 1) "document" else "documents"}") +
+            if (children > 0) " · $children ${if (children == 1) "collection" else "collections"}"
+            else "",
+        style =
+            if (compact) MaterialTheme.typography.labelMedium
+            else MaterialTheme.typography.bodySmall,
+        color = ink,
+        maxLines = if (compact) 1 else 2,
         overflow = TextOverflow.Ellipsis,
     )
 }
@@ -462,7 +488,11 @@ fun DocumentListItem(
                     .background(Brush.verticalGradient(listOf(palette.top, palette.bottom))),
                 contentAlignment = Alignment.Center,
             ) {
-                VaultSymbol(document.cardIcon.symbol(), tint = CardInk, modifier = Modifier.size(20.dp))
+                VaultSymbol(
+                    document.cardIcon.symbol(),
+                    tint = CardInk,
+                    modifier = Modifier.size(20.dp),
+                )
             }
             Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
                 Text(
@@ -474,9 +504,13 @@ fun DocumentListItem(
                 Text(
                     if (
                         document.storageStatus in
-                            setOf(DocumentStorageStatus.Missing, DocumentStorageStatus.IntegrityFailed)
+                            setOf(
+                                DocumentStorageStatus.Missing,
+                                DocumentStorageStatus.IntegrityFailed,
+                            )
                     )
-                        document.storageLabel() + if (collectionName.isNotBlank()) " · $collectionName" else ""
+                        document.storageLabel() +
+                            if (collectionName.isNotBlank()) " · $collectionName" else ""
                     else collectionName.ifBlank { document.pageDescription() },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,

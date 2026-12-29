@@ -1,10 +1,7 @@
 package com.vault.feature.wallet
 
 import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.gestures.scrollBy
@@ -13,7 +10,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -21,8 +17,6 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
@@ -31,18 +25,14 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.vault.core.designsystem.components.*
 import com.vault.core.designsystem.theme.LocalReducedMotion
 import com.vault.core.designsystem.tokens.VaultMotionTokens
-import com.vault.core.designsystem.tokens.VaultRadius
 import com.vault.core.designsystem.tokens.VaultSize
-import com.vault.core.designsystem.tokens.VaultSpacing
 import com.vault.core.designsystem.tokens.VaultStackTokens
 import com.vault.core.model.Document
 import com.vault.core.model.VaultSnapshot
@@ -59,11 +49,26 @@ fun WalletScreen(
     onReorder: (String, Int) -> Unit,
     onPrivacy: () -> Unit = {},
     onOrderCommit: (List<String>) -> Unit = {},
+    onDetails: (String) -> Unit = onActions,
 ) {
     var query by remember { mutableStateOf("") }
     var expandedId by rememberSaveable { mutableStateOf<String?>(null) }
     var editing by rememberSaveable { mutableStateOf(false) }
-    val listState = rememberLazyListState()
+    var searchExpanded by remember { mutableStateOf(false) }
+    val walletListState = rememberLazyListState()
+    val searchListState = rememberLazyListState()
+    val listState = if (query.isBlank()) walletListState else searchListState
+    var browseIndex by rememberSaveable { mutableStateOf<Int?>(null) }
+    var browseOffset by rememberSaveable { mutableIntStateOf(0) }
+    val keyboardClosed = WindowInsets.ime.getBottom(LocalDensity.current) == 0
+    LaunchedEffect(searchExpanded, keyboardClosed, query.isBlank()) {
+        val index = browseIndex
+        if (!searchExpanded && keyboardClosed && query.isBlank() && index != null) {
+            walletListState.scrollToItem(index, browseOffset)
+            browseIndex = null
+        }
+    }
+    var settledId by remember { mutableStateOf<String?>(null) }
     val storedPinned = snapshot.pinned()
     var draft by remember { mutableStateOf<List<String>?>(null) }
     var dragging by remember { mutableStateOf<String?>(null) }
@@ -72,11 +77,10 @@ fun WalletScreen(
     var edge by remember { mutableFloatStateOf(0f) }
     val haptic = LocalHapticFeedback.current
 
+    val storedById = remember(storedPinned) { storedPinned.associateBy { it.id } }
     val pinned =
         remember(draft, storedPinned) {
-            (draft ?: storedPinned.map { it.id }).mapNotNull { id ->
-                storedPinned.firstOrNull { it.id == id }
-            }
+            (draft ?: storedPinned.map { it.id }).mapNotNull { id -> storedById[id] }
         }
     LaunchedEffect(storedPinned) {
         val storedIds = storedPinned.map { it.id }
@@ -125,11 +129,10 @@ fun WalletScreen(
     val density = LocalDensity.current
     val reduced = LocalReducedMotion.current
     val largeFont = density.fontScale > 1.25f
-    val stackedMode = !editing && expandedId == null && !largeFont
+    val stackedMode = !editing && !largeFont
 
-    LaunchedEffect(expandedId, reduced) {
-        val id = expandedId ?: return@LaunchedEffect
-        delay(if (reduced) 16L else VaultMotionTokens.cardExpand.toLong() + 32L)
+    LaunchedEffect(settledId, reduced) {
+        val id = settledId?.takeIf { it == expandedId } ?: return@LaunchedEffect
         val info = listState.layoutInfo
         val item = info.visibleItemsInfo.firstOrNull { it.key == id } ?: return@LaunchedEffect
         val safeBottom = info.viewportEndOffset - info.afterContentPadding
@@ -140,327 +143,301 @@ fun WalletScreen(
         }
     }
 
-    // Keep progressive card widths adapted to the currently visible stack foreground (capped at 4 levels).
+    // Keep progressive card widths adapted to the currently visible stack foreground (capped at 4
+    // levels).
     val pinnedIdSet = remember(pinned) { pinned.map { it.id }.toSet() }
-    val frontStackIndex by remember(pinned.size, stackedMode) {
-        derivedStateOf {
-            if (pinned.isEmpty()) 0
-            else if (pinned.size <= VaultStackTokens.maxDepthLevels) pinned.lastIndex
-            else {
-                val visible =
-                    listState.layoutInfo.visibleItemsInfo.filter { it.key in pinnedIdSet }
-                val lastVisible = visible.maxOfOrNull { it.index - 3 }
-                (lastVisible ?: (VaultStackTokens.maxDepthLevels - 1))
-                    .coerceIn(VaultStackTokens.maxDepthLevels - 1, pinned.lastIndex)
+    val pinnedPositions =
+        remember(pinned) { pinned.mapIndexed { index, document -> document.id to index }.toMap() }
+    val frontStackIndex by
+        remember(pinnedPositions, stackedMode, listState) {
+            derivedStateOf {
+                if (pinned.isEmpty()) 0
+                else if (pinned.size <= VaultStackTokens.maxDepthLevels) pinned.lastIndex
+                else {
+                    val visible =
+                        listState.layoutInfo.visibleItemsInfo.filter { it.key in pinnedIdSet }
+                    val lastVisible = visible.maxOfOrNull { pinnedPositions[it.key] ?: 0 }
+                    (lastVisible ?: (VaultStackTokens.maxDepthLevels - 1)).coerceIn(
+                        VaultStackTokens.maxDepthLevels - 1,
+                        pinned.lastIndex,
+                    )
+                }
             }
         }
-    }
 
     val searchCollections = remember(snapshot, query) { snapshot.searchCollections(query) }
     val searchDocs = remember(snapshot, query) { snapshot.searchDocuments(query) }
-    val recentDocs = remember(snapshot) { snapshot.recentDocuments(limit = 3, excludePinned = true) }
+    val recentDocs =
+        remember(snapshot) { snapshot.recentDocuments(limit = 3, excludePinned = true) }
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val narrow = maxWidth < 350.dp
         val insetStep = if (narrow) VaultStackTokens.insetStepNarrow else VaultStackTokens.insetStep
 
-        LazyColumn(
-            modifier = Modifier.fillMaxSize().testTag("wallet-stack"),
-            state = listState,
-            contentPadding = padding,
-            verticalArrangement = Arrangement.Top,
-        ) {
-            item("header") {
-                Row(
-                    Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(
-                            "Vault.",
-                            style = MaterialTheme.typography.displaySmall,
-                            modifier = Modifier.semantics { heading() },
-                        )
-                        Text(
-                            "Your essentials. Close at hand.",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        Column(Modifier.fillMaxSize()) {
+            VaultHeader(
+                modifier = Modifier.pageHeaderPadding(padding),
+                query = query,
+                onQuery = { query = it },
+                searchExpanded = searchExpanded,
+                onSearchExpanded = {
+                    if (it && !searchExpanded) {
+                        browseIndex = walletListState.firstVisibleItemIndex
+                        browseOffset = walletListState.firstVisibleItemScrollOffset
+                    }
+                    searchExpanded = it
+                },
+            )
+            LazyColumn(
+                modifier = Modifier.weight(1f).fillMaxWidth().testTag("wallet-stack"),
+                state = listState,
+                contentPadding = pageBodyPadding(padding),
+                verticalArrangement = Arrangement.Top,
+            ) {
+                if (query.isNotBlank()) {
+                    item("results") {
+                        SectionHeader(
+                            "Search results",
+                            "Across all documents and collections",
+                            Modifier.padding(bottom = 12.dp),
                         )
                     }
-                    OnDeviceStatusPill(onClick = onPrivacy)
-                }
-            }
-
-            item("search") {
-                VaultSearchField(
-                    query = query,
-                    onQuery = { query = it },
-                    modifier = Modifier.padding(bottom = 18.dp),
-                )
-            }
-
-            if (query.isNotBlank()) {
-                item("results") {
-                    SectionHeader(
-                        "Search results",
-                        "Across all documents and collections",
-                        Modifier.padding(bottom = 12.dp),
-                    )
-                }
-                items(searchCollections, key = { "collection-${it.id}" }) { collection ->
-                    Box(Modifier.padding(bottom = 10.dp)) {
-                        CollectionCard(
-                            collection,
-                            snapshot.documentCount(collection.id),
-                            snapshot.children(collection.id).size,
-                            true,
-                            { onCollection(collection.id) },
-                            { onCollection(collection.id) },
-                        )
-                    }
-                }
-                items(searchDocs, key = { "result-${it.id}" }) { doc ->
-                    Box(Modifier.padding(bottom = 10.dp)) {
-                        DocumentListItem(
-                            doc,
-                            snapshot.path(doc.parentCollectionId),
-                            { onOpen(doc.id) },
-                            { onActions(doc.id) },
-                        )
-                    }
-                }
-                if (searchCollections.isEmpty() && searchDocs.isEmpty()) {
-                    item("no-results") {
-                        EmptyState(
-                            "Nothing here yet",
-                            "Try a document title, tag or collection name.",
-                            "Clear search",
-                            { query = "" },
-                            Symbol.Search,
-                        )
-                    }
-                }
-            } else {
-                item("section") {
-                    SectionHeader(
-                        "Your wallet",
-                        "${pinned.size} pinned ${if (pinned.size == 1) "document" else "documents"}",
-                        Modifier.padding(bottom = 12.dp),
-                    ) {
-                        if (pinned.size > 1) {
-                            TextButton({
-                                editing = !editing
-                                if (!editing) draft = null
-                                expandedId = null
-                            }) {
-                                Text(
-                                    if (editing) "Done" else "Edit order",
-                                    color = MaterialTheme.colorScheme.primary,
-                                )
-                            }
+                    items(searchCollections, key = { "collection-${it.id}" }) { collection ->
+                        Box(Modifier.padding(bottom = 10.dp)) {
+                            CollectionCard(
+                                collection,
+                                snapshot.documentCount(collection.id),
+                                snapshot.children(collection.id).size,
+                                true,
+                                { onCollection(collection.id) },
+                                { onCollection(collection.id) },
+                            )
                         }
                     }
-                }
-
-                if (pinned.isEmpty()) {
-                    item("empty") {
-                        EmptyState(
-                            "Keep the important ones close",
-                            "Pin a document from your Library to make it part of your everyday wallet.",
-                            "Explore Library",
-                            onLibrary,
-                        )
+                    items(searchDocs, key = { "result-${it.id}" }) { doc ->
+                        Box(Modifier.padding(bottom = 10.dp)) {
+                            DocumentListItem(
+                                doc,
+                                snapshot.path(doc.parentCollectionId),
+                                { onOpen(doc.id) },
+                                { onActions(doc.id) },
+                            )
+                        }
+                    }
+                    if (searchCollections.isEmpty() && searchDocs.isEmpty()) {
+                        item("no-results") {
+                            EmptyState(
+                                "Nothing here yet",
+                                "Try a document title, tag or collection name.",
+                                "Clear search",
+                                { query = "" },
+                                Symbol.Search,
+                            )
+                        }
                     }
                 } else {
-                    itemsIndexed(pinned, key = { _, doc -> doc.id }) { index, doc ->
-                        val depthFromFront =
-                            if (!stackedMode) 0
-                            else (frontStackIndex - index).coerceIn(0, VaultStackTokens.maxDepthLevels - 1)
-                        val targetInset = insetStep * depthFromFront
-                        val isExpanded = expandedId == doc.id
-                        val isDragging = dragging == doc.id
-                        val cardZ =
-                            when {
-                                isDragging -> pinned.size + 2f
-                                isExpanded -> pinned.size + 1f
-                                else -> index.toFloat()
-                            }
-
-                        WalletCardStack(
-                            document = doc,
-                            collectionName =
-                                snapshot.collection(doc.parentCollectionId)?.name.orEmpty(),
-                            expanded = isExpanded,
-                            dimmed = expandedId != null && !isExpanded,
-                            stacked = stackedMode,
-                            first = index == 0,
-                            last = index == pinned.lastIndex,
-                            widthInset = targetInset,
-                            dragging = isDragging,
-                            onClick = {
-                                if (!editing) expandedId = if (isExpanded) null else doc.id
-                            },
-                            onOpen = { onOpen(doc.id) },
-                            onActions = { onActions(doc.id) },
-                            modifier =
-                                Modifier.animateItem()
-                                    .zIndex(cardZ)
-                                    .graphicsLayer {
-                                        translationY = if (isDragging) dragOffset else 0f
-                                    },
-                            reorder =
-                                if (editing)
-                                    ({
-                                        Row(
-                                            Modifier.fillMaxWidth(),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.End,
-                                        ) {
-                                            Text(
-                                                if (isDragging) "Reordering" else "Hold to reorder",
-                                                Modifier.weight(1f)
-                                                    .heightIn(min = VaultSize.touch)
-                                                    .semantics {
-                                                        contentDescription =
-                                                            "Drag to reorder ${doc.title}"
-                                                    }
-                                                    .pointerInput(doc.id, editing) {
-                                                        detectDragGesturesAfterLongPress(
-                                                            onDragStart = {
-                                                                dragging = doc.id
-                                                                draft = pinned.map { it.id }
-                                                                val item =
-                                                                    listState.layoutInfo
-                                                                        .visibleItemsInfo
-                                                                        .firstOrNull {
-                                                                            it.key == doc.id
-                                                                        }
-                                                                dragY =
-                                                                    (item?.offset ?: 0) +
-                                                                        (item?.size ?: 0) / 2f
-                                                                dragOffset = 0f
-                                                                haptic.performHapticFeedback(
-                                                                    HapticFeedbackType.LongPress
-                                                                )
-                                                            },
-                                                            onDrag = { change, amount ->
-                                                                change.consume()
-                                                                dragY += amount.y
-                                                                target()
-                                                            },
-                                                            onDragEnd = {
-                                                                draft?.let {
-                                                                    if (
-                                                                        it !=
-                                                                            storedPinned.map { d ->
-                                                                                d.id
-                                                                            }
-                                                                    )
-                                                                        onOrderCommit(it)
-                                                                }
-                                                                dragging = null
-                                                                dragOffset = 0f
-                                                                edge = 0f
-                                                            },
-                                                            onDragCancel = {
-                                                                dragging = null
-                                                                draft = null
-                                                                dragOffset = 0f
-                                                                edge = 0f
-                                                            },
-                                                        )
-                                                    }
-                                                    .padding(vertical = 12.dp),
-                                                style = MaterialTheme.typography.labelSmall,
-                                            )
-                                            VaultIconButton(
-                                                Symbol.Up,
-                                                "Move ${doc.title} earlier",
-                                                { onReorder(doc.id, -1) },
-                                                enabled = index > 0,
-                                            )
-                                            VaultIconButton(
-                                                Symbol.Down,
-                                                "Move ${doc.title} later",
-                                                { onReorder(doc.id, 1) },
-                                                enabled = index < pinned.lastIndex,
-                                            )
-                                        }
-                                    })
-                                else null,
-                        )
-                    }
-                }
-
-                if (recentDocs.isNotEmpty()) {
-                    item("recent-header") {
+                    item("section") {
                         SectionHeader(
-                            "Recently added",
-                            modifier = Modifier.padding(top = 20.dp, bottom = 10.dp),
+                            "Your wallet",
+                            "${pinned.size} pinned ${if (pinned.size == 1) "document" else "documents"}",
+                            Modifier.padding(bottom = 12.dp),
                         ) {
-                            TextButton(onLibrary) {
-                                Text("View all", color = MaterialTheme.colorScheme.primary)
+                            if (pinned.size > 1) {
+                                TextButton({
+                                    editing = !editing
+                                    if (!editing) draft = null
+                                    expandedId = null
+                                }) {
+                                    Text(
+                                        if (editing) "Done" else "Edit order",
+                                        color = MaterialTheme.colorScheme.primary,
+                                    )
+                                }
                             }
                         }
                     }
-                    items(recentDocs, key = { "recent-${it.id}" }) { doc ->
-                        RecentlyAddedRow(
-                            document = doc,
-                            collectionName =
-                                snapshot.collection(doc.parentCollectionId)?.name.orEmpty(),
-                            onOpen = { onOpen(doc.id) },
-                            onActions = { onActions(doc.id) },
-                            modifier = Modifier.padding(bottom = 10.dp),
-                        )
-                    }
-                }
 
-                item("footnote") {
-                    Column(
-                        Modifier.padding(top = 14.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        Text(
-                            "Just what you need, when you need it.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        PrototypeNotice()
+                    if (pinned.isEmpty()) {
+                        item("empty") {
+                            EmptyState(
+                                "Keep the important ones close",
+                                "Pin a document from your Library to make it part of your everyday wallet.",
+                                "Explore Library",
+                                onLibrary,
+                            )
+                        }
+                    } else {
+                        itemsIndexed(pinned, key = { _, doc -> doc.id }) { index, doc ->
+                            val depthFromFront =
+                                if (!stackedMode) 0
+                                else
+                                    (frontStackIndex - index).coerceIn(
+                                        0,
+                                        VaultStackTokens.maxDepthLevels - 1,
+                                    )
+                            val targetInset = insetStep * depthFromFront
+                            val isExpanded = expandedId == doc.id
+                            val isDragging = dragging == doc.id
+                            val cardZ =
+                                when {
+                                    isDragging -> pinned.size + 2f
+                                    isExpanded -> pinned.size + 1f
+                                    else -> index.toFloat()
+                                }
+
+                            WalletCardStack(
+                                document = doc,
+                                collectionName =
+                                    snapshot.collection(doc.parentCollectionId)?.name.orEmpty(),
+                                expanded = isExpanded,
+                                dimmed = expandedId != null && !isExpanded,
+                                stacked = stackedMode,
+                                first = index == 0,
+                                last = index == pinned.lastIndex,
+                                widthInset = targetInset,
+                                dragging = isDragging,
+                                onClick = {
+                                    if (!editing) {
+                                        settledId = null
+                                        expandedId = if (isExpanded) null else doc.id
+                                    }
+                                },
+                                onOpen = { onOpen(doc.id) },
+                                onActions = { onActions(doc.id) },
+                                onDetails = { onDetails(doc.id) },
+                                onExpandedSettled = {
+                                    if (expandedId == doc.id) settledId = doc.id
+                                },
+                                modifier =
+                                    Modifier.then(if (editing) Modifier.animateItem() else Modifier)
+                                        .zIndex(cardZ)
+                                        .graphicsLayer {
+                                            translationY = if (isDragging) dragOffset else 0f
+                                        },
+                                reorder =
+                                    if (editing)
+                                        ({
+                                            Row(
+                                                Modifier.fillMaxWidth(),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.End,
+                                            ) {
+                                                Text(
+                                                    if (isDragging) "Reordering"
+                                                    else "Hold to reorder",
+                                                    Modifier.weight(1f)
+                                                        .heightIn(min = VaultSize.touch)
+                                                        .semantics {
+                                                            contentDescription =
+                                                                "Drag to reorder ${doc.title}"
+                                                        }
+                                                        .pointerInput(doc.id, editing) {
+                                                            detectDragGesturesAfterLongPress(
+                                                                onDragStart = {
+                                                                    dragging = doc.id
+                                                                    draft = pinned.map { it.id }
+                                                                    val item =
+                                                                        listState.layoutInfo
+                                                                            .visibleItemsInfo
+                                                                            .firstOrNull {
+                                                                                it.key == doc.id
+                                                                            }
+                                                                    dragY =
+                                                                        (item?.offset ?: 0) +
+                                                                            (item?.size ?: 0) / 2f
+                                                                    dragOffset = 0f
+                                                                    haptic.performHapticFeedback(
+                                                                        HapticFeedbackType.LongPress
+                                                                    )
+                                                                },
+                                                                onDrag = { change, amount ->
+                                                                    change.consume()
+                                                                    dragY += amount.y
+                                                                    target()
+                                                                },
+                                                                onDragEnd = {
+                                                                    draft?.let {
+                                                                        if (
+                                                                            it !=
+                                                                                storedPinned.map { d
+                                                                                    ->
+                                                                                    d.id
+                                                                                }
+                                                                        )
+                                                                            onOrderCommit(it)
+                                                                    }
+                                                                    dragging = null
+                                                                    dragOffset = 0f
+                                                                    edge = 0f
+                                                                },
+                                                                onDragCancel = {
+                                                                    dragging = null
+                                                                    draft = null
+                                                                    dragOffset = 0f
+                                                                    edge = 0f
+                                                                },
+                                                            )
+                                                        }
+                                                        .padding(vertical = 12.dp),
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                )
+                                                VaultIconButton(
+                                                    Symbol.Up,
+                                                    "Move ${doc.title} earlier",
+                                                    { onReorder(doc.id, -1) },
+                                                    enabled = index > 0,
+                                                )
+                                                VaultIconButton(
+                                                    Symbol.Down,
+                                                    "Move ${doc.title} later",
+                                                    { onReorder(doc.id, 1) },
+                                                    enabled = index < pinned.lastIndex,
+                                                )
+                                            }
+                                        })
+                                    else null,
+                            )
+                        }
+                    }
+
+                    if (recentDocs.isNotEmpty()) {
+                        item("recent-header") {
+                            SectionHeader(
+                                "Recently added",
+                                modifier = Modifier.padding(top = 10.dp, bottom = 8.dp),
+                            ) {
+                                TextButton(onLibrary) {
+                                    Text("View all", color = MaterialTheme.colorScheme.primary)
+                                }
+                            }
+                        }
+                        items(recentDocs, key = { "recent-${it.id}" }) { doc ->
+                            RecentlyAddedRow(
+                                document = doc,
+                                collectionName =
+                                    snapshot.collection(doc.parentCollectionId)?.name.orEmpty(),
+                                onOpen = { onOpen(doc.id) },
+                                onActions = { onActions(doc.id) },
+                                modifier = Modifier.padding(bottom = 10.dp),
+                            )
+                        }
+                    }
+
+                    item("footnote") {
+                        Column(
+                            Modifier.padding(top = 14.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Text(
+                                "Just what you need, when you need it.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            PrototypeNotice()
+                        }
                     }
                 }
             }
-        }
-    }
-}
-
-@Composable
-private fun OnDeviceStatusPill(onClick: () -> Unit) {
-    Box(
-        Modifier.heightIn(min = VaultSize.touch)
-            .clip(RoundedCornerShape(VaultRadius.pill))
-            .clickable(onClick = onClick)
-            .semantics { contentDescription = "On device storage status. Privacy information." },
-        contentAlignment = Alignment.Center,
-    ) {
-        Row(
-            Modifier.clip(RoundedCornerShape(VaultRadius.pill))
-                .background(MaterialTheme.colorScheme.secondaryContainer)
-                .padding(horizontal = 12.dp, vertical = 7.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            VaultSymbol(
-                Symbol.Device,
-                tint = MaterialTheme.colorScheme.onSecondaryContainer,
-                modifier = Modifier.size(14.dp),
-            )
-            Text(
-                "On device",
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
         }
     }
 }
@@ -482,6 +459,8 @@ fun WalletCardStack(
     onOpen: () -> Unit,
     onActions: () -> Unit,
     modifier: Modifier = Modifier,
+    onDetails: () -> Unit = onActions,
+    onExpandedSettled: () -> Unit = {},
     widthInset: Dp = 0.dp,
     dragging: Boolean = false,
     reorder: (@Composable () -> Unit)? = null,
@@ -491,31 +470,24 @@ fun WalletCardStack(
         if (reduced) 0
         else if (expanded) VaultMotionTokens.cardExpand else VaultMotionTokens.cardCollapse
 
-    val alpha by
-        animateFloatAsState(
-            targetValue = if (dimmed) 0.76f else 1f,
-            animationSpec = tween(duration, easing = VaultMotionTokens.easing),
-            label = "surrounding card fade",
-        )
     val animatedInset by
         animateDpAsState(
             targetValue = if (expanded || !stacked) 0.dp else widthInset,
-            animationSpec =
-                if (reduced) tween(0) else VaultMotionTokens.cardSpring(),
+            animationSpec = VaultMotionTokens.tweenSpec(duration, reduced),
             label = "progressive card width",
         )
     val overlap by
         animateDpAsState(
-            targetValue = if (stacked && !last) VaultStackTokens.collapsedOverlap else 0.dp,
-            animationSpec =
-                if (reduced) tween(0) else VaultMotionTokens.cardSpring(),
+            targetValue =
+                if (stacked && !expanded && !last) VaultStackTokens.collapsedOverlap else 0.dp,
+            animationSpec = VaultMotionTokens.tweenSpec(duration, reduced),
             label = "wallet stack overlap",
         )
     val separatedGap by
         animateDpAsState(
-            targetValue = if ((!stacked || expanded) && !last) VaultStackTokens.separatedSpacing else 0.dp,
-            animationSpec =
-                if (reduced) tween(0) else VaultMotionTokens.cardSpring(),
+            targetValue =
+                if ((!stacked || expanded) && !last) VaultStackTokens.separatedSpacing else 0.dp,
+            animationSpec = VaultMotionTokens.tweenSpec(duration, reduced),
             label = "wallet separated gap",
         )
 
@@ -526,6 +498,8 @@ fun WalletCardStack(
         onClick = onClick,
         onOpen = onOpen,
         onActions = onActions,
+        onDetails = onDetails,
+        onExpandedSettled = onExpandedSettled,
         stacked = stacked,
         isFront = last || !stacked,
         hasCardBehind = !first,
@@ -534,7 +508,6 @@ fun WalletCardStack(
             modifier
                 .padding(horizontal = animatedInset.coerceAtLeast(0.dp))
                 .padding(bottom = separatedGap.coerceAtLeast(0.dp))
-                .alpha(alpha)
                 .layout { measurable, constraints ->
                     val placeable = measurable.measure(constraints)
                     val exposed =
