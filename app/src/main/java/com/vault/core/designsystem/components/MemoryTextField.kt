@@ -27,6 +27,10 @@ fun MemoryTextField(
             supportingText = supportingText,
             isError = isError,
             singleLine = singleLine,
+            shape =
+                androidx.compose.foundation.shape.RoundedCornerShape(
+                    com.vault.core.designsystem.tokens.VaultRadius.search
+                ),
         )
     }
 }

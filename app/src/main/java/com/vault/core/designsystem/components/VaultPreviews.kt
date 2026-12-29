@@ -137,3 +137,29 @@ private fun WalletSkeletonPreview() {
         Surface { WalletSkeleton(PaddingValues(18.dp)) }
     }
 }
+
+@Preview(name = "Compact header", widthDp = 390)
+@Composable
+private fun CompactHeaderPreview() {
+    VaultTheme(AppPreferences(theme = ThemePreference.Light)) {
+        Surface { VaultHeader(Modifier.padding(20.dp), onSearchExpanded = {}) }
+    }
+}
+
+@Preview(name = "Lock screen • Dark", widthDp = 390, heightDp = 844)
+@Composable
+private fun LockScreenPreview() {
+    VaultTheme(AppPreferences(theme = ThemePreference.Dark)) {
+        com.vault.core.auth.VaultLockScreen(
+            com.vault.core.auth.AuthPhase.Locked,
+            null,
+            false,
+            true,
+            {},
+            {},
+            {},
+            {},
+            {},
+        )
+    }
+}

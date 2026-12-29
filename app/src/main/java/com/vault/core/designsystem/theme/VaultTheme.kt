@@ -35,20 +35,20 @@ private val DarkColors =
 
 private val LightColors =
     lightColorScheme(
-        background = Color(0xFFF4F3EE),
-        surface = Color(0xFFFFFDF9),
-        surfaceContainer = Color(0xFFECECE6),
+        background = Color(0xFFF5F5F0),
+        surface = Color(0xFFFCFCF8),
+        surfaceContainer = Color(0xFFEAECE5),
         surfaceContainerLow = Color(0xFFF7F6F1),
         surfaceContainerHigh = Color(0xFFE5E6DF),
         surfaceContainerLowest = Color(0xFFFFFFFF),
-        primary = Color(0xFF355D4B),
+        primary = Color(0xFF355F4E),
         onPrimary = Color(0xFFFFFFFF),
         onBackground = Color(0xFF202923),
         onSurface = Color(0xFF202923),
         onSurfaceVariant = Color(0xFF636B63),
         outline = Color(0xFFC7CCC3),
         outlineVariant = Color(0xFFE0E3DB),
-        secondaryContainer = Color(0xFFDCE8DD),
+        secondaryContainer = Color(0xFFD3E3D8),
         onSecondaryContainer = Color(0xFF202923),
         error = Color(0xFFAD302D),
         scrim = Color.Black,
@@ -64,16 +64,16 @@ val VaultTypography =
             TextStyle(
                 fontFamily = FontFamily.SansSerif,
                 fontWeight = FontWeight.Bold,
-                fontSize = 34.sp,
-                lineHeight = 40.sp,
+                fontSize = 38.sp,
+                lineHeight = 44.sp,
                 letterSpacing = (-1.1).sp,
             ),
         headlineMedium =
             TextStyle(
                 fontFamily = FontFamily.SansSerif,
                 fontWeight = FontWeight.Bold,
-                fontSize = 28.sp,
-                lineHeight = 34.sp,
+                fontSize = 24.sp,
+                lineHeight = 30.sp,
                 letterSpacing = (-0.6).sp,
             ),
         titleLarge =
@@ -124,8 +124,8 @@ val VaultTypography =
             TextStyle(
                 fontFamily = FontFamily.SansSerif,
                 fontWeight = FontWeight.SemiBold,
-                fontSize = 14.sp,
-                lineHeight = 20.sp,
+                fontSize = 16.sp,
+                lineHeight = 22.sp,
             ),
         labelMedium =
             TextStyle(
@@ -164,9 +164,11 @@ fun VaultTheme(preferences: AppPreferences = AppPreferences(), content: @Composa
             typography = VaultTypography,
             shapes =
                 Shapes(
-                    small = androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
-                    medium = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
+                    extraSmall = androidx.compose.foundation.shape.RoundedCornerShape(10.dp),
+                    small = androidx.compose.foundation.shape.RoundedCornerShape(14.dp),
+                    medium = androidx.compose.foundation.shape.RoundedCornerShape(18.dp),
                     large = androidx.compose.foundation.shape.RoundedCornerShape(24.dp),
+                    extraLarge = androidx.compose.foundation.shape.RoundedCornerShape(28.dp),
                 ),
             content = {
                 CompositionLocalProvider(
@@ -178,18 +180,13 @@ fun VaultTheme(preferences: AppPreferences = AppPreferences(), content: @Composa
     }
 }
 
-@Immutable
-data class CardSurfacePalette(
-    val top: Color,
-    val bottom: Color,
-    val highlight: Color,
-)
+@Immutable data class CardSurfacePalette(val top: Color, val bottom: Color, val highlight: Color)
 
 fun CardColor.swatch(): Color =
     when (this) {
-        CardColor.Sage -> Color(0xFFBFD6C9)
-        CardColor.Sand -> Color(0xFFE1D3B5)
-        CardColor.Blue -> Color(0xFFB9CCD9)
+        CardColor.Sage -> Color(0xFFBFD5CA)
+        CardColor.Sand -> Color(0xFFE0D6B8)
+        CardColor.Blue -> Color(0xFFB9CCD6)
         CardColor.Rose -> Color(0xFFDCC5CD)
         CardColor.Lavender -> Color(0xFFCDC6DE)
         CardColor.Slate -> Color(0xFFC4CDD0)

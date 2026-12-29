@@ -1,16 +1,10 @@
 package com.vault.core.auth
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
 import androidx.compose.runtime.saveable.SaveableStateRegistry
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
@@ -59,7 +53,7 @@ fun AuthGate(host: MainActivity, app: VaultApplication) {
                         )[VaultViewModel::class.java]
                     }
                     SideEffect { owner.rootModel = model }
-                    VaultApp(model)
+                    VaultApp(model, initialTheme = hint)
                 }
             }
         }
@@ -72,100 +66,17 @@ fun AuthGate(host: MainActivity, app: VaultApplication) {
                 bars.isAppearanceLightStatusBars = !dark
                 bars.isAppearanceLightNavigationBars = !dark
             }
-            Surface(
-                Modifier.fillMaxSize().testTag("auth-gate"),
-                color = MaterialTheme.colorScheme.background,
-            ) {
-                Column(
-                    Modifier.fillMaxSize()
-                        .safeDrawingPadding()
-                        .verticalScroll(rememberScrollState())
-                        .padding(28.dp),
-                    verticalArrangement = Arrangement.spacedBy(20.dp),
-                ) {
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Text("Vault.", style = MaterialTheme.typography.displaySmall)
-                        Text(
-                            "On device",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                    Spacer(Modifier.height(70.dp))
-                    VaultSymbol(
-                        Symbol.Shield,
-                        Modifier.size(48.dp),
-                        tint = MaterialTheme.colorScheme.primary,
-                    )
-                    val setup = auth.phase == AuthPhase.SetupRequired
-                    Text(
-                        if (setup) "A secure start" else "Your vault is locked",
-                        style = MaterialTheme.typography.headlineMedium,
-                    )
-                    Text(
-                        if (setup)
-                            "Configure your Android screen lock, then authenticate to open Vault."
-                        else if (!app.securityPreferences.getBoolean("setup", false))
-                            "Welcome to Vault. Use Android authentication to access your personal documents."
-                        else "Use Android authentication to access your personal documents.",
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Text(
-                        "Your documents stay on this device. Keep your originals: portable recovery is not available.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    auth.message?.let {
-                        Text(
-                            it,
-                            color = MaterialTheme.colorScheme.error,
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                    }
-                    if (auth.phase == AuthPhase.Authenticating) {
-                        Text(
-                            "Waiting for Android authentication…",
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                        OutlinedButton(
-                            { host.cancelAuthentication() },
-                            Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                        ) {
-                            Text("Cancel")
-                        }
-                    } else {
-                        Button(
-                            {
-                                if (setup) host.openSecuritySettings() else host.authenticate(false)
-                            },
-                            Modifier.fillMaxWidth().heightIn(min = 52.dp),
-                        ) {
-                            Text(if (setup) "Open Android security settings" else "Unlock Vault")
-                        }
-                        if (!setup && host.authenticator.credentialAvailable)
-                            OutlinedButton(
-                                { host.authenticate(true) },
-                                Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                            ) {
-                                Text("Use device screen lock")
-                            }
-                        if (setup)
-                            TextButton({ host.refreshAuthenticationSupport() }) {
-                                Text("Check again")
-                            }
-                    }
-                    Text(
-                        "Application authentication protects access in Vault. Existing encryption keys do not require user authentication. Use synthetic PDFs during development.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
+            VaultLockScreen(
+                phase = auth.phase,
+                message = auth.message,
+                firstLaunch = !app.securityPreferences.getBoolean("setup", false),
+                credentialAvailable = host.authenticator.credentialAvailable,
+                onUnlock = { host.authenticate(false) },
+                onCredential = { host.authenticate(true) },
+                onCancel = { host.cancelAuthentication() },
+                onSetup = { host.openSecuritySettings() },
+                onRefresh = { host.refreshAuthenticationSupport() },
+            )
         }
 }
 
