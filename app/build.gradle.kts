@@ -4,16 +4,18 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+val visualHarness = providers.gradleProperty("vaultVisualHarness").orNull == "true"
+
 android {
     namespace = "com.vault"
     compileSdk { version = release(37) { minorApiLevel = 1 } }
     buildToolsVersion = "37.0.0"
     defaultConfig {
-        applicationId = "com.vault.prototype"
+        applicationId = if (visualHarness) "com.vault.visual" else "com.vault.prototype"
         minSdk = 26
         targetSdk = 37
-        versionCode = 5
-        versionName = "0.4.0"
+        versionCode = 6
+        versionName = "0.5.0"
         testInstrumentationRunner =
             if (providers.gradleProperty("vaultRealAuthTests").orNull == "true")
                 "androidx.test.runner.AndroidJUnitRunner"
@@ -27,8 +29,14 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    testOptions { animationsDisabled = true }
+    testOptions { animationsDisabled = false }
     sourceSets["androidTest"].assets.directories.add("$projectDir/schemas")
+    if (visualHarness) {
+        sourceSets["debug"].kotlin.directories.add("src/visual/java")
+        sourceSets["debug"].manifest.srcFile("src/visual/AndroidManifest.xml")
+        // Deliberately refuse a release capture build; normal release never contains this harness.
+        require(gradle.startParameter.taskNames.none { it.contains("Release", ignoreCase = true) })
+    }
     lint { abortOnError = true }
     packaging { resources.excludes += setOf("META-INF/AL2.0", "META-INF/LGPL2.1") }
 }

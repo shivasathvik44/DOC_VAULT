@@ -40,11 +40,41 @@ import com.vault.feature.library.LibraryScreen
 import com.vault.feature.settings.SettingsScreen
 import com.vault.feature.wallet.WalletScreen
 
+/** Keep the graph installed while genuine metadata preparation controls each destination body. */
+@Composable
+private fun DestinationContent(
+    ready: Boolean,
+    padding: PaddingValues,
+    destination: String,
+    content: @Composable () -> Unit,
+) {
+    ContentRevealTransition(
+        loading = !ready,
+        modifier = Modifier.fillMaxSize(),
+        skeleton = {
+            when (destination) {
+                "library" -> LibrarySkeleton(padding)
+                "settings" -> SettingsSkeleton(padding)
+                else -> WalletSkeleton(padding)
+            }
+        },
+        content = content,
+    )
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun VaultApp(model: VaultViewModel = viewModel(factory = VaultViewModel.Factory)) {
+fun VaultApp(
+    model: VaultViewModel = viewModel(factory = VaultViewModel.Factory),
+    initialTheme: ThemePreference? = null,
+) {
     val securityHost = com.vault.core.auth.LocalSecurityHost.current
     val snapshot by model.state.collectAsStateWithLifecycle()
+    // Theme is already a public appearance hint; keep the lock canvas through metadata preparation.
+    val renderPreferences =
+        if (snapshot.runtimeStatus != RuntimeStatus.Ready && initialTheme != null)
+            snapshot.preferences.copy(theme = initialTheme)
+        else snapshot.preferences
     LaunchedEffect(snapshot.runtimeStatus, snapshot.preferences.theme) {
         if (snapshot.runtimeStatus == RuntimeStatus.Ready)
             securityHost?.vault?.securityPreferences?.edit {
@@ -55,7 +85,7 @@ fun VaultApp(model: VaultViewModel = viewModel(factory = VaultViewModel.Factory)
     val verifying by model.verifying.collectAsStateWithLifecycle()
 
     if (snapshot.runtimeStatus == RuntimeStatus.Unavailable) {
-        VaultTheme(snapshot.preferences) {
+        VaultTheme(renderPreferences) {
             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                 Column(
                     Modifier.fillMaxSize().safeDrawingPadding().padding(24.dp),
@@ -83,7 +113,7 @@ fun VaultApp(model: VaultViewModel = viewModel(factory = VaultViewModel.Factory)
     }
 
     CompositionLocalProvider(LocalDemoMode provides model.isDemo) {
-        VaultTheme(snapshot.preferences) {
+        VaultTheme(renderPreferences) {
             val nav = rememberNavController()
             val entry by nav.currentBackStackEntryAsState()
             val route = entry?.destination?.route ?: "wallet"
@@ -213,7 +243,7 @@ fun VaultApp(model: VaultViewModel = viewModel(factory = VaultViewModel.Factory)
             FloatingNavigationHost(
                 selected = selectedTab,
                 showNavigation = main,
-                showAdd = main && selectedTab != "settings",
+                showAdd = main && selectedTab != "settings" && ready,
                 quickActionsOpen = quick,
                 onNavigate = switchTab,
                 onAdd = { quick = !quick },
@@ -229,117 +259,90 @@ fun VaultApp(model: VaultViewModel = viewModel(factory = VaultViewModel.Factory)
                     }
                 },
             ) { padding ->
-                ContentRevealTransition(
-                    loading = !ready,
-                    modifier = Modifier.fillMaxSize(),
-                    skeleton = { WalletSkeleton(padding) },
-                ) {
-                    SharedTransitionLayout(Modifier.fillMaxSize()) {
-                        CompositionLocalProvider(LocalVaultSharedScope provides this) {
-                            NavHost(
-                                nav,
-                                startDestination = "wallet",
-                                enterTransition = {
-                                    val nestedForward =
-                                        targetState.destination.route == "collection/{id}" &&
-                                            initialState.destination.route in
-                                                listOf("library/root", "collection/{id}")
-                                    val modalRoute =
-                                        targetState.destination.route in
-                                            listOf(
-                                                "document/{id}",
-                                                "details/{id}",
-                                                "import/{multiple}",
-                                            )
-                                    when {
-                                        nestedForward && !reduced ->
-                                            fadeIn(
-                                                tween(
-                                                    destDuration,
-                                                    easing = VaultMotionTokens.easing,
-                                                )
-                                            ) +
-                                                slideInHorizontally(
-                                                    tween(
-                                                        destDuration,
-                                                        easing = VaultMotionTokens.easing,
-                                                    )
-                                                ) {
-                                                    it / 14
-                                                }
-                                        modalRoute && !reduced ->
-                                            fadeIn(tween(sharedDuration)) +
-                                                scaleIn(
-                                                    tween(sharedDuration),
-                                                    initialScale = 0.975f,
-                                                )
-                                        else ->
-                                            fadeIn(
-                                                tween(
-                                                    destDuration,
-                                                    easing = VaultMotionTokens.easing,
-                                                )
-                                            ) +
-                                                scaleIn(
-                                                    tween(
-                                                        destDuration,
-                                                        easing = VaultMotionTokens.easing,
-                                                    ),
-                                                    initialScale =
-                                                        if (reduced) 1f
-                                                        else
-                                                            VaultMotionTokens.destinationRevealScale,
-                                                )
-                                    }
-                                },
-                                exitTransition = {
-                                    fadeOut(
-                                        tween(destExitDuration, easing = VaultMotionTokens.easing)
-                                    )
-                                },
-                                popEnterTransition = {
-                                    fadeIn(tween(destDuration, easing = VaultMotionTokens.easing))
-                                },
-                                popExitTransition = {
-                                    val nestedPop =
-                                        initialState.destination.route == "collection/{id}" &&
-                                            targetState.destination.route in
-                                                listOf("library/root", "collection/{id}")
-                                    val modalPop =
+                SharedTransitionLayout(Modifier.fillMaxSize()) {
+                    CompositionLocalProvider(LocalVaultSharedScope provides this) {
+                        NavHost(
+                            nav,
+                            startDestination = "wallet",
+                            enterTransition = {
+                                val nestedForward =
+                                    targetState.destination.route == "collection/{id}" &&
                                         initialState.destination.route in
-                                            listOf(
-                                                "document/{id}",
-                                                "details/{id}",
-                                                "import/{multiple}",
-                                            )
-                                    when {
-                                        nestedPop && !reduced ->
-                                            fadeOut(tween(destExitDuration)) +
-                                                slideOutHorizontally(
-                                                    tween(
-                                                        destDuration,
-                                                        easing = VaultMotionTokens.easing,
-                                                    )
-                                                ) {
-                                                    it / 14
-                                                }
-                                        modalPop && !reduced ->
-                                            fadeOut(tween(sharedDuration / 2)) +
-                                                scaleOut(
-                                                    tween(sharedDuration),
-                                                    targetScale = 0.975f,
-                                                )
-                                        else ->
-                                            fadeOut(
+                                            listOf("library/root", "collection/{id}")
+                                val modalRoute =
+                                    targetState.destination.route in
+                                        listOf("document/{id}", "details/{id}", "import/{multiple}")
+                                when {
+                                    nestedForward && !reduced ->
+                                        fadeIn(
+                                            tween(destDuration, easing = VaultMotionTokens.easing)
+                                        ) +
+                                            slideInHorizontally(
                                                 tween(
-                                                    destExitDuration,
+                                                    destDuration,
                                                     easing = VaultMotionTokens.easing,
                                                 )
+                                            ) {
+                                                it / 14
+                                            }
+                                    modalRoute && !reduced ->
+                                        fadeIn(tween(sharedDuration)) +
+                                            scaleIn(tween(sharedDuration), initialScale = 0.975f)
+                                    else ->
+                                        fadeIn(
+                                            tween(destDuration, easing = VaultMotionTokens.easing)
+                                        ) +
+                                            scaleIn(
+                                                tween(
+                                                    destDuration,
+                                                    easing = VaultMotionTokens.easing,
+                                                ),
+                                                initialScale =
+                                                    if (reduced) 1f
+                                                    else VaultMotionTokens.destinationRevealScale,
                                             )
-                                    }
-                                },
-                            ) {
-                                composable("wallet") {
+                                }
+                            },
+                            exitTransition = {
+                                fadeOut(tween(destExitDuration, easing = VaultMotionTokens.easing))
+                            },
+                            popEnterTransition = {
+                                fadeIn(tween(destDuration, easing = VaultMotionTokens.easing))
+                            },
+                            popExitTransition = {
+                                val nestedPop =
+                                    initialState.destination.route == "collection/{id}" &&
+                                        targetState.destination.route in
+                                            listOf("library/root", "collection/{id}")
+                                val modalPop =
+                                    initialState.destination.route in
+                                        listOf("document/{id}", "details/{id}", "import/{multiple}")
+                                when {
+                                    nestedPop && !reduced ->
+                                        fadeOut(tween(destExitDuration)) +
+                                            slideOutHorizontally(
+                                                tween(
+                                                    destDuration,
+                                                    easing = VaultMotionTokens.easing,
+                                                )
+                                            ) {
+                                                it / 14
+                                            }
+                                    modalPop && !reduced ->
+                                        fadeOut(tween(sharedDuration / 2)) +
+                                            scaleOut(tween(sharedDuration), targetScale = 0.975f)
+                                    else ->
+                                        fadeOut(
+                                            tween(
+                                                destExitDuration,
+                                                easing = VaultMotionTokens.easing,
+                                            )
+                                        )
+                                }
+                            },
+                        ) {
+                            composable("wallet") {
+                                DestinationContent(ready, padding, "wallet") {
                                     CompositionLocalProvider(
                                         LocalVaultAnimatedScope provides this
                                     ) {
@@ -348,6 +351,11 @@ fun VaultApp(model: VaultViewModel = viewModel(factory = VaultViewModel.Factory)
                                             padding = padding,
                                             onOpen = openDocument,
                                             onActions = onDocumentActions,
+                                            onDetails = {
+                                                nav.navigate("details/$it") {
+                                                    launchSingleTop = true
+                                                }
+                                            },
                                             onCollection = onWalletCollection,
                                             onLibrary = { switchTab("library") },
                                             onReorder = model::reorder,
@@ -356,8 +364,10 @@ fun VaultApp(model: VaultViewModel = viewModel(factory = VaultViewModel.Factory)
                                         )
                                     }
                                 }
-                                navigation(startDestination = "library/root", route = "library") {
-                                    composable("library/root") {
+                            }
+                            navigation(startDestination = "library/root", route = "library") {
+                                composable("library/root") {
+                                    DestinationContent(ready, padding, "library") {
                                         CompositionLocalProvider(
                                             LocalVaultAnimatedScope provides this
                                         ) {
@@ -385,7 +395,9 @@ fun VaultApp(model: VaultViewModel = viewModel(factory = VaultViewModel.Factory)
                                             )
                                         }
                                     }
-                                    composable("collection/{id}") { nested ->
+                                }
+                                composable("collection/{id}") { nested ->
+                                    DestinationContent(ready, padding, "library") {
                                         val id = nested.arguments?.getString("id")
                                         CompositionLocalProvider(
                                             LocalVaultAnimatedScope provides this
@@ -427,7 +439,9 @@ fun VaultApp(model: VaultViewModel = viewModel(factory = VaultViewModel.Factory)
                                         }
                                     }
                                 }
-                                composable("settings") {
+                            }
+                            composable("settings") {
+                                DestinationContent(ready, padding, "settings") {
                                     SettingsScreen(
                                         snapshot = snapshot,
                                         padding = padding,
@@ -438,70 +452,88 @@ fun VaultApp(model: VaultViewModel = viewModel(factory = VaultViewModel.Factory)
                                         onPrivacy = onOpenPrivacy,
                                     )
                                 }
-                                composable("document/{id}") { viewer ->
-                                    val id = viewer.arguments?.getString("id").orEmpty()
-                                    CompositionLocalProvider(
-                                        LocalVaultAnimatedScope provides this
-                                    ) {
-                                        if (model.isDemo) {
-                                            DocumentViewerScreen(
-                                                snapshot.document(id),
-                                                { nav.popBackStack() },
-                                                {
-                                                    documentId = id
-                                                    panel = "document-actions"
-                                                },
-                                                {
-                                                    documentId = id
-                                                    panel = "document-info"
-                                                },
-                                            )
-                                        } else {
-                                            com.vault.feature.document.viewer.PdfViewerScreen(
-                                                snapshot.document(id),
-                                                snapshot.path(
-                                                    snapshot.document(id)?.parentCollectionId
-                                                ),
-                                                { nav.popBackStack() },
-                                                { nav.navigate("details/$id") },
-                                                {
-                                                    documentId = id
-                                                    panel = "document-actions"
-                                                },
-                                            )
-                                        }
+                            }
+                            composable("document/{id}") { viewer ->
+                                val id = viewer.arguments?.getString("id").orEmpty()
+                                CompositionLocalProvider(LocalVaultAnimatedScope provides this) {
+                                    if (model.isDemo) {
+                                        DocumentViewerScreen(
+                                            snapshot.document(id),
+                                            { nav.popBackStack() },
+                                            {
+                                                documentId = id
+                                                panel = "document-actions"
+                                            },
+                                            {
+                                                documentId = id
+                                                panel = "document-info"
+                                            },
+                                        )
+                                    } else {
+                                        com.vault.feature.document.viewer.PdfViewerScreen(
+                                            snapshot.document(id),
+                                            snapshot.path(
+                                                snapshot.document(id)?.parentCollectionId
+                                            ),
+                                            { nav.popBackStack() },
+                                            { nav.navigate("details/$id") },
+                                            {
+                                                documentId = id
+                                                panel = "document-actions"
+                                            },
+                                        )
                                     }
                                 }
-                                composable("details/{id}") { details ->
-                                    val id = details.arguments?.getString("id").orEmpty()
-                                    DocumentDetailScreen(
-                                        snapshot.document(id),
-                                        snapshot.path(snapshot.document(id)?.parentCollectionId),
+                            }
+                            composable("details/{id}") { details ->
+                                val id = details.arguments?.getString("id").orEmpty()
+                                DocumentDetailScreen(
+                                    snapshot.document(id),
+                                    snapshot.path(snapshot.document(id)?.parentCollectionId),
+                                    { nav.popBackStack() },
+                                    {
+                                        documentId = id
+                                        panel = "document-actions"
+                                    },
+                                    { model.verify(id) },
+                                    verifying,
+                                    {
+                                        nav.popBackStack()
+                                        openDocument(id)
+                                    },
+                                )
+                            }
+                            composable("import/{multiple}") { import ->
+                                if (model.isDemo) {
+                                    DemoImportScreen(
+                                        snapshot,
+                                        import.arguments?.getString("multiple") == "true",
                                         { nav.popBackStack() },
-                                        {
-                                            documentId = id
-                                            panel = "document-actions"
+                                        { drafts ->
+                                            model.performAwait(
+                                                "${drafts.size} sample ${if (drafts.size == 1) "document" else "documents"} added"
+                                            ) {
+                                                importSamples(drafts)
+                                            }
                                         },
-                                        { model.verify(id) },
-                                        verifying,
-                                        {
-                                            nav.popBackStack()
-                                            openDocument(id)
+                                        { name, parent, icon, color ->
+                                            var id: String? = null
+                                            model.performAwait("Collection created") {
+                                                id = createCollection(name, parent, icon, color)
+                                            }
+                                            id
                                         },
                                     )
-                                }
-                                composable("import/{multiple}") { import ->
-                                    if (model.isDemo) {
-                                        DemoImportScreen(
+                                } else {
+                                    model.importer?.let { coordinator ->
+                                        AddDocumentScreen(
                                             snapshot,
-                                            import.arguments?.getString("multiple") == "true",
+                                            importing,
+                                            coordinator,
                                             { nav.popBackStack() },
-                                            { drafts ->
-                                                model.performAwait(
-                                                    "${drafts.size} sample ${if (drafts.size == 1) "document" else "documents"} added"
-                                                ) {
-                                                    importSamples(drafts)
-                                                }
+                                            { existing ->
+                                                nav.popBackStack()
+                                                openDocument(existing)
                                             },
                                             { name, parent, icon, color ->
                                                 var id: String? = null
@@ -511,32 +543,6 @@ fun VaultApp(model: VaultViewModel = viewModel(factory = VaultViewModel.Factory)
                                                 id
                                             },
                                         )
-                                    } else {
-                                        model.importer?.let { coordinator ->
-                                            AddDocumentScreen(
-                                                snapshot,
-                                                importing,
-                                                coordinator,
-                                                { nav.popBackStack() },
-                                                { existing ->
-                                                    nav.popBackStack()
-                                                    openDocument(existing)
-                                                },
-                                                { name, parent, icon, color ->
-                                                    var id: String? = null
-                                                    model.performAwait("Collection created") {
-                                                        id =
-                                                            createCollection(
-                                                                name,
-                                                                parent,
-                                                                icon,
-                                                                color,
-                                                            )
-                                                    }
-                                                    id
-                                                },
-                                            )
-                                        }
                                     }
                                 }
                             }

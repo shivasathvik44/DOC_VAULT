@@ -132,7 +132,7 @@ fun PdfViewerScreen(
         Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).safeDrawingPadding()
     ) {
         if (!full) {
-            Surface(color = MaterialTheme.colorScheme.surface, shadowElevation = 2.dp) {
+            Surface(color = MaterialTheme.colorScheme.background, shadowElevation = 0.dp) {
                 Row(
                     Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,

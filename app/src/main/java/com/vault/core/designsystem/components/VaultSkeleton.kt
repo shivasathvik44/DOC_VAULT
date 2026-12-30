@@ -12,7 +12,6 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
@@ -29,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.vault.core.designsystem.theme.LocalReducedMotion
 import com.vault.core.designsystem.tokens.VaultMotionTokens
 import com.vault.core.designsystem.tokens.VaultRadius
+import com.vault.core.designsystem.tokens.VaultSize
 import com.vault.core.designsystem.tokens.VaultSkeletonTokens
 import com.vault.core.designsystem.tokens.VaultSpacing
 import com.vault.core.designsystem.tokens.VaultStackTokens
@@ -59,12 +59,7 @@ fun VaultSkeletonBox(
     color: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
     pulseAlpha: Float = rememberSkeletonPulseAlpha(),
 ) {
-    Box(
-        modifier
-            .clip(RoundedCornerShape(cornerRadius))
-            .alpha(pulseAlpha)
-            .background(color)
-    )
+    Box(modifier.clip(RoundedCornerShape(cornerRadius)).alpha(pulseAlpha).background(color))
 }
 
 /**
@@ -107,7 +102,8 @@ fun ContentRevealTransition(
                         initialScale = if (reduced) 1f else VaultMotionTokens.skeletonRevealScale,
                     )) togetherWith fadeOut(tween(revealMs / 2))
             } else {
-                fadeIn(tween(if (reduced) 0 else 120)) togetherWith fadeOut(tween(if (reduced) 0 else 100))
+                fadeIn(tween(if (reduced) 0 else 120)) togetherWith
+                    fadeOut(tween(if (reduced) 0 else 100))
             }
         },
         label = "content reveal",
@@ -128,52 +124,70 @@ fun WalletSkeleton(
     val pulse = rememberSkeletonPulseAlpha()
     Column(
         modifier =
-            modifier
-                .fillMaxSize()
-                .padding(contentPadding)
-                .testTag("wallet-skeleton")
-                .semantics { contentDescription = "Loading wallet" },
+            modifier.fillMaxSize().padding(contentPadding).testTag("wallet-skeleton").semantics {
+                contentDescription = "Loading wallet"
+            },
         verticalArrangement = Arrangement.spacedBy(18.dp),
     ) {
-        Row(
-            Modifier.fillMaxWidth().padding(top = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                VaultSkeletonBox(Modifier.width(116.dp).height(32.dp), VaultRadius.small, pulseAlpha = pulse)
-                VaultSkeletonBox(Modifier.width(196.dp).height(14.dp), VaultRadius.small, pulseAlpha = pulse)
+        VaultHeader(
+            trailing = {
+                VaultSkeletonBox(
+                    Modifier.size(VaultSize.search),
+                    VaultRadius.pill,
+                    pulseAlpha = pulse,
+                )
             }
-            VaultSkeletonBox(Modifier.width(92.dp).height(34.dp), VaultRadius.pill, pulseAlpha = pulse)
-        }
-        VaultSkeletonBox(Modifier.fillMaxWidth().height(52.dp), VaultRadius.search, pulseAlpha = pulse)
+        )
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                VaultSkeletonBox(Modifier.width(112.dp).height(20.dp), VaultRadius.small, pulseAlpha = pulse)
-                VaultSkeletonBox(Modifier.width(140.dp).height(14.dp), VaultRadius.small, pulseAlpha = pulse)
+                VaultSkeletonBox(
+                    Modifier.width(112.dp).height(20.dp),
+                    VaultRadius.small,
+                    pulseAlpha = pulse,
+                )
+                VaultSkeletonBox(
+                    Modifier.width(140.dp).height(14.dp),
+                    VaultRadius.small,
+                    pulseAlpha = pulse,
+                )
             }
-            VaultSkeletonBox(Modifier.width(72.dp).height(18.dp), VaultRadius.small, pulseAlpha = pulse)
+            VaultSkeletonBox(
+                Modifier.width(72.dp).height(18.dp),
+                VaultRadius.small,
+                pulseAlpha = pulse,
+            )
         }
         Box(Modifier.fillMaxWidth()) {
             Column {
-                listOf(13.5.dp, 9.dp, 4.5.dp, 0.dp).forEachIndexed { idx, inset ->
-                    val height = if (idx == 3) 122.dp else 84.dp
-                    val tone =
-                        if (idx % 2 == 0) MaterialTheme.colorScheme.surfaceContainerHigh
-                        else MaterialTheme.colorScheme.surfaceContainer
-                    VaultSkeletonBox(
-                        modifier =
-                            Modifier.fillMaxWidth()
-                                .padding(horizontal = inset)
-                                .height(height),
-                        cornerRadius = VaultRadius.card,
-                        color = tone,
-                        pulseAlpha = pulse,
+                listOf(
+                        VaultStackTokens.insetStep * 3,
+                        VaultStackTokens.insetStep * 2,
+                        VaultStackTokens.insetStep,
+                        0.dp,
                     )
-                    if (idx < 3) Spacer(Modifier.height(4.dp))
-                }
+                    .forEachIndexed { idx, inset ->
+                        val height =
+                            if (idx == 3) VaultStackTokens.collapsedMinHeight
+                            else VaultStackTokens.exposedMinHeight
+                        val tone =
+                            if (idx % 2 == 0) MaterialTheme.colorScheme.surfaceContainerHigh
+                            else MaterialTheme.colorScheme.surfaceContainer
+                        VaultSkeletonBox(
+                            modifier =
+                                Modifier.fillMaxWidth().padding(horizontal = inset).height(height),
+                            cornerRadius = VaultRadius.card,
+                            color = tone,
+                            pulseAlpha = pulse,
+                        )
+                        if (idx < 3) Spacer(Modifier.height(4.dp))
+                    }
             }
         }
-        VaultSkeletonBox(Modifier.width(132.dp).height(20.dp), VaultRadius.small, pulseAlpha = pulse)
+        VaultSkeletonBox(
+            Modifier.width(132.dp).height(20.dp),
+            VaultRadius.small,
+            pulseAlpha = pulse,
+        )
         repeat(2) {
             Row(
                 Modifier.fillMaxWidth()
@@ -185,8 +199,16 @@ fun WalletSkeleton(
             ) {
                 VaultSkeletonBox(Modifier.size(40.dp), VaultRadius.small, pulseAlpha = pulse)
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    VaultSkeletonBox(Modifier.fillMaxWidth(0.55f).height(15.dp), VaultRadius.small, pulseAlpha = pulse)
-                    VaultSkeletonBox(Modifier.fillMaxWidth(0.35f).height(12.dp), VaultRadius.small, pulseAlpha = pulse)
+                    VaultSkeletonBox(
+                        Modifier.fillMaxWidth(0.55f).height(15.dp),
+                        VaultRadius.small,
+                        pulseAlpha = pulse,
+                    )
+                    VaultSkeletonBox(
+                        Modifier.fillMaxWidth(0.35f).height(12.dp),
+                        VaultRadius.small,
+                        pulseAlpha = pulse,
+                    )
                 }
             }
         }
@@ -201,23 +223,41 @@ fun LibrarySkeleton(
     val pulse = rememberSkeletonPulseAlpha()
     Column(
         modifier =
-            modifier
-                .fillMaxSize()
-                .padding(contentPadding)
-                .testTag("library-skeleton")
-                .semantics { contentDescription = "Loading library" },
+            modifier.fillMaxSize().padding(contentPadding).testTag("library-skeleton").semantics {
+                contentDescription = "Loading library"
+            },
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            VaultSkeletonBox(Modifier.width(120.dp).height(28.dp), VaultRadius.small, pulseAlpha = pulse)
-            VaultSkeletonBox(Modifier.width(210.dp).height(14.dp), VaultRadius.small, pulseAlpha = pulse)
+        VaultHeader(
+            trailing = {
+                VaultSkeletonBox(
+                    Modifier.size(VaultSize.search),
+                    VaultRadius.pill,
+                    pulseAlpha = pulse,
+                )
+            }
+        )
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = VaultSize.touch),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            VaultSkeletonBox(
+                Modifier.width(150.dp).height(16.dp),
+                VaultRadius.small,
+                pulseAlpha = pulse,
+            )
+            VaultSkeletonBox(
+                Modifier.width(96.dp).height(28.dp),
+                VaultRadius.pill,
+                pulseAlpha = pulse,
+            )
         }
-        VaultSkeletonBox(Modifier.fillMaxWidth().height(52.dp), VaultRadius.search, pulseAlpha = pulse)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            VaultSkeletonBox(Modifier.width(150.dp).height(16.dp), VaultRadius.small, pulseAlpha = pulse)
-            VaultSkeletonBox(Modifier.width(96.dp).height(28.dp), VaultRadius.pill, pulseAlpha = pulse)
-        }
-        VaultSkeletonBox(Modifier.width(108.dp).height(20.dp), VaultRadius.small, pulseAlpha = pulse)
+        VaultSkeletonBox(
+            Modifier.width(108.dp).height(20.dp),
+            VaultRadius.small,
+            pulseAlpha = pulse,
+        )
         repeat(2) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 repeat(2) {
@@ -228,9 +268,21 @@ fun LibrarySkeleton(
                             .padding(14.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        VaultSkeletonBox(Modifier.size(40.dp), VaultRadius.small, pulseAlpha = pulse)
-                        VaultSkeletonBox(Modifier.fillMaxWidth(0.7f).height(15.dp), VaultRadius.small, pulseAlpha = pulse)
-                        VaultSkeletonBox(Modifier.fillMaxWidth(0.5f).height(12.dp), VaultRadius.small, pulseAlpha = pulse)
+                        VaultSkeletonBox(
+                            Modifier.size(40.dp),
+                            VaultRadius.small,
+                            pulseAlpha = pulse,
+                        )
+                        VaultSkeletonBox(
+                            Modifier.fillMaxWidth(0.7f).height(15.dp),
+                            VaultRadius.small,
+                            pulseAlpha = pulse,
+                        )
+                        VaultSkeletonBox(
+                            Modifier.fillMaxWidth(0.5f).height(12.dp),
+                            VaultRadius.small,
+                            pulseAlpha = pulse,
+                        )
                     }
                 }
             }
@@ -246,20 +298,19 @@ fun SettingsSkeleton(
     val pulse = rememberSkeletonPulseAlpha()
     Column(
         modifier =
-            modifier
-                .fillMaxSize()
-                .padding(contentPadding)
-                .testTag("settings-skeleton")
-                .semantics { contentDescription = "Loading settings" },
+            modifier.fillMaxSize().padding(contentPadding).testTag("settings-skeleton").semantics {
+                contentDescription = "Loading settings"
+            },
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            VaultSkeletonBox(Modifier.width(116.dp).height(28.dp), VaultRadius.small, pulseAlpha = pulse)
-            VaultSkeletonBox(Modifier.width(180.dp).height(14.dp), VaultRadius.small, pulseAlpha = pulse)
-        }
+        VaultHeader()
         repeat(2) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                VaultSkeletonBox(Modifier.width(108.dp).height(18.dp), VaultRadius.small, pulseAlpha = pulse)
+                VaultSkeletonBox(
+                    Modifier.width(108.dp).height(18.dp),
+                    VaultRadius.small,
+                    pulseAlpha = pulse,
+                )
                 Column(
                     Modifier.fillMaxWidth()
                         .clip(RoundedCornerShape(VaultRadius.medium))
@@ -268,11 +319,29 @@ fun SettingsSkeleton(
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     repeat(3) {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            VaultSkeletonBox(Modifier.size(22.dp), VaultRadius.pill, pulseAlpha = pulse)
-                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                VaultSkeletonBox(Modifier.fillMaxWidth(0.5f).height(14.dp), VaultRadius.small, pulseAlpha = pulse)
-                                VaultSkeletonBox(Modifier.fillMaxWidth(0.35f).height(12.dp), VaultRadius.small, pulseAlpha = pulse)
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            VaultSkeletonBox(
+                                Modifier.size(22.dp),
+                                VaultRadius.pill,
+                                pulseAlpha = pulse,
+                            )
+                            Column(
+                                Modifier.weight(1f),
+                                verticalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                VaultSkeletonBox(
+                                    Modifier.fillMaxWidth(0.5f).height(14.dp),
+                                    VaultRadius.small,
+                                    pulseAlpha = pulse,
+                                )
+                                VaultSkeletonBox(
+                                    Modifier.fillMaxWidth(0.35f).height(12.dp),
+                                    VaultRadius.small,
+                                    pulseAlpha = pulse,
+                                )
                             }
                         }
                     }
@@ -282,13 +351,11 @@ fun SettingsSkeleton(
     }
 }
 
-/** Neutral page-shaped placeholder used during verified PDF preparation; never exposes plaintext. */
+/**
+ * Neutral page-shaped placeholder used during verified PDF preparation; never exposes plaintext.
+ */
 @Composable
-fun DocumentPageSkeleton(
-    statusLabel: String,
-    onCancel: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun DocumentPageSkeleton(statusLabel: String, onCancel: () -> Unit, modifier: Modifier = Modifier) {
     val pulse = rememberSkeletonPulseAlpha()
     Column(
         modifier
@@ -307,8 +374,16 @@ fun DocumentPageSkeleton(
                 .padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            VaultSkeletonBox(Modifier.width(72.dp).height(12.dp), VaultRadius.pill, pulseAlpha = pulse)
-            VaultSkeletonBox(Modifier.fillMaxWidth(0.82f).height(20.dp), VaultRadius.small, pulseAlpha = pulse)
+            VaultSkeletonBox(
+                Modifier.width(72.dp).height(12.dp),
+                VaultRadius.pill,
+                pulseAlpha = pulse,
+            )
+            VaultSkeletonBox(
+                Modifier.fillMaxWidth(0.82f).height(20.dp),
+                VaultRadius.small,
+                pulseAlpha = pulse,
+            )
             Spacer(Modifier.height(6.dp))
             repeat(5) { idx ->
                 VaultSkeletonBox(

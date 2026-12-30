@@ -1,9 +1,14 @@
 package com.vault.core.designsystem.components
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -170,7 +175,7 @@ fun FloatingNavigationIsland(
                                 role = Role.Tab,
                                 onClick = { onSelect(item.route) },
                             )
-                            .sizeIn(minHeight = 54.dp, minWidth = VaultSize.touch)
+                            .sizeIn(minHeight = 58.dp, minWidth = VaultSize.touch)
                             .padding(horizontal = 2.dp, vertical = 8.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
@@ -285,6 +290,8 @@ fun FloatingNavigationHost(
     val endInset = safeInsets.calculateEndPadding(layoutDirection)
     val fontScale = density.fontScale.coerceAtLeast(1f)
     val estimatedNavHeight = maxOf(VaultSize.navigation, (48 + 18 * fontScale).dp)
+    val reduced = LocalReducedMotion.current
+    val shellDuration = if (reduced) 0 else VaultMotionTokens.destination
 
     BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         val narrow = maxWidth < 350.dp
@@ -293,7 +300,7 @@ fun FloatingNavigationHost(
             PaddingValues(
                 start = maxOf(startInset, gutter),
                 end = maxOf(endInset, gutter),
-                top = topInset + 10.dp,
+                top = topInset + 16.dp,
                 bottom =
                     bottomInset +
                         if (showNavigation && !imeVisible) {
@@ -321,18 +328,39 @@ fun FloatingNavigationHost(
                     )
                     .padding(bottom = VaultSize.navigationBottomMargin),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement =
-                    Arrangement.spacedBy(
-                        if (narrow) VaultSize.navigationGapNarrow else VaultSize.navigationGap
-                    ),
+                horizontalArrangement = Arrangement.Start,
             ) {
                 FloatingNavigationIsland(selected, onNavigate, Modifier.weight(1f))
-                if (showAdd) {
-                    FloatingAddButton(
-                        quickActionsOpen,
-                        onAdd,
-                        Modifier.size(if (narrow) VaultSize.addNarrow else VaultSize.add),
-                    )
+                AnimatedVisibility(
+                    visible = showAdd,
+                    enter =
+                        fadeIn(tween(shellDuration)) +
+                            expandHorizontally(
+                                tween(shellDuration, easing = VaultMotionTokens.easing),
+                                expandFrom = Alignment.End,
+                                clip = false,
+                            ),
+                    exit =
+                        fadeOut(tween(if (reduced) 0 else VaultMotionTokens.destinationExit)) +
+                            shrinkHorizontally(
+                                tween(shellDuration, easing = VaultMotionTokens.easing),
+                                shrinkTowards = Alignment.End,
+                                clip = false,
+                            ),
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Spacer(
+                            Modifier.width(
+                                if (narrow) VaultSize.navigationGapNarrow
+                                else VaultSize.navigationGap
+                            )
+                        )
+                        FloatingAddButton(
+                            quickActionsOpen,
+                            onAdd,
+                            Modifier.size(if (narrow) VaultSize.addNarrow else VaultSize.add),
+                        )
+                    }
                 }
             }
         }
