@@ -1,0 +1,97 @@
+{
+  "note": "Host event timestamps include recorder startup. Strips begin 0.75s before each host event, using actual ordered frames only. This is approximate visual alignment, not an exact animation-duration measurement. Main interactions use API35; completed controlled reveal was recaptured on API37.",
+  "strips": [
+    {
+      "label": "card-expand",
+      "movie_start_seconds": 2.6364638349987217,
+      "samples_per_second": 12,
+      "maximum_frames": 16
+    },
+    {
+      "label": "card-collapse",
+      "movie_start_seconds": 5.669645466994552,
+      "samples_per_second": 12,
+      "maximum_frames": 16
+    },
+    {
+      "label": "card-expand-again",
+      "movie_start_seconds": 8.66377910799929,
+      "samples_per_second": 12,
+      "maximum_frames": 16
+    },
+    {
+      "label": "switch-expanded-card",
+      "movie_start_seconds": 11.656994135999412,
+      "samples_per_second": 12,
+      "maximum_frames": 16
+    },
+    {
+      "label": "wallet-to-library",
+      "movie_start_seconds": 14.688703131992952,
+      "samples_per_second": 12,
+      "maximum_frames": 16
+    },
+    {
+      "label": "library-to-settings",
+      "movie_start_seconds": 17.72052699199412,
+      "samples_per_second": 12,
+      "maximum_frames": 16
+    },
+    {
+      "label": "settings-to-wallet",
+      "movie_start_seconds": 20.82730989499396,
+      "samples_per_second": 12,
+      "maximum_frames": 16
+    },
+    {
+      "label": "search-expand",
+      "movie_start_seconds": 23.92030364999664,
+      "samples_per_second": 12,
+      "maximum_frames": 16
+    },
+    {
+      "label": "search-collapse",
+      "movie_start_seconds": 27.415291013996466,
+      "samples_per_second": 12,
+      "maximum_frames": 16
+    },
+    {
+      "label": "quick-action-open",
+      "movie_start_seconds": 30.415762235999864,
+      "samples_per_second": 12,
+      "maximum_frames": 16
+    },
+    {
+      "label": "quick-action-dismiss",
+      "movie_start_seconds": 31.12042964599823,
+      "samples_per_second": 12,
+      "maximum_frames": 16
+    },
+    {
+      "label": "drag-reorder",
+      "movie_start_seconds": 40.10088884199649,
+      "samples_per_second": 8,
+      "maximum_frames": 24
+    },
+    {
+      "label": "document-open",
+      "movie_start_seconds": 50.95690155799821,
+      "samples_per_second": 12,
+      "maximum_frames": 16
+    },
+    {
+      "label": "document-close",
+      "movie_start_seconds": 53.91848138399655,
+      "samples_per_second": 12,
+      "maximum_frames": 6
+    },
+    {
+      "label": "controlled-loading-release",
+      "movie_start_seconds": 0.2500818659973447,
+      "samples_per_second": 12,
+      "maximum_frames": 24,
+      "emulator_api": 37,
+      "settled_state_retained": true
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "label": "card-expand",
+    "seconds": 3.3864638349987217
+  },
+  {
+    "label": "card-collapse",
+    "seconds": 6.419645466994552
+  },
+  {
+    "label": "card-expand-again",
+    "seconds": 9.41377910799929
+  },
+  {
+    "label": "switch-expanded-card",
+    "seconds": 12.406994135999412
+  },
+  {
+    "label": "wallet-to-library",
+    "seconds": 15.438703131992952
+  },
+  {
+    "label": "library-to-settings",
+    "seconds": 18.47052699199412
+  },
+  {
+    "label": "settings-to-wallet",
+    "seconds": 21.57730989499396
+  },
+  {
+    "label": "search-expand",
+    "seconds": 24.67030364999664
+  },
+  {
+    "label": "search-collapse",
+    "seconds": 28.165291013996466
+  },
+  {
+    "label": "quick-action-open",
+    "seconds": 31.165762235999864
+  },
+  {
+    "label": "quick-action-dismiss",
+    "seconds": 31.87042964599823
+  },
+  {
+    "label": "drag-reorder",
+    "seconds": 40.85088884199649
+  },
+  {
+    "label": "document-open",
+    "seconds": 51.70690155799821
+  },
+  {
+    "label": "document-close",
+    "seconds": 54.66848138399655
+  }
+]

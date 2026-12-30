@@ -1,0 +1,24 @@
+{
+  "interactions.mp4": {
+    "emulator_api": 35,
+    "application_id": "com.vault.visual",
+    "data": "fictional in-memory only",
+    "android_animation_scales": [
+      1,
+      1,
+      1
+    ]
+  },
+  "controlled-skeleton-reveal.mp4": {
+    "emulator_api": 37,
+    "application_id": "com.vault.visual",
+    "data": "controlled component transition with fictional in-memory content",
+    "android_animation_scales": [
+      1,
+      1,
+      1
+    ],
+    "settled_tail_seconds": 1.5
+  },
+  "note": "Normal application screenshot protection was never disabled. These recordings are not native Android authentication or real private PDF captures."
+}

@@ -1,0 +1,13 @@
+{
+  "original_enabled": [
+    "com.android.internal.systemui.navbar.gestural"
+  ],
+  "supported": true,
+  "navigation_mode": "0",
+  "enabled_overlay": [
+    "com.android.internal.systemui.navbar.threebutton"
+  ],
+  "restored_enabled": [
+    "com.android.internal.systemui.navbar.gestural"
+  ]
+}
