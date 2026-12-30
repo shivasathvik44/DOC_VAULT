@@ -39,11 +39,11 @@ class VaultJourneyTest {
     @Test
     fun walletCardExpandsAndReturnsFromPreview() {
         compose.onNodeWithText("Aadhaar Card").performClick()
-        compose.onNodeWithText("Open preview").performClick()
+        compose.onNodeWithText("Show document").performClick()
         compose.onNodeWithContentDescription("Close document preview").assertExists()
         compose.onNodeWithTag("nav-wallet").assertDoesNotExist()
         compose.onNodeWithContentDescription("Close document preview").performClick()
-        compose.onNodeWithText("Collapse").assertExists()
+        compose.onNodeWithText("Show document").assertExists()
         compose.onNodeWithTag("nav-wallet").assertIsSelected()
     }
 
@@ -61,13 +61,12 @@ class VaultJourneyTest {
 
     @Test
     fun searchFindsUnpinnedDocumentsOutsideWallet() {
-        compose
-            .onNodeWithContentDescription("Search all documents and collections")
+        compose.openVaultSearch()
             .performTextInput("PAN")
         compose.onNodeWithText("PAN Card").assertExists()
         compose.onNodeWithContentDescription("Actions for PAN Card").performClick()
         compose.onNodeWithText("Pin to Wallet").performClick()
-        compose.onNodeWithContentDescription("Clear search").performClick()
+        compose.onNodeWithContentDescription("Close search").performClick()
         compose.onNodeWithText("5 pinned documents").assertExists()
     }
 
@@ -82,8 +81,7 @@ class VaultJourneyTest {
         ) {
             it()
         }
-        compose
-            .onNodeWithContentDescription("Search all documents and collections")
+        compose.openVaultSearch()
             .performTextInput("Journey sample")
         compose
             .onNode(hasText("Journey sample") and hasClickAction() and !hasSetTextAction())
@@ -106,8 +104,7 @@ class VaultJourneyTest {
 
     @Test
     fun renameMoveAndPinStaySynchronizedAcrossScreens() {
-        compose
-            .onNodeWithContentDescription("Search all documents and collections")
+        compose.openVaultSearch()
             .performTextInput("PAN")
         compose.onNodeWithContentDescription("Actions for PAN Card").performClick()
         compose.onNodeWithText("Rename").performClick()
@@ -124,7 +121,7 @@ class VaultJourneyTest {
         compose.onNodeWithText("Other Documents").assertExists()
         compose.onNodeWithContentDescription("Actions for PAN Card archived").performClick()
         compose.onNodeWithText("Pin to Wallet").performClick()
-        compose.onNodeWithContentDescription("Clear search").performClick()
+        compose.onNodeWithContentDescription("Close search").performClick()
         compose.onNodeWithText("5 pinned documents").assertExists()
     }
 
@@ -136,8 +133,7 @@ class VaultJourneyTest {
         compose.onNodeWithText("Create collection").performClick()
         compose.onNodeWithText("Dismiss").performClick()
         compose.onNodeWithTag("nav-library").performClick()
-        compose
-            .onNodeWithContentDescription("Search all documents and collections")
+        compose.openVaultSearch()
             .performTextInput("My archive")
         compose
             .onNode(hasText("My archive") and hasClickAction() and !hasSetTextAction())

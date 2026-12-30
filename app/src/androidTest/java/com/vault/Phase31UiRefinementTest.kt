@@ -146,7 +146,7 @@ class Phase31UiRefinementTest {
     fun floatingNavigationHidesOnViewerAndImportRoutes() {
         launchDemo("nav-hidden")
         compose.onNodeWithTag("wallet-card-aadhaar").performClick()
-        compose.onNodeWithText("Open preview").performClick()
+        compose.onNodeWithText("Show document").performClick()
         compose.onNodeWithTag("floating-navigation-overlay").assertDoesNotExist()
         compose.onNodeWithTag("nav-add-button").assertDoesNotExist()
         compose.onNodeWithContentDescription("Close document preview").performClick()
@@ -248,7 +248,7 @@ class Phase31UiRefinementTest {
         // Tapping rear card 0 expands Aadhaar Card, widening it to full width and revealing
         // controls.
         compose.onNodeWithTag("wallet-card-aadhaar").performClick()
-        compose.onNodeWithText("Collapse").assertExists()
+        compose.onNodeWithText("Show document").assertExists()
         val expanded =
             compose.onNodeWithTag("wallet-card-aadhaar").fetchSemanticsNode().boundsInRoot
         assertTrue(
@@ -257,7 +257,7 @@ class Phase31UiRefinementTest {
         )
 
         // Collapsing restores original narrower rear width.
-        compose.onNodeWithText("Collapse").performClick()
+        compose.onNodeWithTag("wallet-card-aadhaar").performClick()
         val collapsed =
             compose.onNodeWithTag("wallet-card-aadhaar").fetchSemanticsNode().boundsInRoot
         assertTrue(kotlin.math.abs(collapsed.width - b0.width) < 2f)
@@ -310,7 +310,27 @@ class Phase31UiRefinementTest {
                 .warmIndex()
                 .recentDocuments(3, excludePinned = true)
         assertEquals(3, expectedRecent.size)
-        compose.onNodeWithText(expectedRecent.first().title).performScrollTo().performClick()
+        val recent = compose.onNodeWithText(expectedRecent.first().title)
+        recent.performScrollTo()
+        val bounds = recent.fetchSemanticsNode().boundsInRoot
+        val overlayTop =
+            compose
+                .onNodeWithTag("floating-navigation-overlay")
+                .fetchSemanticsNode()
+                .boundsInRoot
+                .top
+        if (bounds.bottom >= overlayTop) {
+            compose.onNodeWithTag("wallet-stack").performSemanticsAction(
+                androidx.compose.ui.semantics.SemanticsActions.ScrollBy
+            ) {
+                it(0f, bounds.bottom - overlayTop + 64f)
+            }
+        }
+        assertTrue(
+            "Recent document tap must clear the floating controls",
+            recent.fetchSemanticsNode().boundsInRoot.bottom < overlayTop,
+        )
+        recent.performClick()
         compose.onNodeWithContentDescription("Close document preview").assertExists()
     }
 

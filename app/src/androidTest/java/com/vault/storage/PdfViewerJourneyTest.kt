@@ -1,5 +1,6 @@
 package com.vault.storage
 
+import com.vault.openVaultSearch
 import android.os.*
 import android.view.WindowManager
 import androidx.compose.ui.geometry.Offset
@@ -41,12 +42,11 @@ class PdfViewerJourneyTest {
         }
         compose.waitUntil(15000) {
             compose
-                .onAllNodesWithContentDescription("Search all documents and collections")
+                .onAllNodesWithContentDescription("Open search")
                 .fetchSemanticsNodes()
                 .isNotEmpty()
         }
-        compose
-            .onNodeWithContentDescription("Search all documents and collections")
+        compose.openVaultSearch()
             .performTextInput(title)
         compose.onAllNodes(hasText(title) and !hasSetTextAction()).onLast().performClick()
         return id
@@ -171,12 +171,11 @@ class PdfViewerJourneyTest {
         compose.onNodeWithContentDescription("PDF page 1").assertDoesNotExist()
         compose.waitUntil(15000) {
             compose
-                .onAllNodesWithContentDescription("Search all documents and collections")
+                .onAllNodesWithContentDescription("Open search")
                 .fetchSemanticsNodes()
                 .isNotEmpty()
         }
-        compose
-            .onNodeWithContentDescription("Search all documents and collections")
+        compose.openVaultSearch()
             .performTextInput(title)
         compose.onAllNodes(hasText(title) and !hasSetTextAction()).onLast().performClick()
         ready()
@@ -247,14 +246,14 @@ class PdfViewerJourneyTest {
         )
         compose.onNodeWithText(title).performClick()
         compose.waitUntil(10000) {
-            compose.onAllNodesWithText("Open document").fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodesWithText("Show document").fetchSemanticsNodes().isNotEmpty()
         }
-        compose.onNodeWithText("Open document").performScrollTo().performClick()
+        compose.onNodeWithText("Show document").performScrollTo().performClick()
         ready()
         compose.onNodeWithText("Tools").performClick()
         compose.onNodeWithText("Enable first-page card preview").performScrollTo().performClick()
         compose.onNodeWithContentDescription("Close document viewer").performClick()
-        compose.onNodeWithText("Collapse").assertExists()
+        compose.onNodeWithText("Show document").assertExists()
         compose.waitUntil(15000) {
             compose
                 .onAllNodesWithContentDescription("Private first-page document preview")

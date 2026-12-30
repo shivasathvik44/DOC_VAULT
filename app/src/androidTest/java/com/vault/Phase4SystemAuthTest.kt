@@ -268,6 +268,10 @@ class Phase4SystemAuthTest {
             com.vault.core.model.LibraryLayout.List,
             repo.state.value.preferences.libraryLayout,
         )
+        assertEquals(
+            com.vault.core.model.AnimationPreference.Reduced,
+            repo.state.value.preferences.animation,
+        )
         val aliases =
             KeyStore.getInstance("AndroidKeyStore")
                 .apply { load(null) }

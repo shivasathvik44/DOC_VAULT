@@ -79,12 +79,11 @@ class Phase4GateTest {
         }
         compose.waitUntil(15_000) {
             compose
-                .onAllNodesWithContentDescription("Search all documents and collections")
+                .onAllNodesWithContentDescription("Open search")
                 .fetchSemanticsNodes()
                 .isNotEmpty()
         }
-        compose
-            .onNodeWithContentDescription("Search all documents and collections")
+        compose.openVaultSearch()
             .performTextInput(title)
         compose.waitUntil(15_000) {
             compose.onAllNodesWithText(title).fetchSemanticsNodes().isNotEmpty()

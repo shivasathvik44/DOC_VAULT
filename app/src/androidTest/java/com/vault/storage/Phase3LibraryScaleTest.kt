@@ -1,5 +1,6 @@
 package com.vault.storage
 
+import com.vault.openVaultSearch
 import android.util.Log
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -50,8 +51,7 @@ class Phase3LibraryScaleTest {
             val scrollMs = (System.nanoTime() - scrollStart) / 1_000_000
             compose.onNodeWithText("Library", useUnmergedTree = true).performClick()
             val searchStart = System.nanoTime()
-            compose
-                .onNodeWithContentDescription("Search all documents and collections")
+            compose.openVaultSearch()
                 .performTextInput("$prefix-99")
             compose
                 .onAllNodes(hasText("$prefix-99") and !hasSetTextAction())

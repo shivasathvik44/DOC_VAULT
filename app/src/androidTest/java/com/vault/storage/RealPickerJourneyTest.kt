@@ -1,5 +1,6 @@
 package com.vault.storage
 
+import com.vault.openVaultSearch
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -77,8 +78,7 @@ class RealPickerJourneyTest {
             compose.onAllNodesWithText("1 document imported").fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithText("Done").performClick()
-        compose
-            .onNodeWithContentDescription("Search all documents and collections")
+        compose.openVaultSearch()
             .performTextInput("sample-a")
         compose
             .onAllNodes(hasText("sample-a") and !hasSetTextAction())

@@ -1,5 +1,6 @@
 package com.vault.storage
 
+import com.vault.openVaultSearch
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
@@ -81,7 +82,7 @@ class Phase31UxPerformanceTest {
         try {
             measureAction("wallet_to_library") {
                 compose.onNodeWithTag("nav-library").performClick()
-                compose.onNodeWithText("Collections").assertExists()
+                compose.onNodeWithTag("library-browser").assertExists()
             }
             measureAction("library_to_settings") {
                 compose.onNodeWithTag("nav-settings").performClick()
@@ -101,8 +102,8 @@ class Phase31UxPerformanceTest {
             }
             measureAction("card_expand_and_collapse") {
                 compose.onNodeWithTag("wallet-card-aadhaar").performClick()
-                compose.onNodeWithText("Collapse").assertExists()
-                compose.onNodeWithText("Collapse").performClick()
+                compose.onNodeWithText("Show document").assertExists()
+                compose.onNodeWithTag("wallet-card-aadhaar").performClick()
                 compose.waitForIdle()
             }
             measureAction("quick_action_open_dismiss") {
@@ -112,11 +113,10 @@ class Phase31UxPerformanceTest {
                 compose.waitForIdle()
             }
             measureAction("search_filter") {
-                compose
-                    .onNodeWithContentDescription("Search all documents and collections")
+                compose.openVaultSearch()
                     .performTextInput("Semester")
                 compose.onNodeWithText("Search results").assertExists()
-                compose.onNodeWithContentDescription("Clear search").performClick()
+                compose.onNodeWithContentDescription("Close search").performClick()
                 compose.waitForIdle()
             }
             assertTrue(compose.onAllNodesWithTag("nav-active-indicator").fetchSemanticsNodes().size == 1)

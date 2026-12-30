@@ -1,5 +1,6 @@
 package com.vault.storage
 
+import com.vault.openVaultSearch
 import android.os.Bundle
 import android.os.Parcel
 import androidx.activity.compose.setContent
@@ -61,8 +62,7 @@ class SensitiveStateTest {
     @Test
     fun searchTextIsNotWrittenToSavedState() {
         val marker = "SYNTHETIC_SEARCH_PRIVATE_A935B"
-        compose
-            .onNodeWithContentDescription("Search all documents and collections")
+        compose.openVaultSearch()
             .performTextInput(marker)
         assertNotSaved(marker)
     }
