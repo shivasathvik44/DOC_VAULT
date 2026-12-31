@@ -1,0 +1,42 @@
+{
+  "light_primary_canvas": {
+    "foreground": "202923",
+    "background": "F5F5F0",
+    "ratio": 13.69
+  },
+  "light_support_surface": {
+    "foreground": "636B63",
+    "background": "FCFCF8",
+    "ratio": 5.35
+  },
+  "light_action_on_accent": {
+    "foreground": "FFFFFF",
+    "background": "355F4E",
+    "ratio": 7.25
+  },
+  "dark_primary_canvas": {
+    "foreground": "F1F3EE",
+    "background": "111513",
+    "ratio": 16.48
+  },
+  "dark_support_surface": {
+    "foreground": "A5ADA6",
+    "background": "1B211D",
+    "ratio": 7.12
+  },
+  "dark_action_on_accent": {
+    "foreground": "152D20",
+    "background": "B8D9C5",
+    "ratio": 9.64
+  },
+  "light_nav": {
+    "foreground": "202923",
+    "background": "D3E3D8",
+    "ratio": 11.23
+  },
+  "dark_nav": {
+    "foreground": "E1F0E6",
+    "background": "35483D",
+    "ratio": 8.3
+  }
+}

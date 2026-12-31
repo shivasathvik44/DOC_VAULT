@@ -1,0 +1,10 @@
+{
+  "debug": {
+    "error": 0,
+    "warning": 6
+  },
+  "release": {
+    "error": 0,
+    "warning": 5
+  }
+}

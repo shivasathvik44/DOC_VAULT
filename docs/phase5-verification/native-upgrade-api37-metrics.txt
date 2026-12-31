@@ -1,0 +1,7 @@
+--------- beginning of main
+12-31 12:40:05.458  3698  3713 I System.out: PHASE4 post_auth_repository_ready_ms=271
+12-31 12:40:05.869  3698  3713 I System.out: PHASE4 post_auth_wallet_visible_ms=683
+12-31 12:40:05.869  3698  3713 I System.out: PHASE4 actual_credential_to_repository_ms=5252
+12-31 12:40:06.397  3698  3713 I System.out: PHASE4_UPGRADE verified_keys_ciphertext_original_pdf_hierarchy_order_preferences_and_native_render=true
+12-31 12:40:06.689  3698  3713 I System.out: PHASE4 instrumented_overview_capture_allowed=true
+12-31 12:40:20.601  3698  3713 I System.out: PHASE4 real_screen_off_revocation_and_separate_app_gate=true

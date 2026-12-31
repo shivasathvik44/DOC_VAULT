@@ -1,0 +1,21 @@
+--------- beginning of main
+I/System.out( 8161): PHASE4 manual_lock_to_absent_private_tree_ms=269
+I/System.out( 8161): PHASE4 repeated_fake_auth_cycles=8 elapsed_ms=1567 fd_before=134 fd_after=134 pss_kib=160730
+I/System.out( 8161): PHASE4 wallet_title_bottom=1920.0 floating_overlay_top=1647.0
+I/System.out( 8161): PHASE4_CONFIG before=119 after=119 phase=Unlocked
+I/VaultUxBenchmark( 8161): journey=wallet_to_library,wall_ms=133.5,frames=1,jank=1,p50_ms=83.48,p95_ms=83.48,max_ms=83.48,cpu_md_max_ms=1.99
+I/VaultUxBenchmark( 8161): journey=library_to_settings,wall_ms=100.5,frames=1,jank=1,p50_ms=66.75,p95_ms=66.75,max_ms=66.75,cpu_md_max_ms=2.42
+I/VaultUxBenchmark( 8161): journey=settings_to_wallet,wall_ms=99.5,frames=1,jank=1,p50_ms=66.75,p95_ms=66.75,max_ms=66.75,cpu_md_max_ms=2.29
+I/VaultUxBenchmark( 8161): journey=rapid_tab_switches_9x,wall_ms=814.8,frames=9,jank=9,p50_ms=50.24,p95_ms=83.56,max_ms=83.56,cpu_md_max_ms=2.70
+I/VaultUxBenchmark( 8161): journey=card_expand_and_collapse,wall_ms=199.6,frames=2,jank=2,p50_ms=50.28,p95_ms=50.28,max_ms=50.28,cpu_md_max_ms=0.89
+I/VaultUxBenchmark( 8161): journey=quick_action_open_dismiss,wall_ms=235.4,frames=12,jank=12,p50_ms=16.81,p95_ms=33.56,max_ms=33.56,cpu_md_max_ms=5.37
+I/VaultUxBenchmark( 8161): journey=search_filter,wall_ms=1031.8,frames=60,jank=60,p50_ms=16.87,p95_ms=16.94,max_ms=50.08,cpu_md_max_ms=5.82
+I/VaultRenderBenchmark( 8161): stored_library_added=100,all_pinned=true,import_ms=2100,six_wallet_scrolls_ms=265,library_search_ms=610
+I/VaultRenderBenchmark( 8161): bytes=459,pages=1,auth_ms=17,first_page_ms=457,render_ms=20,main_pss_kib=180417,renderer_pss_kib=68630,renderer_peak_rss_kib=154352,cache_bytes=1440000,main_fds=137,main_handler_ms=0
+I/VaultRenderBenchmark( 8161): bytes=5227,pages=5,auth_ms=9,first_page_ms=398,render_ms=24,main_pss_kib=182141,renderer_pss_kib=69399,renderer_peak_rss_kib=155508,cache_bytes=2037600,main_fds=137,main_handler_ms=0
+I/VaultRenderBenchmark( 8161): bytes=10486198,pages=1,auth_ms=61,first_page_ms=548,render_ms=27,main_pss_kib=193052,renderer_pss_kib=79134,renderer_peak_rss_kib=171504,cache_bytes=1440000,main_fds=137,main_handler_ms=0
+I/VaultRenderBenchmark( 8161): bytes=52429238,pages=1,auth_ms=242,first_page_ms=985,render_ms=70,main_pss_kib=202270,renderer_pss_kib=119984,renderer_peak_rss_kib=253616,cache_bytes=1440000,main_fds=137,main_handler_ms=0
+I/VaultRenderBenchmark( 8161): bytes=104857016,pages=1,auth_ms=506,first_page_ms=1645,render_ms=113,main_pss_kib=179872,renderer_pss_kib=171034,renderer_peak_rss_kib=355780,cache_bytes=1440000,main_fds=137,main_handler_ms=0
+I/VaultRenderBenchmark( 8161): bytes=24313156,pages=6,auth_ms=181,first_page_ms=636,render_ms=45,main_pss_kib=179176,renderer_pss_kib=73080,renderer_peak_rss_kib=168904,cache_bytes=2037600,main_fds=137,main_handler_ms=0
+I/VaultRenderBenchmark( 8161): repeated_sessions=12,fd_before=131,fd_after=128,main_pss_kib=169200
+I/System.out( 8161): PHASE4 renderer_revocation_ms=3

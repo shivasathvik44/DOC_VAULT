@@ -1,0 +1,18 @@
+{
+  "debug": {
+    "VisualActivity": false,
+    "VisualApplication": false,
+    "TestVaultApplication": false,
+    "TestAuthorization": false,
+    "246810": false,
+    "PHASE5_PRIVATE_QUERY": false
+  },
+  "release-unsigned": {
+    "VisualActivity": false,
+    "VisualApplication": false,
+    "TestVaultApplication": false,
+    "TestAuthorization": false,
+    "246810": false,
+    "PHASE5_PRIVATE_QUERY": false
+  }
+}

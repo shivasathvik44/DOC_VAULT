@@ -1,0 +1,41 @@
+INSTRUMENTATION_STATUS: class=com.vault.Phase5UiTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.vault.Phase5UiTest:
+INSTRUMENTATION_STATUS: test=expansionAndCollapseDoNotJumpAtTheFirstAnimationFrame
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.vault.Phase5UiTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Expansion must retain its collapsed surface
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.vault.Phase5UiTest.expansionAndCollapseDoNotJumpAtTheFirstAnimationFrame(Phase5UiTest.kt:197)
+
+INSTRUMENTATION_STATUS: stream=
+Error in expansionAndCollapseDoNotJumpAtTheFirstAnimationFrame(com.vault.Phase5UiTest):
+java.lang.AssertionError: Expansion must retain its collapsed surface
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.vault.Phase5UiTest.expansionAndCollapseDoNotJumpAtTheFirstAnimationFrame(Phase5UiTest.kt:197)
+
+INSTRUMENTATION_STATUS: test=expansionAndCollapseDoNotJumpAtTheFirstAnimationFrame
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 2.073
+There was 1 failure:
+1) expansionAndCollapseDoNotJumpAtTheFirstAnimationFrame(com.vault.Phase5UiTest)
+java.lang.AssertionError: Expansion must retain its collapsed surface
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.vault.Phase5UiTest.expansionAndCollapseDoNotJumpAtTheFirstAnimationFrame(Phase5UiTest.kt:197)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

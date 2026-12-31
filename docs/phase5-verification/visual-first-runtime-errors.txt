@@ -1,0 +1,38 @@
+--------- beginning of crash
+E/AndroidRuntime( 3956): FATAL EXCEPTION: main
+E/AndroidRuntime( 3956): Process: com.vault.prototype:pdf:com.vault.feature.document.renderer.IsolatedPdfRenderService:574d4df0c90d400990230fb8a4d38c34, PID: 3956
+E/AndroidRuntime( 3956): android.app.RemoteServiceException$CrashedByAdbException: shell-induced crash
+E/AndroidRuntime( 3956): 	at android.app.ActivityThread.throwRemoteServiceException(ActivityThread.java:2257)
+E/AndroidRuntime( 3956): 	at android.app.ActivityThread.-$$Nest$mthrowRemoteServiceException(Unknown Source:0)
+E/AndroidRuntime( 3956): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2557)
+E/AndroidRuntime( 3956): 	at android.os.Handler.dispatchMessage(Handler.java:107)
+E/AndroidRuntime( 3956): 	at android.os.Looper.loopOnce(Looper.java:232)
+E/AndroidRuntime( 3956): 	at android.os.Looper.loop(Looper.java:317)
+E/AndroidRuntime( 3956): 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+E/AndroidRuntime( 3956): 	at java.lang.reflect.Method.invoke(Native Method)
+E/AndroidRuntime( 3956): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+E/AndroidRuntime( 3956): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+E/AndroidRuntime( 5090): FATAL EXCEPTION: main
+E/AndroidRuntime( 5090): Process: com.vault.visual, PID: 5090
+E/AndroidRuntime( 5090): java.lang.RuntimeException: Unable to instantiate application com.vault.visual.VisualApplication package com.vault.visual: java.lang.ClassNotFoundException: Didn't find class "com.vault.visual.VisualApplication" on path: DexPathList[[zip file "/data/app/~~M87JXrNFWhTB3X88PFyFGg==/com.vault.visual-begA_xV6I65d1Ho0EwtYCQ==/base.apk"],nativeLibraryDirectories=[/data/app/~~M87JXrNFWhTB3X88PFyFGg==/com.vault.visual-begA_xV6I65d1Ho0EwtYCQ==/lib/x86_64, /data/app/~~M87JXrNFWhTB3X88PFyFGg==/com.vault.visual-begA_xV6I65d1Ho0EwtYCQ==/base.apk!/lib/x86_64, /system/lib64, /system_ext/lib64]]
+E/AndroidRuntime( 5090): 	at android.app.LoadedApk.makeApplicationInner(LoadedApk.java:1478)
+E/AndroidRuntime( 5090): 	at android.app.LoadedApk.makeApplicationInner(LoadedApk.java:1403)
+E/AndroidRuntime( 5090): 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:7464)
+E/AndroidRuntime( 5090): 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(Unknown Source:0)
+E/AndroidRuntime( 5090): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2416)
+E/AndroidRuntime( 5090): 	at android.os.Handler.dispatchMessage(Handler.java:107)
+E/AndroidRuntime( 5090): 	at android.os.Looper.loopOnce(Looper.java:232)
+E/AndroidRuntime( 5090): 	at android.os.Looper.loop(Looper.java:317)
+E/AndroidRuntime( 5090): 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+E/AndroidRuntime( 5090): 	at java.lang.reflect.Method.invoke(Native Method)
+E/AndroidRuntime( 5090): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+E/AndroidRuntime( 5090): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+E/AndroidRuntime( 5090): Caused by: java.lang.ClassNotFoundException: Didn't find class "com.vault.visual.VisualApplication" on path: DexPathList[[zip file "/data/app/~~M87JXrNFWhTB3X88PFyFGg==/com.vault.visual-begA_xV6I65d1Ho0EwtYCQ==/base.apk"],nativeLibraryDirectories=[/data/app/~~M87JXrNFWhTB3X88PFyFGg==/com.vault.visual-begA_xV6I65d1Ho0EwtYCQ==/lib/x86_64, /data/app/~~M87JXrNFWhTB3X88PFyFGg==/com.vault.visual-begA_xV6I65d1Ho0EwtYCQ==/base.apk!/lib/x86_64, /system/lib64, /system_ext/lib64]]
+E/AndroidRuntime( 5090): 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:259)
+E/AndroidRuntime( 5090): 	at java.lang.ClassLoader.loadClass(ClassLoader.java:637)
+E/AndroidRuntime( 5090): 	at java.lang.ClassLoader.loadClass(ClassLoader.java:573)
+E/AndroidRuntime( 5090): 	at android.app.AppComponentFactory.instantiateApplication(AppComponentFactory.java:76)
+E/AndroidRuntime( 5090): 	at androidx.core.app.CoreComponentFactory.instantiateApplication(CoreComponentFactory.java:51)
+E/AndroidRuntime( 5090): 	at android.app.Instrumentation.newApplication(Instrumentation.java:1352)
+E/AndroidRuntime( 5090): 	at android.app.LoadedApk.makeApplicationInner(LoadedApk.java:1471)
+E/AndroidRuntime( 5090): 	... 11 more

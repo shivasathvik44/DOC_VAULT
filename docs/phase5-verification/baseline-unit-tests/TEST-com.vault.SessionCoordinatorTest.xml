@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.vault.SessionCoordinatorTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-30T20:54:37.321Z" hostname="fedora" time="0.009">
+  <properties/>
+  <testcase name="manualLockRevokesEvenWithinGrace" classname="com.vault.SessionCoordinatorTest" time="0.002"/>
+  <testcase name="duplicatePromptIsRejected" classname="com.vault.SessionCoordinatorTest" time="0.0"/>
+  <testcase name="previousEpochCannotDeliverAfterReauthentication" classname="com.vault.SessionCoordinatorTest" time="0.001"/>
+  <testcase name="timerRevokesStoppedSession" classname="com.vault.SessionCoordinatorTest" time="0.0"/>
+  <testcase name="graceHidesAccessAndClosesResourcesWithoutReusingThem" classname="com.vault.SessionCoordinatorTest" time="0.001"/>
+  <testcase name="coldProcessNeverRestoresAuthorization" classname="com.vault.SessionCoordinatorTest" time="0.0"/>
+  <testcase name="elapsedGraceLocksEvenWithoutTimerDelivery" classname="com.vault.SessionCoordinatorTest" time="0.001"/>
+  <testcase name="successCreatesOnlyCurrentPermit" classname="com.vault.SessionCoordinatorTest" time="0.0"/>
+  <testcase name="callbacksWaitForForegroundAndExpire" classname="com.vault.SessionCoordinatorTest" time="0.001"/>
+  <testcase name="staleSuccessCannotUnlockNewRequest" classname="com.vault.SessionCoordinatorTest" time="0.0"/>
+  <testcase name="missingSetupIsFailClosed" classname="com.vault.SessionCoordinatorTest" time="0.0"/>
+  <testcase name="validCredentialResultCanCompleteOnResume" classname="com.vault.SessionCoordinatorTest" time="0.0"/>
+  <testcase name="failureRemainsLocked" classname="com.vault.SessionCoordinatorTest" time="0.0"/>
+  <testcase name="defaultBackgroundImmediatelyRevokesResources" classname="com.vault.SessionCoordinatorTest" time="0.001"/>
+  <testcase name="cancelledNativeRequestMustFinishBeforeNewPromptCanStart" classname="com.vault.SessionCoordinatorTest" time="0.0"/>
+  <testcase name="lateSuccessAfterCancelCannotUnlock" classname="com.vault.SessionCoordinatorTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

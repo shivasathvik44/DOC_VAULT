@@ -1,0 +1,14 @@
+--------- beginning of main
+I/System.out( 2182): PHASE4 manual_lock_to_absent_private_tree_ms=127
+I/System.out( 2182): PHASE4 repeated_fake_auth_cycles=8 elapsed_ms=1965 fd_before=135 fd_after=132 pss_kib=154105
+I/System.out( 2182): PHASE4 wallet_title_bottom=603.0 floating_overlay_top=1652.0
+I/System.out( 2182): PHASE4_CONFIG before=101 after=101 phase=Unlocked
+I/System.out( 2182): PHASE4 renderer_revocation_ms=2
+I/System.out( 5390): PHASE5_UPGRADE_SEED documents=106 aliases=3 schema=2
+I/System.out( 5559): PHASE4 post_auth_repository_ready_ms=568
+I/System.out( 5559): PHASE4 post_auth_wallet_visible_ms=728
+I/System.out( 5559): PHASE4 actual_credential_to_repository_ms=5639
+I/System.out( 5559): PHASE4_UPGRADE verified_keys_ciphertext_original_pdf_hierarchy_order_preferences_and_native_render=true
+I/System.out( 5559): PHASE4 instrumented_overview_capture_allowed=true
+I/System.out( 5559): PHASE4 genuine_android_emulated_enrolled_strong_biometric=true
+I/System.out( 5559): PHASE4 real_screen_off_revocation_and_separate_app_gate=true

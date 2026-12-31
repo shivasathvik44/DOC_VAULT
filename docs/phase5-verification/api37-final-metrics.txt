@@ -1,0 +1,21 @@
+--------- beginning of main
+12-31 12:41:09.011  4017  4036 I System.out: PHASE4 manual_lock_to_absent_private_tree_ms=131
+12-31 12:41:10.946  4017  4036 I System.out: PHASE4 repeated_fake_auth_cycles=8 elapsed_ms=742 fd_before=144 fd_after=144 pss_kib=156161
+12-31 12:42:07.561  4017  4036 I System.out: PHASE4 wallet_title_bottom=916.0 floating_overlay_top=1639.0
+12-31 12:42:11.302  4017  4036 I System.out: PHASE4_CONFIG before=128 after=128 phase=Unlocked
+12-31 12:42:19.513  4017  4036 I VaultUxBenchmark: journey=wallet_to_library,wall_ms=135.0,frames=0,jank=0,p50_ms=0.00,p95_ms=0.00,max_ms=0.00,cpu_md_max_ms=0.00
+12-31 12:42:19.678  4017  4036 I VaultUxBenchmark: journey=library_to_settings,wall_ms=165.1,frames=1,jank=1,p50_ms=116.73,p95_ms=116.73,max_ms=116.73,cpu_md_max_ms=3.34
+12-31 12:42:19.828  4017  4036 I VaultUxBenchmark: journey=settings_to_wallet,wall_ms=149.9,frames=1,jank=1,p50_ms=100.27,p95_ms=100.27,max_ms=100.27,cpu_md_max_ms=3.30
+12-31 12:42:20.994  4017  4036 I VaultUxBenchmark: journey=rapid_tab_switches_9x,wall_ms=1165.9,frames=9,jank=9,p50_ms=100.11,p95_ms=116.79,max_ms=116.79,cpu_md_max_ms=3.89
+12-31 12:42:21.227  4017  4036 I VaultUxBenchmark: journey=card_expand_and_collapse,wall_ms=233.1,frames=2,jank=2,p50_ms=66.87,p95_ms=66.87,max_ms=66.87,cpu_md_max_ms=1.33
+12-31 12:42:21.463  4017  4036 I VaultUxBenchmark: journey=quick_action_open_dismiss,wall_ms=235.7,frames=11,jank=11,p50_ms=16.74,p95_ms=33.43,max_ms=33.43,cpu_md_max_ms=5.62
+12-31 12:42:22.597  4017  4036 I VaultUxBenchmark: journey=search_filter,wall_ms=1133.4,frames=62,jank=60,p50_ms=16.82,p95_ms=16.92,max_ms=50.11,cpu_md_max_ms=34.42
+12-31 12:42:32.861  4017  4036 I VaultRenderBenchmark: stored_library_added=100,all_pinned=true,import_ms=1369,six_wallet_scrolls_ms=316,library_search_ms=627
+12-31 12:42:38.218  4017  4036 I VaultRenderBenchmark: bytes=459,pages=1,auth_ms=12,first_page_ms=458,render_ms=27,main_pss_kib=170567,renderer_pss_kib=65544,renderer_peak_rss_kib=198756,cache_bytes=1440000,main_fds=142,main_handler_ms=0
+12-31 12:42:38.714  4017  4036 I VaultRenderBenchmark: bytes=5227,pages=5,auth_ms=11,first_page_ms=395,render_ms=29,main_pss_kib=169906,renderer_pss_kib=66279,renderer_peak_rss_kib=200084,cache_bytes=2037600,main_fds=142,main_handler_ms=0
+12-31 12:42:39.488  4017  4036 I VaultRenderBenchmark: bytes=10486198,pages=1,auth_ms=70,first_page_ms=512,render_ms=28,main_pss_kib=179196,renderer_pss_kib=75584,renderer_peak_rss_kib=215324,cache_bytes=1440000,main_fds=142,main_handler_ms=0
+12-31 12:42:41.356  4017  4036 I VaultRenderBenchmark: bytes=52429238,pages=1,auth_ms=322,first_page_ms=1074,render_ms=64,main_pss_kib=173818,renderer_pss_kib=116567,renderer_peak_rss_kib=297220,cache_bytes=1440000,main_fds=142,main_handler_ms=0
+12-31 12:42:44.638  4017  4036 I VaultRenderBenchmark: bytes=104857016,pages=1,auth_ms=565,first_page_ms=1631,render_ms=116,main_pss_kib=172659,renderer_pss_kib=168153,renderer_peak_rss_kib=399648,cache_bytes=1440000,main_fds=142,main_handler_ms=0
+12-31 12:42:46.157  4017  4036 I VaultRenderBenchmark: bytes=24313156,pages=6,auth_ms=146,first_page_ms=567,render_ms=46,main_pss_kib=176466,renderer_pss_kib=70020,renderer_peak_rss_kib=210664,cache_bytes=2037600,main_fds=142,main_handler_ms=0
+12-31 12:42:52.175  4017  4036 I VaultRenderBenchmark: repeated_sessions=12,fd_before=136,fd_after=133,main_pss_kib=164636
+12-31 12:42:52.661  4017  4036 I System.out: PHASE4 renderer_revocation_ms=2

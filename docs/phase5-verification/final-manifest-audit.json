@@ -1,0 +1,76 @@
+{
+  "debug": {
+    "package": "com.vault.prototype",
+    "version": "0.5.0",
+    "code": "6",
+    "permissions": [
+      "android.permission.USE_BIOMETRIC",
+      "android.permission.USE_FINGERPRINT",
+      "com.vault.prototype.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "components": [
+      {
+        "type": "service",
+        "name": "com.vault.feature.document.renderer.IsolatedPdfRenderService",
+        "exported": "false",
+        "isolated": "true"
+      },
+      {
+        "type": "activity",
+        "name": "com.vault.MainActivity",
+        "exported": "true",
+        "isolated": null
+      },
+      {
+        "type": "service",
+        "name": "androidx.room.MultiInstanceInvalidationService",
+        "exported": "false",
+        "isolated": null
+      },
+      {
+        "type": "provider",
+        "name": "androidx.startup.InitializationProvider",
+        "exported": "false",
+        "isolated": null
+      }
+    ],
+    "allowBackup": "false"
+  },
+  "release": {
+    "package": "com.vault.prototype",
+    "version": "0.5.0",
+    "code": "6",
+    "permissions": [
+      "android.permission.USE_BIOMETRIC",
+      "android.permission.USE_FINGERPRINT",
+      "com.vault.prototype.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "components": [
+      {
+        "type": "service",
+        "name": "com.vault.feature.document.renderer.IsolatedPdfRenderService",
+        "exported": "false",
+        "isolated": "true"
+      },
+      {
+        "type": "activity",
+        "name": "com.vault.MainActivity",
+        "exported": "true",
+        "isolated": null
+      },
+      {
+        "type": "service",
+        "name": "androidx.room.MultiInstanceInvalidationService",
+        "exported": "false",
+        "isolated": null
+      },
+      {
+        "type": "provider",
+        "name": "androidx.startup.InitializationProvider",
+        "exported": "false",
+        "isolated": null
+      }
+    ],
+    "allowBackup": "false"
+  }
+}

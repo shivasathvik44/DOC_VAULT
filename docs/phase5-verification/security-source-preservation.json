@@ -1,0 +1,66 @@
+{
+  "app/src/main/java/com/vault/MainActivity.kt": {
+    "unchanged": true,
+    "sha256": "4758549b05487b8ed26cbb68f7f257b676e2504a9711b85bb5952ecf5de12f21"
+  },
+  "app/src/main/java/com/vault/VaultApplication.kt": {
+    "unchanged": true,
+    "sha256": "c639481b87517cca9a2748c3ee189af7f3ff9d5f6cb0c8ff6a7b2af6cdd43568"
+  },
+  "app/src/main/java/com/vault/core/auth/SessionCoordinator.kt": {
+    "unchanged": true,
+    "sha256": "9392a6a59dfda98307835b75edbc12dfaf61dc3ddaf3aa285b99c76ec65bea63"
+  },
+  "app/src/main/java/com/vault/core/auth/AndroidAuthenticator.kt": {
+    "unchanged": true,
+    "sha256": "21948fd11b1687f15e5f9e3d7b5f093c87c9090c6adbee038ba0ec82a810c643"
+  },
+  "app/src/main/java/com/vault/data/repository/PersistentVaultRepository.kt": {
+    "unchanged": true,
+    "sha256": "9dd132289b76f1060e54e0aea157e85cc3117d59cdcda453cb5595b385591048"
+  },
+  "app/src/main/java/com/vault/core/security/SecureDocumentSession.kt": {
+    "unchanged": true,
+    "sha256": "63924f84c27d574bca28668b0bef185cc97b74dd98ad4583fb0521e57b7a16dd"
+  },
+  "app/src/main/java/com/vault/core/security/DocumentCrypto.kt": {
+    "unchanged": true,
+    "sha256": "01c549d1e230e1571a42bc9bd2262f873a23dbef27e3ef35bad59ddb7327cbb8"
+  },
+  "app/src/main/java/com/vault/core/security/MetadataCrypto.kt": {
+    "unchanged": true,
+    "sha256": "a05dad28bad16608f44e07dba886b767b0eed61edcdcd993c7a73ac00e9fde3e"
+  },
+  "app/src/main/java/com/vault/core/security/KeyManager.kt": {
+    "unchanged": true,
+    "sha256": "2e5e0d2ec3d759020dcda4adbf71bdeeaa7848b0d649f625ff3074e6b7dda0a7"
+  },
+  "app/src/main/java/com/vault/feature/document/renderer/PdfRenderSession.kt": {
+    "unchanged": true,
+    "sha256": "30a2d52d06131540f94c939e38dd32fded6f88e694136548c72cdc4f8ac20d43"
+  },
+  "app/src/main/java/com/vault/feature/document/renderer/IsolatedPdfRenderService.kt": {
+    "unchanged": true,
+    "sha256": "6be38bc07f6ff7bbb96f3d01f469cd4e9f805fd5a138108022419f4af48dc2a5"
+  },
+  "app/src/main/java/com/vault/data/local/VaultDatabase.kt": {
+    "unchanged": true,
+    "sha256": "da167165ea179bfc4e77f146178804ba1c140162a3db15ee2fe8827b52fa69b7"
+  },
+  "app/schemas/com.vault.data.local.VaultDatabase/1.json": {
+    "unchanged": true,
+    "sha256": "e380e884381ac979573c83321610ff5cb7552d2a104a77f7f92f1368508fe76b"
+  },
+  "app/schemas/com.vault.data.local.VaultDatabase/2.json": {
+    "unchanged": true,
+    "sha256": "335ea856d393bc0d8d12a60d237738691788d99ef89ca7d8843bf07211d3f2c2"
+  },
+  "app/src/main/AndroidManifest.xml": {
+    "unchanged": true,
+    "sha256": "14af46952b01940368be5dcd29e005c62644afd0619dd1655e16809cadcd0a22"
+  },
+  "app/src/main/java/com/vault/core/model/Models.kt": {
+    "unchanged": true,
+    "sha256": "13029a459eccff29f43775d6a0b8c4358d464d24464c9efa63396d50427e598a"
+  }
+}

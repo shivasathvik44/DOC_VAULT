@@ -1,0 +1,70 @@
+{
+  "version": "0.5.0",
+  "version_code": 6,
+  "jvm": {
+    "tests": 44,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "instrumentation": {
+    "regression-api35-final-tuned": {
+      "tests": 95,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 5
+    },
+    "regression-api37-final": {
+      "tests": 95,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 5
+    },
+    "system-auth-api35-final": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "system-auth-upgrade-api37": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    }
+  },
+  "artifacts": {
+    "Vault-0.5.0-debug.apk": {
+      "bytes": 17354207,
+      "sha256": "c72d8991605fa1f3101606d8802295c143047741046fc9467eeb6a9fbb19128d"
+    },
+    "Vault-0.5.0-release-unsigned.apk": {
+      "bytes": 12400692,
+      "sha256": "45914a61375e7bcc0c8699dece82c97ff20741f284fd72bbad8558ecf96c3021"
+    }
+  },
+  "critical_source_files_byte_identical_to_phase4": 16,
+  "limits": [
+    "debug x86_64 emulators",
+    "unsigned release",
+    "API26 and physical devices unverified",
+    "remaining emulator jank",
+    "full TalkBack/OEM/visual RTL matrix unverified",
+    "keys not user-authentication-bound; backup indefinitely deferred"
+  ],
+  "external_normal_app_overview": {
+    "api35": {
+      "native_device_credential_unlock": true,
+      "launcher_focused_in_overview": true,
+      "fresh_vault_unlock_required_on_return": true,
+      "normal_application_without_instrumentation": true
+    },
+    "api37": {
+      "native_device_credential_unlock": true,
+      "launcher_focused_in_overview": true,
+      "fresh_vault_unlock_required_on_return": true,
+      "normal_application_without_instrumentation": true,
+      "centered_actual_vault_task": true
+    }
+  }
+}

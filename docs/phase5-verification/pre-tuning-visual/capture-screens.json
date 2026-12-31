@@ -1,0 +1,13 @@
+{
+  "application_id": "com.vault.visual",
+  "synthetic_in_memory_only": true,
+  "source_set": "app/src/visual",
+  "android_animation_scales": [
+    1,
+    1,
+    1
+  ],
+  "reference_aspect_display": "1080x2332 at 420dpi",
+  "normal_vault_secure_flags_unchanged": true,
+  "mode": "screens"
+}
