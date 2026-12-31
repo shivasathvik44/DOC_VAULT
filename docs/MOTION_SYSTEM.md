@@ -1,36 +1,28 @@
-# Vault motion system
+# Vault motion system — Phase 5
 
-Vault Phase 3.1 centralizes UI and navigation motion tokens in [`VaultTokens.kt`](file:///home/capslock/DOC/app/src/main/java/com/vault/core/designsystem/tokens/VaultTokens.kt) (`VaultMotionTokens` and `VaultSkeletonTokens`). All animations are interruptible, hardware-layer friendly, and honor both the in-app Reduced motion setting (`LocalReducedMotion`) and Android's system `animator_duration_scale`.
+Motion is centralized in `VaultMotionTokens` and tuned against [125ms reference sequences](phase5-reference/ANALYSIS.md). Timing estimates describe the reference, not exact source parameters or a claim of pixel-perfect reproduction.
 
-## Centralized motion tokens
+| Interaction | Spec | Behavior |
+|---|---|---|
+| Press | 90ms; card 0.985, add 0.93 | Immediate restrained compression |
+| Search expand/collapse | 260ms, `(0.2,0,0,1)` easing | One right-anchored surface changes width; wordmark fades; icon remains connected; field gets focus |
+| Card expansion / collapse | 360ms / 300ms | Coordinated content reveal, inset and selected overlap; neighboring cards retain stack geometry |
+| Card reveal | 180ms opacity within animated height | One selected ID; interrupted selection redirects existing transitions |
+| Destination entrance / exit | 200ms / 110ms; scale 0.98→1 | Indicator responds independently; no artificial loading delay |
+| Navigation highlight | spring damping 0.88, stiffness 430 | One continuously mounted indicator follows measured physical coordinates; interruption starts from current position |
+| Skeleton reveal | 180ms; scale 0.98→1 | 110ms anti-flicker before genuine loading placeholders; ready data is never held |
+| Nested collections | 200ms, ±width/14 + fade | Restrained hierarchy cue |
+| Shared document bounds | 360ms | Existing authenticated viewer route and return continuity retained |
+| Add rotation / drag lift | existing springs | Plus rotates 45° for the sheet; drag increases scale/shadow and z-order |
 
-| Interaction | Token | Spec / Duration | Behavior |
-| --- | --- | --- | --- |
-| Tactile press (`VaultSurface`, cards, `+` FAB) | `press`, `pressScale`, `buttonPressScale` | `90 ms` tween (`0.985f` card / `0.93f` FAB) | Subtle compression without ripple wash |
-| List / toggle micro-feedback | `itemFeedback` | `150 ms` | Settings chips and contextual selection tints |
-| Skeleton reveal & fade | `skeletonReveal`, `skeletonRevealScale` | `180 ms` fade + `0.985f -> 1.00f` scale | Smooth replacement only after genuine load |
-| Search focus transition | `searchFocus` | `200 ms` | Border tint & shadow spread on focus |
-| Top-level destination change | `destination` / `destinationExit` | `200 ms` in / `110 ms` out (`0.985f -> 1.00f`) | Calm depth transition without horizontal carousel slide |
-| Navigation active pill indicator | `indicatorSpring()` / `indicator` | `dampingRatio = 0.88f`, `stiffness = 430f` (~280 ms) | Single continuous pill traveling between measured tab bounds |
-| Nested Collection push / pop | `destination` + `slideInHorizontally` | `200 ms` (`±width / 14`) | Subtle directional hierarchy cue |
-| Wallet card expand / collapse | `cardExpand` (`320 ms`) / `cardCollapse` (`280 ms`), `cardSpring()` | `DampingRatioNoBouncy`, `StiffnessMediumLow` | Coordinated width widening, spacing separation & reveal |
-| Bottom sheets & `+` icon rotation | `sheet` (`280 ms`), `quickSpring()` | `DampingRatioNoBouncy`, `StiffnessMedium` | Quick actions rotate `+` to `×` (`45°`) |
-| Modal / shared document transition | `VaultMotion.transition` | `320 ms` / `DocumentTransition.kt` | Preserved shared-bounds viewer transition |
+The fixed header stays outside each screen's lazy scroll viewport. Search state is separate from list state, so results do not overwrite the original scroll position. Closing restores the captured browse anchor only after the native IME is hidden, avoiding inset-driven scroll clamping. Close/Back clear and collapse; menu-driven keyboard dismissal preserves the active query. A real editor is used, not a cosmetic search animation.
 
-## Active navigation indicator (`FloatingNavigation.kt`)
+Wallet geometry and action visibility share the same expansion/collapse durations. `MutableTransitionState` reports actual settled visibility before exact-overflow scrolling; no guessed delay is used to wait for expansion. Only the expanded card loses overlap. Constant minimum sizing and removal of conditional spacers prevent first-frame height discontinuities, verified against a failing earlier APK. Lazy placement animation is used for drag mode, avoiding a second placement spring fighting normal expansion geometry. Collapsing and switching cards preserve stable IDs/order.
 
-- `FloatingNavigationIsland` measures each tab's `positionInParent().x` and `size.width` dynamically via `onGloballyPositioned` into mutable coordinate arrays rather than hardcoding 3 equal thirds.
-- This adapts continuously to `320 dp` narrow widths, `520 dp` max nav tablets, RTL layouts, and `1.5x`+ accessibility font scales.
-- A single `AnimatedNavigationIndicator` composable (`Animatable<Float>` for offset X and width) animates cleanly in coroutine `launch` blocks whenever `selectedIndex` or measured geometry changes. Rapid taps mid-flight cancel/redirect the active `Animatable` from its current pixel offset without spawning secondary pills or waiting for tab content.
+Drag remains a genuine long-press gesture with lift, pointer following, edge scrolling, animated neighboring placement and one persistence update on drop. Accessible earlier/later controls remain. Cancel restores draft order without a write. Inactive cards have no continuous animation.
 
-## Wallet card stack & reorder physics (`WalletScreen.kt`, `DocumentComponents.kt`)
+The shared navigation shell stays mounted while destination content changes. The navigation graph is installed immediately; loading placeholders live inside each destination, so a tap during initial metadata loading has a valid route and its selection survives Ready. The public theme hint keeps the lock/loading canvas continuous until private preferences arrive. A 200ms horizontal visibility transition keeps the add button at the right edge while the island expands into or yields its space; its gap participates in the same transition. Reduced motion snaps this layout change. One absolute-positioned `Animatable` indicator travels between measured bounds and works in RTL. Already-ready destinations reveal directly. Skeletons represent unavailable content and use restrained neutral pulse (950ms reverse, opacity 0.48–0.86); no per-tab fake delay was introduced.
 
-- **Resting vs expanded:** In standard stacked mode, rear cards subtly taper inward (`widthInset`) and overlap cleanly (`collapsedOverlap = 40.dp`), while `dimmed` siblings fade to `0.76f` alpha when another card expands (`0.98f–1.00f` without clipping shadows).
-- **Auto-reveal on bottom card expand:** When expanding a card causes its action strip (`Open document` / `Collapse`) to extend beneath `FloatingNavigationHost` (`info.viewportEndOffset - info.afterContentPadding`), `WalletScreen` smoothly nudges the list by the exact overflow using `animateScrollBy` (or `scrollBy` under Reduced motion) so controls never lock behind the pill.
-- **Drag reordering:** Long-press lifts the card (`zIndex = pinned.size + 2f`), increases blurred ambient shadow, tracks live pointer movement with optional edge auto-scroll, lets siblings reposition via `animateItem()`, and persists the reordered list once on drop (`onDragEnd`). Cancelled drags restore original order without DB writes.
+In-app Reduced motion snaps transitions and stops the skeleton pulse. Compose's system motion duration scale governs ordinary animations; zero system scale is supported. Authentication revocation and private resource cleanup are independent of animation completion. Full lock structurally removes the private subtree immediately, including outgoing search/card/viewer transitions.
 
-## Contextual skeleton & reduced motion (`VaultSkeleton.kt`)
-
-- `ContentRevealTransition` arms a `110 ms` anti-flicker timer (`VaultSkeletonTokens.antiFlickerDelayMs`): ready in-memory/Room destinations render immediately at `0 ms` with zero flash.
-- Genuine asynchronous delays cross `110 ms` into matching geometry placeholders (`WalletSkeleton`, `LibrarySkeleton`, `SettingsSkeleton`, `DocumentPageSkeleton`) pulsing quietly (`0.48f–0.86f`, `950 ms` reverse tween), then settle immediately (`180 ms` scale `0.985f -> 1.0f` + fade) once ready—never holding an artificial minimum display time.
-- Under `LocalReducedMotion.current` (in-app Reduced motion) or system `animator_duration_scale = 0`, durations clamp to `0 ms`, shared bounds/horizontal slides are disabled, skeleton pulse freezes at steady neutral `0.72f`, and indicator/card positions snap directly.
+Actual normal-animation recordings/frame strips come from the separate `com.vault.visual` synthetic application with all Android animation scales set to 1.0. Its controlled skeleton-release scene is a visual component test, not a measured repository load. The completed reveal was recaptured on API37 with a settled-state tail; primary interactions use API35. Real storage/authentication/renderer regressions run in the normal application. See [Phase 5 report](../PHASE_5_REPORT.md) for achieved timing, frame measurements and limitations.
