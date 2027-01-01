@@ -123,3 +123,4 @@ Phase 4 adds stable AndroidX Biometric 1.4.0; no third-party PDF/shadow library 
 - Archived [Phase 1](PHASE_1_REPORT.md), [Phase 2](PHASE_2_REPORT.md) and [Phase 3](PHASE_3_REPORT.md) reports
 
 The December 11–31 commit sequence is [reconstructed project history](docs/PROJECT_HISTORY.md); original verification dates and reports remain unchanged.
+check (docs/PROJECT_HISTORY.md) for more info!
